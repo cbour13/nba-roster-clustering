@@ -1,0 +1,21 @@
+"player","play_type","row","team","poss","freq","team_total_poss"
+"CJ McCollum","cut","per team","ATL",17,0.022,772.7
+"CJ McCollum","cut","combined","ATL",17,0.022,772.7
+"CJ McCollum","iso","per team","ATL",56,0.074,756.8
+"CJ McCollum","iso","per team","WAS",46,0.084,547.6
+"CJ McCollum","iso","combined","ATL, WAS",102,0.0782,1304.4
+"CJ McCollum","pnr_handler","per team","ATL",269,0.353,762
+"CJ McCollum","pnr_handler","per team","WAS",171,0.313,546.3
+"CJ McCollum","pnr_handler","combined","ATL, WAS",440,0.3363,1308.4
+"CJ McCollum","roll_man","per team","ATL",17,0.022,772.7
+"CJ McCollum","roll_man","combined","ATL",17,0.022,772.7
+"CJ McCollum","spot_up","per team","WAS",95,0.174,546
+"CJ McCollum","spot_up","combined","WAS",95,0.174,546
+"James Harden","iso","per team","LAC",419,0.421,995.2
+"James Harden","iso","per team","CLE",181,0.365,495.9
+"James Harden","iso","combined","LAC, CLE",600,0.4024,1491.1
+"James Harden","pnr_handler","per team","LAC",250,0.251,996
+"James Harden","pnr_handler","per team","CLE",127,0.256,496.1
+"James Harden","pnr_handler","combined","LAC, CLE",377,0.2527,1492.1
+"James Harden","spot_up","per team","LAC",76,0.076,1000
+"James Harden","spot_up","combined","LAC",76,0.076,1000

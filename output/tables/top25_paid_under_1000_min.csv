@@ -1,0 +1,26 @@
+"rank","player","teams","games","mp","salary_2025_26","contract_group","did_not_play"
+1,"Anthony Davis","DAL",20,626,54126450,"max_level",FALSE
+2,"Jayson Tatum","BOS",16,522,54126450,"max_level",FALSE
+3,"Trae Young","ATL, WAS",15,384,46394100,"max_level",FALSE
+4,"Tyrese Haliburton","IND",0,0,45550512,"max_level",TRUE
+5,"Domantas Sabonis","SAC",19,564,43636000,"max_level",FALSE
+6,"Ja Morant","MEM",20,569,39446090,"max_level",FALSE
+7,"Kyrie Irving","DAL",0,0,36566002,"veteran_non_max",TRUE
+8,"Jalen Green","PHO",32,828,33548499,"veteran_non_max",FALSE
+9,"Jordan Poole","NOP",39,933,31848215,"veteran_non_max",FALSE
+10,"Dejounte Murray","NOP",14,389,30801103,"veteran_non_max",FALSE
+11,"Kristaps Porziņģis","ATL, GSW",32,769,30731707,"veteran_non_max",FALSE
+12,"Terry Rozier","MIA",0,0,26643031,"veteran_non_max",TRUE
+13,"Fred VanVleet","HOU",0,0,2.5e+07,"veteran_non_max",TRUE
+14,"Jonathan Kuminga","GSW, ATL",36,830,22500000,"veteran_non_max",FALSE
+15,"Zach Collins","CHI",10,184,18080496,"veteran_non_max",FALSE
+16,"Bogdan Bogdanović","LAC",23,452,16020000,"veteran_non_max",FALSE
+17,"Max Strus","CLE",12,288,15936452,"veteran_non_max",FALSE
+18,"Jonathan Isaac","ORL",52,521,1.5e+07,"veteran_non_max",FALSE
+19,"Steven Adams","HOU",32,730,14130434,"veteran_non_max",FALSE
+20,"Damian Lillard","POR",0,0,14104000,"released_and_resigned",TRUE
+21,"Obi Toppin","IND",24,424,1.4e+07,"veteran_non_max",FALSE
+22,"Josh Green","CHO",58,908,13666667,"veteran_non_max",FALSE
+23,"Grant Williams","CHO",36,711,13645500,"veteran_non_max",FALSE
+24,"Kelly Olynyk","SAS",42,360,13445122,"veteran_non_max",FALSE
+25,"Richaun Holmes","WAS",0,0,13280737,"veteran_non_max",TRUE

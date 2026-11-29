@@ -41,7 +41,7 @@ vignettes/*.pdf
 .env
 
 # pkgdown site
-docs/
+# docs/  (turned off: this project keeps docs/ in the repository)
 
 # translation temp files
 po/*~
@@ -49,7 +49,13 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 
-# compiled code 
+# compiled code
 src/*.o
 src/*.so
 src/*.dll
+
+# Project data: not in the repository (see docs/data_sources.md)
+data/
+
+# macOS folder settings
+.DS_Store

@@ -1,0 +1,10 @@
+"source","source_name","source_team","matched_name","matched_source","reason","times_applied"
+"nba_playtypes","Ronald Holland II","DET","Ron Holland","bref","Same player (DET); Basketball-Reference uses the short first name",4
+"espn","Ronald Holland II","Detroit Pistons","Ron Holland","bref","Same player (DET); Basketball-Reference uses the short first name",1
+"salary_csv","Nicolas Claxton","BKN","Nic Claxton","espn","Same player (BKN); ESPN uses the short first name",1
+"salary_csv","Cameron Christie","LAC","Cam Christie","espn","Same player (LAC); ESPN uses the short first name",1
+"salary_csv","Vincent Williams Jr.","MEM","Vince Williams Jr.","espn","Same player (MEM); ESPN uses the short first name",1
+"salary_csv","Herb Jones","NOP","Herbert Jones","espn","Same player (NOP); salary.csv uses the short first name",1
+"salary_csv","Silva Tristan Da Silva","ORL","Tristan da Silva","espn","Same player (ORL); salary.csv has the name garbled",1
+"salary_csv","Kenyon Martin Jr.","UTA","KJ Martin","espn","Same player; ESPN uses his nickname (team changed after salary.csv's June 2025 snapshot)",1
+"salary_csv","Sviatoslav Mykhailiuk","UTA","Svi Mykhailiuk","espn","Same player (UTA); ESPN uses the short first name",1

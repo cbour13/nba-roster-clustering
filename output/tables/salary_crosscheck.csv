@@ -1,0 +1,41 @@
+"player","salary_csv_name","espn_team","salary_csv_team","espn_salary","salary_csv_salary","difference","pct_difference"
+"Kyle Anderson","Kyle Anderson","Minnesota Timberwolves","MIA",567470,9219512,-8652042,-1524.67
+"Mike Conley","Mike Conley","Minnesota Timberwolves","MIN",725834,10774038,-10048204,-1384.37
+"Bradley Beal","Bradley Beal","LA Clippers","PHX",5354000,53666270,-48312270,-902.36
+"Jeremy Sochan","Jeremy Sochan","New York Knicks","SAS",778622,7096231,-6317609,-811.38
+"Jevon Carter","Jevon Carter","Orlando Magic","CHI",871000,6809524,-5938524,-681.81
+"Pat Connaughton","Pat Connaughton","Charlotte Hornets","MIL",1315814,9423869,-8108055,-616.2
+"Haywood Highsmith","Haywood Highsmith","Phoenix Suns","MIA",827984,5616000,-4788016,-578.27
+"Jordan Clarkson","Jordan Clarkson","New York Knicks","UTA",2296274,14285714,-11989440,-522.13
+"Cole Anthony","Cole Anthony","Milwaukee Bucks","MEM",2296274,13100000,-10803726,-470.49
+"Olivier-Maxence Prosper","Olivier-Maxence Prosper","Memphis Grizzlies","DAL",527879,3007080,-2479201,-469.65
+"Kobe Bufkin","Kobe Bufkin","Los Angeles Lakers","ATL",831410,4503720,-3672310,-441.7
+"Deandre Ayton","Deandre Ayton","Los Angeles Lakers","POR",8104000,35550814,-27446814,-338.68
+"Marcus Smart","Marcus Smart","Los Angeles Lakers","WAS",5134000,21586856,-16452856,-320.47
+"Damian Lillard","Damian Lillard","Portland Trail Blazers","MIL",14104000,54126380,-40022380,-283.77
+"Jock Landale","Jock Landale","Atlanta Hawks","HOU",2296274,8e+06,-5703726,-248.39
+"Caleb Houstan","Caleb Houstan","Atlanta Hawks","ORL",699440,2187699,-1488259,-212.78
+"Moritz Wagner","Moritz Wagner","Orlando Magic","ORL",5e+06,1.1e+07,-6e+06,-120
+"Drew Eubanks","Drew Eubanks","Sacramento Kings","LAC",2296274,4750000,-2453726,-106.86
+"Gary Harris","Gary Harris","Milwaukee Bucks","ORL",3634153,7500000,-3865847,-106.38
+"Fred VanVleet","Fred VanVleet","Houston Rockets","HOU",2.5e+07,44886930,-19886930,-79.55
+"Jaylin Williams","Jaylin Williams","Oklahoma City Thunder","OKC",8450794,2187699,6263095,74.11
+"Kevin Porter Jr.","Kevin Porter Jr.","Milwaukee Bucks","MIL",5134000,2546675,2587325,50.4
+"Dominick Barlow","Dominick Barlow","Philadelphia 76ers","ATL",3415000,2270735,1144265,33.51
+"Jaren Jackson Jr.","Jaren Jackson Jr.","Utah Jazz","MEM",3.5e+07,23413395,11586605,33.1
+"Naz Reid","Naz Reid","Minnesota Timberwolves","MIN",21551724,15022464,6529260,30.3
+"Dorian Finney-Smith","Dorian Finney-Smith","Houston Rockets","LAL",12700000,15378480,-2678480,-21.09
+"Duncan Robinson","Duncan Robinson","Detroit Pistons","MIA",16834692,19888000,-3053308,-18.14
+"Kyrie Irving","Kyrie Irving","Dallas Mavericks","DAL",36566002,42962963,-6396961,-17.49
+"Luka Doncic","Luka Doncic","Los Angeles Lakers","LAL",54126450,45999660,8126790,15.01
+"Nicolas Batum","Nicolas Batum","LA Clippers","LAC",5601600,4901400,700200,12.5
+"Josh Minott","Josh Minott","Brooklyn Nets","MIN",2378870,2187451,191419,8.05
+"James Harden","James Harden","Cleveland Cavaliers","LAC",39446090,36346154,3099936,7.86
+"Kyle Kuzma","Kyle Kuzma","Milwaukee Bucks","MIL",21810605,23010605,-1200000,-5.5
+"Luka Garza","Luka Garza","Boston Celtics","MIN",2461463,2349578,111885,4.55
+"Justin Edwards","Justin Edwards","Philadelphia 76ers","PHI",2048494,1955377,93117,4.55
+"Domantas Sabonis","Domantas Sabonis","Sacramento Kings","SAC",43636000,42336000,1300000,2.98
+"Jaden McDaniels","Jaden McDaniels","Minnesota Timberwolves","MIN",24858622,24393103,465519,1.87
+"Karl-Anthony Towns","Karl-Anthony Towns","New York Knicks","NYK",54126450,53142264,984186,1.82
+"Quinten Post","Quinten Post","Golden State Warriors","GSW",1935377,1955377,-20000,-1.03
+"Collin Sexton","Collin Sexton","Chicago Bulls","UTA",19170000,18975000,195000,1.02
