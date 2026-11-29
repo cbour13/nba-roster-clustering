@@ -1,0 +1,18 @@
+"variable","label","block","unit_multiplier","block_size","weight","skew_before","transformed","yj_lambda","skew_after","center","scale"
+"usg_percent","Usage %","creation",1,2,0.7071,0.5743,FALSE,,0.5743,20.0022,5.6122
+"ast_percent","Assist %","creation",1,2,0.7071,1.1128,TRUE,-0.1222,0.0125,2.3053,0.351
+"freq_pnr_handler","P&R ball handler freq.","play_type",100,5,0.4472,0.6825,FALSE,,0.6825,13.0561,11.8163
+"freq_iso","Isolation freq.","play_type",100,5,0.4472,1.5296,TRUE,0.2073,-0.0823,1.8834,1.3796
+"freq_spot_up","Spot-up freq.","play_type",100,5,0.4472,-0.0719,FALSE,,-0.0719,25.7204,12.6711
+"freq_roll_man","P&R roll man freq.","play_type",100,5,0.4472,1.5599,TRUE,-0.0862,0.034,1.2429,0.9279
+"freq_cut","Cut freq.","play_type",100,5,0.4472,1.7049,TRUE,0.1075,-0.0121,2.0364,1.0846
+"x3p_ar","3PA rate","shot_profile",100,3,0.5774,-0.2732,FALSE,,-0.2732,41.3903,19.4771
+"percent_fga_from_x3_10_range","3-10 ft share","shot_profile",100,3,0.5774,0.639,FALSE,,0.639,20.7262,8.9654
+"percent_fga_from_x16_3p_range","16 ft-3P share","shot_profile",100,3,0.5774,1.7312,TRUE,-0.0042,8e-04,1.3829,0.7666
+"percent_fga_from_x0_3_range","0-3 ft share","interior",100,6,0.4082,1.5286,TRUE,0.1432,0.0125,3.9316,0.9173
+"percent_dunks_of_fga","Dunk share","interior",100,6,0.4082,2.5434,TRUE,-0.101,0.022,1.4698,0.8242
+"f_tr","FT rate","interior",1,6,0.4082,0.7101,FALSE,,0.7101,0.2606,0.1154
+"orb_percent","Off. rebound %","interior",1,6,0.4082,1.6,TRUE,-0.2937,0.0278,1.2989,0.3236
+"drb_percent","Def. rebound %","interior",1,6,0.4082,0.9815,FALSE,,0.9815,14.8796,5.5869
+"blk_percent","Block %","interior",1,6,0.4082,1.87,TRUE,-0.5701,0.0529,0.7048,0.2479
+"stl_percent","Steal %","perimeter_defense",1,1,0.5,1.0241,TRUE,-0.6112,0.0052,0.7254,0.114

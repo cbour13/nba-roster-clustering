@@ -32,14 +32,17 @@ nba-roster-clustering/
 │   ├── decisions.md            # dated log of analytical decisions
 │   └── NBA Roster Strategy Clustering Build Plan.md
 ├── output/
+│   ├── figures/                # saved figures
 │   └── tables/                 # saved tables
 ├── prompts/                    # instructions given to Claude Code, by phase
 │   ├── phase2.md
-│   └── phase3.md
+│   ├── phase3.md
+│   └── phase4.md
 ├── r/                          # analysis scripts
 │   ├── 01_get_data.R
 │   ├── 01b_get_salaries_espn.R
-│   └── 02_clean_merge.R
+│   ├── 02_clean_merge.R
+│   └── 03_prepare_variables.R
 ├── renv/                       # package environment
 ├── report/                     # final report
 ├── .gitignore
@@ -67,7 +70,7 @@ nba-roster-clustering/
    | 1. Setup | None (done by hand) |
    | 2. Get the data | `01_get_data.R`, `01b_get_salaries_espn.R` |
    | 3. Clean and merge | `02_clean_merge.R` (needs `data/interim/name_fixes.csv`; a copy is in `output/tables/name_fixes_applied.csv`) |
-   | 4. Prepare the clustering variables | Not written yet |
+   | 4. Prepare the clustering variables | `03_prepare_variables.R` |
    | 5. K-means | Not written yet |
    | 6. HDBSCAN | Not written yet |
    | 7. Compare the two methods | Not written yet |
