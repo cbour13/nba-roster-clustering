@@ -105,4 +105,7 @@ Verify
 - The lookup table
 - Confirmation that the cluster labels are unchanged
 - git log --oneline -3, and a clean git status
+
+
+
 - Confirmation that rerunning the script gives identical cluster labels

@@ -1,0 +1,2 @@
+"measure","players","spearman_rho","p_value"
+"Spearman correlation: hybrid_ratio vs HDBSCAN outlier score (GLOSH)",279,0.2146,0.000306

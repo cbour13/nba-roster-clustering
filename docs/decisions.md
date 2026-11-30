@@ -394,3 +394,19 @@ Entry template:
 - **Why:** Set in the Phase 7 prompt. Results are described only; the user writes the interpretation.
 - **Alternatives considered:** None.
 - **Supersedes:** None.
+
+## 2026-11-29 — Hybrid players and extremes: method (set before any run)
+
+- **Decision:** From the saved k-means (k = 6) distances to all six centers: d1 = distance to a player's own center, d2 = distance to the next-closest center, and hybrid_ratio = d1 / d2. A player is a hybrid if the ratio is above 0.75, which equals a simplified silhouette (1 − d1/d2) below 0.25. Sensitivity checks use cutoffs of 0.70 and 0.80. A player is an extreme if d1 is above the third quartile plus 1.5 times the interquartile range of d1, measured across all 279 players. HDBSCAN found only two clusters, so its outlier score (GLOSH) is used to measure how unusual a player is, not to say which clusters he sits between.
+- **Phase / script:** Phase 8, `r/07_hybrids.R`
+- **Why:** The user's method, set before running anything. A simplified silhouette below 0.25 is the usual reading for "no real structure". The boxplot rule flags players far from every type. With only two HDBSCAN clusters, there is no useful "between which clusters" view from HDBSCAN.
+- **Alternatives considered:** Cutoffs of 0.70 and 0.80 (as sensitivity checks); the plan's approximate HDBSCAN between-cluster distances (not used, since HDBSCAN has only two clusters).
+- **Supersedes:** None.
+
+## 2026-11-29 — Hybrid players: implementation details and exploratory step
+
+- **Decision:** Implementation of the hybrid method logged above. "Above" means strictly greater than the cutoff. Quartiles use R's default (`quantile`, type 7). The extreme cutoff comes out at d1 > 2.0617, which 13 players pass. The hybrid label reads "own role / second role", and it is filled in only for hybrids at 0.75. Role pairs are counted both in that order and in either order. The HDBSCAN cross-check sorts players into four categories: hybrid only, extreme only, both, neither. There are 125 hybrids, so the exploratory step runs. It is k-means with k = 2 and k = 3 on the hybrids alone, using the same weighted matrix and Phase 5 settings (100 random starts, `set.seed(2026)` before each k). Each group is described by its z-scores before the block weights (relative to all 279 players), its five highest-minute players and its most common hybrid labels. All of it is marked tentative.
+- **Phase / script:** Phase 8, `r/07_hybrids.R`
+- **Why:** Set in the Phase 8 prompt; the details are how Claude applied it. Results are described only; the user writes the interpretation.
+- **Alternatives considered:** None.
+- **Supersedes:** None.

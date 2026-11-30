@@ -1,0 +1,21 @@
+"list","rank","player","team","mp","own_role","second_role","d1","d2","hybrid_ratio","is_hybrid","is_extreme","hdb_name","outlier_score_glosh"
+"highest hybrid_ratio",1,"Kon Knueppel","CHO",2551,"Floor spacers","Versatile forwards",1.4995,1.5338,0.9776,TRUE,FALSE,"Main pool",0.2551
+"highest hybrid_ratio",2,"Craig Porter Jr.","CLE",1148,"Versatile forwards","Low-usage wings",1.7605,1.8029,0.9765,TRUE,FALSE,"Main pool",0.5575
+"highest hybrid_ratio",3,"Alperen Şengün","HOU",2398,"Lead creators","Versatile forwards",2.0243,2.074,0.976,TRUE,FALSE,"Outliers",0.6405
+"highest hybrid_ratio",4,"Kelly Oubre Jr.","PHI",1574,"Low-usage wings","Versatile forwards",1.2103,1.2455,0.9717,TRUE,FALSE,"Main pool",0.2872
+"highest hybrid_ratio",5,"Brandon Miller","CHO",1968,"Lead creators","Secondary guards",1.3711,1.4145,0.9693,TRUE,FALSE,"Main pool",0.4751
+"highest hybrid_ratio",6,"Dru Smith","MIA",1141,"Versatile forwards","Low-usage wings",2.2321,2.3091,0.9667,TRUE,TRUE,"Outliers",0.7678
+"highest hybrid_ratio",7,"Keon Ellis","2TM",1478,"Low-usage wings","Floor spacers",1.7732,1.836,0.9658,TRUE,FALSE,"Outliers",0.5986
+"highest hybrid_ratio",8,"Brice Sensabaugh","UTA",1762,"Versatile forwards","Secondary guards",1.2676,1.3149,0.964,TRUE,FALSE,"Main pool",0.2353
+"highest hybrid_ratio",9,"Kel'el Ware","MIA",1704,"Low-usage wings","Rim bigs",1.9748,2.0492,0.9637,TRUE,FALSE,"Outliers",0.6701
+"highest hybrid_ratio",10,"LaMelo Ball","CHO",2017,"Secondary guards","Lead creators",1.9093,1.993,0.958,TRUE,FALSE,"Main pool",0.5011
+"largest d1",1,"Nicolas Batum","LAC",1295,"Floor spacers","Low-usage wings",2.4299,3.1865,0.7626,TRUE,TRUE,"Outliers",0.8218
+"largest d1",2,"Giannis Antetokounmpo","MIL",1039,"Lead creators","Versatile forwards",2.4161,3.3441,0.7225,FALSE,TRUE,"Outliers",0.8123
+"largest d1",3,"Jusuf Nurkić","UTA",1083,"Rim bigs","Versatile forwards",2.3447,2.5972,0.9028,TRUE,TRUE,"Outliers",0.6829
+"largest d1",4,"Zion Williamson","NOP",1841,"Versatile forwards","Rim bigs",2.3198,2.4394,0.951,TRUE,TRUE,"Outliers",0.6687
+"largest d1",5,"Victor Wembanyama","SAS",1866,"Lead creators","Versatile forwards",2.3069,2.5858,0.8921,TRUE,TRUE,"Outliers",0.7328
+"largest d1",6,"Dru Smith","MIA",1141,"Versatile forwards","Low-usage wings",2.2321,2.3091,0.9667,TRUE,TRUE,"Outliers",0.7678
+"largest d1",7,"Marvin Bagley III","2TM",1201,"Rim bigs","Versatile forwards",2.1814,2.3191,0.9406,TRUE,TRUE,"Outliers",0.6748
+"largest d1",8,"Mitchell Robinson","NYK",1175,"Rim bigs","Low-usage wings",2.1733,3.2987,0.6588,FALSE,TRUE,"Pure rim bigs",0.4444
+"largest d1",9,"Joel Embiid","PHI",1201,"Lead creators","Versatile forwards",2.1629,2.7823,0.7774,TRUE,TRUE,"Outliers",0.826
+"largest d1",10,"Nikola Jokić","DEN",2265,"Lead creators","Versatile forwards",2.1213,2.7135,0.7818,TRUE,TRUE,"Outliers",0.7304
