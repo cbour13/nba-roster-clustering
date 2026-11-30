@@ -39,14 +39,16 @@ nba-roster-clustering/
 │   ├── phase3.md
 │   ├── phase4.md
 │   ├── phase5.md
-│   └── phase6.md
+│   ├── phase6.md
+│   └── phase7.md
 ├── r/                          # analysis scripts
 │   ├── 01_get_data.R
 │   ├── 01b_get_salaries_espn.R
 │   ├── 02_clean_merge.R
 │   ├── 03_prepare_variables.R
 │   ├── 04_kmeans.R
-│   └── 05_hdbscan.R
+│   ├── 05_hdbscan.R
+│   └── 06_compare.R
 ├── renv/                       # package environment
 ├── report/                     # final report
 ├── .gitignore
@@ -77,7 +79,7 @@ nba-roster-clustering/
    | 4. Prepare the clustering variables | `03_prepare_variables.R` |
    | 5. K-means | `04_kmeans.R` |
    | 6. HDBSCAN | `05_hdbscan.R` |
-   | 7. Compare the two methods | Not written yet |
+   | 7. Compare the two methods | `06_compare.R` |
    | 8. Hybrid players | Not written yet |
    | 9. Value audit | Not written yet |
    | 10. Visuals | Not written yet |

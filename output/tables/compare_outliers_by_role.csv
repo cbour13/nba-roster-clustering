@@ -1,0 +1,8 @@
+"role","players","outliers","outlier_share","avg_outlier_score_all_players","avg_outlier_score_outliers","noise_in_both_runs","noise_in_both_runs_share"
+"Secondary guards",55,3,0.055,0.345,0.644,1,0.018
+"Versatile forwards",59,11,0.186,0.391,0.671,10,0.169
+"Lead creators",42,15,0.357,0.46,0.677,10,0.238
+"Rim bigs",33,17,0.515,0.469,0.656,15,0.455
+"Floor spacers",36,10,0.278,0.442,0.684,6,0.167
+"Low-usage wings",54,8,0.148,0.363,0.653,4,0.074
+"All players",279,64,0.229,0.403,0.667,46,0.165

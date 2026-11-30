@@ -1,0 +1,2 @@
+"measure","players","spearman_rho","p_value"
+"Spearman correlation: HDBSCAN outlier score (GLOSH) vs distance to own k-means center",279,0.5787,2.4e-26

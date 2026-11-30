@@ -386,3 +386,11 @@ Entry template:
 - **Why:** Set in the Phase 6 prompt.
 - **Alternatives considered:** None.
 - **Supersedes:** None.
+
+## 2026-11-29 — Comparing k-means and HDBSCAN
+
+- **Decision:** Compare the six k-means roles with the three HDBSCAN groups for the 279 players: a cross-table with counts and row percentages; agreement by the adjusted Rand index and normalized mutual information, once for all 279 players with Outliers as their own group and once without the Outliers (215 players); for each role, the share of Outliers and the average outlier score (GLOSH), plus the share of players who are noise in both HDBSCAN runs (PCA and weighted input, minPts = 5); the k-means Rim bigs who are not Pure rim bigs; and the Spearman correlation between each player's outlier score and his distance to his own k-means center. Details Claude added: NMI is reported with `aricode`'s default normalization ("max") and two other common ones ("sqrt", and "sum", the arithmetic mean), since the prompt didn't name one; the average outlier score is given both for all of a role's players and for its Outliers only.
+- **Phase / script:** Phase 7, `r/06_compare.R`
+- **Why:** Set in the Phase 7 prompt. Results are described only; the user writes the interpretation.
+- **Alternatives considered:** None.
+- **Supersedes:** None.

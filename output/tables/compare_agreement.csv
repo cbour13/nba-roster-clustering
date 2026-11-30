@@ -1,0 +1,3 @@
+"comparison","players","adjusted_rand_index","nmi_max","nmi_sqrt","nmi_arithmetic"
+"all 279 players, Outliers as their own group",279,0.0775,0.1253,0.1958,0.1778
+"without the Outliers",215,0.0585,0.1239,0.3309,0.2173
