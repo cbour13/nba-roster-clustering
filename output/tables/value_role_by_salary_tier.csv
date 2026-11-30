@@ -1,0 +1,13 @@
+"scenario","role","Low (up to $5,685,000)","Middle ($5,685,001 to $14,104,000)","High (above $14,104,000)"
+"main population","Secondary guards",9,8,18
+"main population","Versatile forwards",7,4,21
+"main population","Lead creators",3,1,7
+"main population","Rim bigs",13,4,9
+"main population","Floor spacers",10,12,7
+"main population","Low-usage wings",15,12,6
+"with 500-999-minute players","Secondary guards",15,10,19
+"with 500-999-minute players","Versatile forwards",10,6,23
+"with 500-999-minute players","Lead creators",3,1,8
+"with 500-999-minute players","Rim bigs",17,8,10
+"with 500-999-minute players","Floor spacers",16,19,7
+"with 500-999-minute players","Low-usage wings",25,13,7

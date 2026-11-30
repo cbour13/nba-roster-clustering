@@ -1,0 +1,5 @@
+"test","group","players","total_salary","total_vorp","total_ws","vorp_index","vorp_ci_low","vorp_ci_high","ws_index","ws_ci_low","ws_ci_high","result","note","median_resid_vorp","median_abs_resid_vorp","median_resid_ws","median_abs_resid_ws"
+"HDBSCAN Outliers vs all other players","Outliers",35,322776645,26.2,122.7,0.876,0.642,1.228,0.752,0.562,0.954,"no clear difference","",-0.075,0.488,-0.603,0.886
+"HDBSCAN Outliers vs all other players","all other players",131,1883504967,130.7,507.7,1.025,0.969,1.091,1.06,1.01,1.114,"no clear difference","",0.013,0.463,-0.077,0.995
+"noise in both HDBSCAN runs vs all other players","noise in both runs",23,239488836,15.9,75.6,1.071,0.722,2.001,0.905,0.629,1.211,"no clear difference","1 resamples with total VORP <= 0 left out of the VORP interval",-0.088,0.488,-0.816,0.834
+"noise in both HDBSCAN runs vs all other players","all other players",143,1966792776,141,554.8,0.992,0.945,1.042,1.013,0.974,1.051,"no clear difference","",0.014,0.478,-0.077,0.995

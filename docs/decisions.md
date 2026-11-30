@@ -410,3 +410,49 @@ Entry template:
 - **Why:** Set in the Phase 8 prompt; the details are how Claude applied it. Results are described only; the user writes the interpretation.
 - **Alternatives considered:** None.
 - **Supersedes:** None.
+
+## 2026-11-29 — Value audit rules (set before any run)
+
+- **Decision:**
+  - **Main population:** veteran non-max contracts (`contract_group = veteran_non_max`) among the 279 players. Players with no salary are left out.
+  - **Price index for a group:** (its total salary ÷ its total production) divided by the same ratio for the whole main population. Above 1 means the group cost more per unit of production.
+  - **Two metrics:** the index is computed with VORP and with Win Shares, each with a 95% bootstrap interval (2,000 resamples of players, seed 2026).
+  - **Over- or underpaid:** a group is called overpaid or underpaid only if both indexes are on the same side of 1 and neither interval includes 1. Otherwise the result is "no clear difference", or "metric-dependent" if the two indexes disagree.
+  - **Hybrid test groups:** clear role; hybrid only (ratio above 0.75, not extreme); unique (extreme).
+- **Phase / script:** Phase 9, `r/08_value.R`
+- **Why:** The user's rules, set before running anything. Per the plan, rookie-scale and max salaries are set by CBA rules, not chosen freely by a GM, so only veteran non-max contracts count as GM decisions. Requiring VORP and Win Shares to agree guards against one metric's bias (Win Shares favor efficiency and rebounding, VORP favors high-usage box-score production).
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — Value audit: implementation details
+
+- **Decision:** How Claude applied the value audit rules logged above:
+  - **Bootstrap:** each of the 2,000 resamples draws players with replacement from the whole population being tested (not within groups), with `set.seed(2026)` before each analysis. Intervals are the 2.5th and 97.5th percentiles. A resample where a group's total production is zero or negative gives no index and is left out of that interval (none occurred).
+  - **"Disagree":** taken to mean the two point estimates fall on opposite sides of 1; that result is reported as metric-dependent whatever the intervals.
+  - **Trend lines:** ordinary least squares of production on salary (in $ millions) within each role, separately for VORP and Win Shares, on the main population only.
+  - **Clearest underpaid and overpaid players:** a player must have both residuals on the same side of 0. Each residual is divided by its role's residual standard deviation, and players are ranked by the weaker of the two scaled residuals, so a player must stand out on both metrics.
+  - **Hybrid test groups:** unique means extreme, at every cutoff. Hybrid only means ratio above the cutoff and not extreme. Clear role is everyone else. The 10-player minimum for an index applies to the hybrid and HDBSCAN tests.
+  - **Robustness (a):** adds the 51 veteran non-max players with 500 to 999 minutes, using their tentative k = 6 roles.
+  - **Robustness (b):** relabels the main population with the steal % 1.0 clusters, matched to the main roles.
+  - **Context table:** salary per unit is given only where the group has a salary and positive total production.
+  - **Side table:** taken from the Phase 3 table `output/tables/top25_paid_under_1000_min.csv`, which includes players who didn't play.
+- **Phase / script:** Phase 9, `r/08_value.R`
+- **Why:** Needed to carry out the Phase 9 prompt. Results are described only; the user writes the interpretation.
+- **Alternatives considered:** For "disagree": calling a group metric-dependent only when at least one interval excludes 1. For the clearest players: ranking by the sum of the scaled residuals.
+- **Supersedes:** None.
+
+## 2026-11-29 — Clarified price-index rule (decided after seeing results)
+
+- **Decision:** A result is "metric-dependent" only when the two indexes (VORP and Win Shares) are on opposite sides of 1 and at least one of the two intervals excludes 1. Everything else that fails the over- or underpaid rule is "no clear difference". All Phase 9 result tables are relabeled with this rule; no numbers change.
+- **Phase / script:** Phase 9, `r/08_value.R`
+- **Why:** The user's clarified reading of the rule, decided after seeing the first results. Under Claude's first reading (opposite sides of 1, whatever the intervals), groups with both indexes near 1 and wide intervals were labeled metric-dependent.
+- **Alternatives considered:** Claude's first reading: metric-dependent whenever the point estimates are on opposite sides of 1.
+- **Supersedes:** The "disagree" reading in "2026-11-29 — Value audit: implementation details", and the "metric-dependent if they disagree" wording in "2026-11-29 — Value audit rules (set before any run)".
+
+## 2026-11-29 — Exploratory check: price index by salary tier (decided after seeing results)
+
+- **Decision:** Add an exploratory price index by salary tier for the main population (veteran non-max): Low = up to $5,685,000 (the 2025-26 taxpayer mid-level exception); Middle = above $5,685,000, up to $14,104,000 (the non-taxpayer mid-level exception); High = above $14,104,000. For each tier: players, total salary, total VORP and Win Shares, both price indexes with 95% bootstrap intervals, and the result under the user's rule. Repeated with the 500-999-minute veteran non-max players added, with counts of players by role and tier. Marked exploratory.
+- **Phase / script:** Phase 9, `r/08_value.R`
+- **Why:** Added by the user after seeing results, because the clearest overpaid players were mostly mid-size veteran deals and the clearest underpaid players mostly small deals.
+- **Alternatives considered:** None.
+- **Supersedes:** None.

@@ -1,0 +1,13 @@
+"scenario","role","players","total_salary","total_vorp","total_ws","vorp_index","vorp_ci_low","vorp_ci_high","ws_index","ws_ci_low","ws_ci_high","result","note","main_result","result_changed"
+"with 51 veteran non-max players at 500-999 minutes (tentative roles)","Secondary guards",44,650699119,38.5,137,1.071,0.789,1.541,1.293,1.011,1.667,"no clear difference","","no clear difference",FALSE
+"with 51 veteran non-max players at 500-999 minutes (tentative roles)","Versatile forwards",39,631876730,33.4,136.9,1.199,0.924,1.591,1.257,1.014,1.531,"no clear difference","","no clear difference",FALSE
+"with 51 veteran non-max players at 500-999 minutes (tentative roles)","Lead creators",12,250885235,25.1,59.1,0.633,0.432,0.932,1.156,0.845,1.675,"metric-dependent","","metric-dependent",FALSE
+"with 51 veteran non-max players at 500-999 minutes (tentative roles)","Rim bigs",35,335442438,30.2,149.3,0.704,0.513,0.965,0.612,0.447,0.784,"underpaid","","no clear difference",TRUE
+"with 51 veteran non-max players at 500-999 minutes (tentative roles)","Floor spacers",42,385255874,16.3,106.9,1.497,0.976,3.355,0.981,0.786,1.259,"no clear difference","","no clear difference",FALSE
+"with 51 veteran non-max players at 500-999 minutes (tentative roles)","Low-usage wings",45,324917434,19.9,113,1.034,0.668,1.968,0.783,0.571,1.034,"no clear difference","","no clear difference",FALSE
+"steal % 1.0 role labels","Secondary guards",32,580283998,36.1,124.7,1.143,0.859,1.706,1.33,1.051,1.71,"no clear difference","","no clear difference",FALSE
+"steal % 1.0 role labels","Versatile forwards",25,485950830,24,100.2,1.44,1.111,2,1.386,1.097,1.777,"overpaid","","no clear difference",TRUE
+"steal % 1.0 role labels","Lead creators",17,270979800,30.4,74.9,0.634,0.456,0.818,1.034,0.737,1.373,"metric-dependent","","metric-dependent",FALSE
+"steal % 1.0 role labels","Rim bigs",26,272001102,26.7,124.9,0.724,0.501,1.003,0.622,0.425,0.831,"no clear difference","","no clear difference",FALSE
+"steal % 1.0 role labels","Floor spacers",40,408126140,18.8,121.8,1.544,1.04,2.889,0.957,0.755,1.205,"metric-dependent","","no clear difference",TRUE
+"steal % 1.0 role labels","Low-usage wings",26,188939742,20.9,83.9,0.643,0.43,0.973,0.643,0.441,0.87,"underpaid","","no clear difference",TRUE

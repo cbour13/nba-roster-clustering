@@ -1,0 +1,13 @@
+"role","metric","players","intercept","slope_per_1m_salary","r_squared"
+"Secondary guards","VORP",35,0.841,0.0157,0.034
+"Secondary guards","WS",35,3.626,0.0057,0.001
+"Versatile forwards","VORP",32,0.515,0.0265,0.121
+"Versatile forwards","WS",32,3.207,0.0412,0.066
+"Lead creators","VORP",11,0.943,0.0669,0.497
+"Lead creators","WS",11,1.786,0.1802,0.698
+"Rim bigs","VORP",26,0.703,0.031,0.167
+"Rim bigs","WS",26,4.383,0.0402,0.049
+"Floor spacers","VORP",29,0.279,0.0303,0.065
+"Floor spacers","WS",29,2.551,0.0726,0.083
+"Low-usage wings","VORP",33,0.554,4e-04,0
+"Low-usage wings","WS",33,3.06,-0.0193,0.009

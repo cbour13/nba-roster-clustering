@@ -1,0 +1,10 @@
+"test","group","players","total_salary","total_vorp","total_ws","vorp_index","vorp_ci_low","vorp_ci_high","ws_index","ws_ci_low","ws_ci_high","result","note","median_resid_vorp","median_abs_resid_vorp","median_resid_ws","median_abs_resid_ws"
+"hybrid cutoff 0.75","clear role",90,1284647991,85.4,352,1.07,0.933,1.245,1.043,0.935,1.161,"no clear difference","",-0.171,0.497,-0.23,1.065
+"hybrid cutoff 0.75","hybrid only",71,879027331,66.7,262.5,0.937,0.775,1.136,0.957,0.812,1.102,"no clear difference","",0.021,0.488,-0.095,0.861
+"hybrid cutoff 0.75","unique (extreme)",5,42606290,4.8,15.9,,,,,,,"not indexed (small group)","fewer than 10 players: index skipped, players listed",0.026,0.403,-0.675,0.896
+"hybrid cutoff 0.70","clear role",69,987447599,70.4,280.5,0.997,0.832,1.198,1.006,0.859,1.153,"no clear difference","",0.136,0.576,-0.211,1.225
+"hybrid cutoff 0.70","hybrid only",92,1176227723,81.7,334,1.024,0.884,1.205,1.006,0.886,1.135,"no clear difference","",-0.05,0.465,-0.222,0.865
+"hybrid cutoff 0.70","unique (extreme)",5,42606290,4.8,15.9,,,,,,,"not indexed (small group)","fewer than 10 players: index skipped, players listed",0.026,0.403,-0.675,0.896
+"hybrid cutoff 0.80","clear role",107,1493850599,103.2,421.6,1.029,0.92,1.154,1.012,0.926,1.1,"no clear difference","",0.046,0.467,-0.23,1.037
+"hybrid cutoff 0.80","hybrid only",54,669824723,48.9,192.9,0.974,0.774,1.269,0.992,0.82,1.183,"no clear difference","",-0.05,0.501,-0.131,0.839
+"hybrid cutoff 0.80","unique (extreme)",5,42606290,4.8,15.9,,,,,,,"not indexed (small group)","fewer than 10 players: index skipped, players listed",0.026,0.403,-0.675,0.896

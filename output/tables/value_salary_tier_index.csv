@@ -1,0 +1,7 @@
+"scenario","tier","players","total_salary","total_vorp","total_ws","vorp_index","vorp_ci_low","vorp_ci_high","ws_index","ws_ci_low","ws_ci_high","result","note","exploratory"
+"main population (166 players)","Low (up to $5,685,000)",57,157774183,38,194.3,0.295,0.229,0.409,0.232,0.196,0.28,"underpaid","",TRUE
+"main population (166 players)","Middle ($5,685,001 to $14,104,000)",41,415723865,32.5,147.6,0.91,0.696,1.253,0.805,0.671,0.97,"no clear difference","",TRUE
+"main population (166 players)","High (above $14,104,000)",68,1632783564,86.4,288.5,1.344,1.181,1.577,1.617,1.446,1.858,"overpaid","",TRUE
+"with 51 veteran non-max players at 500-999 minutes (217 players)","Low (up to $5,685,000)",86,230515712,40.4,233.3,0.361,0.277,0.515,0.269,0.231,0.319,"underpaid","",TRUE
+"with 51 veteran non-max players at 500-999 minutes (217 players)","Middle ($5,685,001 to $14,104,000)",57,568018699,35.6,173.5,1.011,0.773,1.437,0.891,0.753,1.073,"no clear difference","",TRUE
+"with 51 veteran non-max players at 500-999 minutes (217 players)","High (above $14,104,000)",74,1780542419,87.4,295.4,1.291,1.115,1.54,1.641,1.463,1.892,"overpaid","",TRUE

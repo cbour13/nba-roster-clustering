@@ -1,0 +1,3 @@
+"measure","players","spearman_rho","p_value"
+"hybrid_ratio vs VORP residual",166,-0.104,0.182
+"hybrid_ratio vs Win Shares residual",166,-0.1283,0.0995

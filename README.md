@@ -30,6 +30,7 @@ nba-roster-clustering/
 │   ├── CLAUDE.md               # rules for Claude Code
 │   ├── data_sources.md         # where each raw file came from, and when
 │   ├── decisions.md            # dated log of analytical decisions
+│   ├── findings.md             # value audit findings (Phase 9)
 │   └── NBA Roster Strategy Clustering Build Plan.md
 ├── output/
 │   ├── figures/                # saved figures
@@ -41,7 +42,8 @@ nba-roster-clustering/
 │   ├── phase5.md
 │   ├── phase6.md
 │   ├── phase7.md
-│   └── phase8.md
+│   ├── phase8.md
+│   └── phase9.md
 ├── r/                          # analysis scripts
 │   ├── 01_get_data.R
 │   ├── 01b_get_salaries_espn.R
@@ -50,7 +52,8 @@ nba-roster-clustering/
 │   ├── 04_kmeans.R
 │   ├── 05_hdbscan.R
 │   ├── 06_compare.R
-│   └── 07_hybrids.R
+│   ├── 07_hybrids.R
+│   └── 08_value.R
 ├── renv/                       # package environment
 ├── report/                     # final report
 ├── .gitignore
@@ -83,7 +86,7 @@ nba-roster-clustering/
    | 6. HDBSCAN | `05_hdbscan.R` |
    | 7. Compare the two methods | `06_compare.R` |
    | 8. Hybrid players | `07_hybrids.R` |
-   | 9. Value audit | Not written yet |
+   | 9. Value audit | `08_value.R` |
    | 10. Visuals | Not written yet |
    | 11. Strategy, write-up and final checks | Not written yet |
 

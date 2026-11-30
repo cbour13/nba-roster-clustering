@@ -1,0 +1,37 @@
+"role","direction","rank","player","team","salary_2025_26","mp","g","vorp","ws","resid_vorp","resid_ws","x3p_percent_raw","regressed_3p"
+"Secondary guards","underpaid (produced more than pay suggests)",1,"Payton Pritchard","BOS",7232143,2556,79,2.8,8.5,1.85,4.83,,
+"Secondary guards","underpaid (produced more than pay suggests)",2,"Derrick White","BOS",28100001,2625,77,3.5,7,2.22,3.21,,
+"Secondary guards","underpaid (produced more than pay suggests)",3,"Collin Gillespie","PHO",2296274,2282,80,2.6,6.2,1.72,2.56,,
+"Secondary guards","overpaid (produced less than pay suggests)",1,"Khris Middleton","2TM",33926296,1439,63,-0.9,0.3,-2.27,-3.52,,
+"Secondary guards","overpaid (produced less than pay suggests)",2,"Kentavious Caldwell-Pope","MEM",21621500,1088,51,-0.1,0.7,-1.28,-3.05,,
+"Secondary guards","overpaid (produced less than pay suggests)",3,"Dennis Schröder","2TM",14104000,1697,70,-0.1,1.5,-1.16,-2.21,,
+"Versatile forwards","underpaid (produced more than pay suggests)",1,"Josh Hart","NYK",19472240,1994,66,2.5,6.1,1.47,2.09,,
+"Versatile forwards","underpaid (produced more than pay suggests)",2,"Trey Murphy III","NOP",2.5e+07,2341,66,2.6,6,1.42,1.76,,
+"Versatile forwards","underpaid (produced more than pay suggests)",3,"Bam Adebayo","MIA",37096620,2365,73,2.4,6.4,0.9,1.66,,
+"Versatile forwards","overpaid (produced less than pay suggests)",1,"De'Andre Hunter","2TM",23303571,1176,45,-0.6,1.1,-1.73,-3.07,,
+"Versatile forwards","overpaid (produced less than pay suggests)",2,"Kyle Kuzma","MIL",21810605,1806,69,-0.1,1.9,-1.19,-2.21,,
+"Versatile forwards","overpaid (produced less than pay suggests)",3,"Terance Mann","BRK",15500000,1529,63,-0.6,1.8,-1.53,-2.05,,
+"Lead creators","underpaid (produced more than pay suggests)",1,"Deni Avdija","POR",14375000,2199,66,3.5,7,1.6,2.62,,
+"Lead creators","underpaid (produced more than pay suggests)",2,"Austin Reaves","LAL",13937574,1762,51,2.1,5.6,0.23,1.3,,
+"Lead creators","underpaid (produced more than pay suggests)",3,"Jalen Johnson","ATL",3e+07,2532,72,4,7.5,1.05,0.31,,
+"Lead creators","overpaid (produced less than pay suggests)",1,"Josh Giddey","CHI",2.5e+07,1731,54,2,3.2,-0.61,-3.09,,
+"Lead creators","overpaid (produced less than pay suggests)",2,"Russell Westbrook","SAC",2296274,1853,64,0.7,0.4,-0.4,-1.8,,
+"Lead creators","overpaid (produced less than pay suggests)",3,"DeMar DeRozan","SAC",24570000,2406,77,1.1,5.6,-1.49,-0.61,,
+"Rim bigs","underpaid (produced more than pay suggests)",1,"Neemias Queta","BOS",2349578,1926,76,2.4,9,1.62,4.52,,
+"Rim bigs","underpaid (produced more than pay suggests)",2,"Moussa Diabaté","CHO",2270735,1899,73,1.8,7.4,1.03,2.93,,
+"Rim bigs","underpaid (produced more than pay suggests)",3,"Luke Kornet","SAS",1.1e+07,1430,68,2,6.9,0.96,2.07,,
+"Rim bigs","overpaid (produced less than pay suggests)",1,"Adem Bona","PHI",1955377,1234,71,-0.3,2.9,-1.06,-1.56,,
+"Rim bigs","overpaid (produced less than pay suggests)",2,"Precious Achiuwa","SAC",2111516,1745,73,0.2,2.9,-0.57,-1.57,,
+"Rim bigs","overpaid (produced less than pay suggests)",3,"Jericho Sims","MIL",2461463,1318,67,-0.4,3.2,-1.18,-1.28,,
+"Floor spacers","underpaid (produced more than pay suggests)",1,"Julian Champagnie","SAS",3e+06,2266,82,1.9,6.2,1.53,3.43,0.381,0.374
+"Floor spacers","underpaid (produced more than pay suggests)",2,"Isaiah Joe","OKC",12362338,1507,71,1.7,5.5,1.05,2.05,0.423,0.4
+"Floor spacers","underpaid (produced more than pay suggests)",3,"Donte DiVincenzo","MIN",11990000,2494,82,1.7,5.2,1.06,1.78,0.379,0.374
+"Floor spacers","overpaid (produced less than pay suggests)",1,"Gary Trent Jr.","MIL",3697105,1377,65,-1.2,-0.1,-1.59,-2.92,0.36,0.36
+"Floor spacers","overpaid (produced less than pay suggests)",2,"Aaron Nesmith","IND",1.1e+07,1335,45,-0.5,0.7,-1.11,-2.65,0.379,0.37
+"Floor spacers","overpaid (produced less than pay suggests)",3,"Corey Kispert","2TM",13975000,1080,58,0,1.8,-0.7,-1.77,0.367,0.363
+"Low-usage wings","underpaid (produced more than pay suggests)",1,"Mikal Bridges","NYK",24900000,2692,82,3.2,8,2.64,5.42,0.371,0.367
+"Low-usage wings","underpaid (produced more than pay suggests)",2,"Sandro Mamukelashvili","TOR",2461463,1751,80,2.1,6.2,1.54,3.19,0.389,0.376
+"Low-usage wings","underpaid (produced more than pay suggests)",3,"Javonte Green","DET",2296274,1446,82,1.5,4.7,0.94,1.68,0.381,0.37
+"Low-usage wings","overpaid (produced less than pay suggests)",1,"Patrick Williams","CHI",1.8e+07,1474,72,-0.9,-0.1,-1.46,-2.81,0.347,0.353
+"Low-usage wings","overpaid (produced less than pay suggests)",2,"Herbert Jones","NOP",13937574,1588,56,-0.5,0.7,-1.06,-2.09,0.309,0.333
+"Low-usage wings","overpaid (produced less than pay suggests)",3,"Guerschon Yabusele","2TM",5500000,1007,67,-0.1,1.4,-0.66,-1.55,0.352,0.356
