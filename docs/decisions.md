@@ -346,3 +346,43 @@ Entry template:
 - **Why:** User's note from the Phase 5 review.
 - **Alternatives considered:** None.
 - **Supersedes:** None.
+
+## 2026-11-29 — HDBSCAN: rule for choosing the settings (set before any run)
+
+- **Decision:** A setting (input and minPts) is acceptable only if it gives at least two clusters, labels fewer than half of the 279 players as noise, and has no cluster with a resampling Jaccard below 0.6. If several settings pass, the user chooses the one with the most useful groups for a GM, as for k. If none pass, that is reported as a finding.
+- **Phase / script:** Phase 6, `r/05_hdbscan.R`
+- **Why:** The user set the rule before seeing any HDBSCAN results, so the choice can't be tuned to the outcome. It mirrors the k-means rule (no cluster below 0.6 Jaccard).
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — HDBSCAN diagnostics settings
+
+- **Decision:** Run `dbscan::hdbscan` (Euclidean distance; in R, minPts is also the smallest cluster size) for minPts = 5, 8, 10, 12, 15, 20, 25 and 30 on two inputs: (a) the 17-variable weighted matrix and (b) the PC1-PC3 scores from Phase 4. That is 16 runs. For each run, record the clusters and their sizes, the number and share of noise players, each cluster's HDBSCAN stability score, and the average membership probability. Claude records the average both over clustered players and over all players, since noise players have probability 0. For runs with at least two clusters, measure stability with `fpc::clusterboot`: 100 resamples, each an 80% subsample without replacement (223 players, `bootmethod = "subset"`), seed 2026, with noise returned as its own component and treated as noise (`noisemethod = TRUE`). Each cluster's mean Jaccard is recorded; the noise component's is not. A run "passes" when it meets the rule logged above. Runs giving the same clusters as an earlier run are marked.
+- **Phase / script:** Phase 6, `r/05_hdbscan.R`
+- **Why:** Set in the Phase 6 prompt. The user chooses the settings from these diagnostics.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — HDBSCAN: PCA input, minPts = 5
+
+- **Decision:** Use HDBSCAN on the first three principal component scores (PC1-PC3 from Phase 4) with minPts = 5.
+- **Phase / script:** Phase 6, `r/05_hdbscan.R`
+- **Why:** It passes the user's rule. It is the most stable of the three passing runs (Jaccards 0.85 and 0.86). The PCA input passes at two settings (minPts 5 and 8), while the weighted input passes at one (minPts 5). Caveats: the clusters only appear at small minPts (none from minPts 15 on with the PCA input); membership probabilities are low (0.30 on average for clustered players); and the three components hold 72% of the variation.
+- **Alternatives considered:** PCA input with minPts = 8 (Jaccards 0.75 and 0.86); weighted input with minPts = 5 (Jaccards 0.79 and 0.90).
+- **Supersedes:** None.
+
+## 2026-11-29 — Names for the HDBSCAN groups
+
+- **Decision:** In the final HDBSCAN run (PCA input, minPts = 5), the small cluster (cluster 1, 14 players) is "Pure rim bigs", the large cluster (cluster 2, 201 players) is "Main pool", and noise (cluster 0, 64 players) is "Outliers". The names are labels only. The lookup table is `data/processed/hdbscan_group_names.csv`, and the names are used in the Phase 6 final outputs; the Part 1 diagnostics outputs keep their numbers.
+- **Phase / script:** Phase 6, `r/05_hdbscan.R`
+- **Why:** Named by the user from the profiles.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — Final HDBSCAN outputs and robustness check
+
+- **Decision:** Fit the final run with the same settings as the diagnostics (labels match the `pca3_minpts5` column of `hdbscan_labels.csv`). Save every player's group, membership probability and outlier score (GLOSH) to `data/processed/hdbscan_final_players.csv`. List the Pure rim bigs (sorted by minutes) and the Outliers (sorted by outlier score, highest first), with minutes and position; Claude reports position as the five play-by-play position percentages plus `main_position`, the one he played most. Profile the three groups (size, average z-scores before the block weights, average position percentages). Robustness check: compare the final labels with the weighted-matrix run at minPts = 5 by a cross-table and the adjusted Rand index, computed by Claude two ways: over all 279 players with noise as its own group (0.445), and over the 183 players clustered in both runs (0.948). Save the condensed cluster tree figure.
+- **Phase / script:** Phase 6, `r/05_hdbscan.R`
+- **Why:** Set in the Phase 6 prompt.
+- **Alternatives considered:** None.
+- **Supersedes:** None.

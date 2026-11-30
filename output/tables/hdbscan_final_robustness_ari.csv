@@ -1,0 +1,3 @@
+"comparison","players","adjusted_rand_index"
+"pca3_minpts5 vs weighted_minpts5, all 279 players (noise as its own group)",279,0.4449
+"pca3_minpts5 vs weighted_minpts5, players clustered in both runs",183,0.9477

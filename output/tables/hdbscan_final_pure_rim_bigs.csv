@@ -1,0 +1,15 @@
+"player","team","mp","main_position","pos_pg","pos_sg","pos_sf","pos_pf","pos_c","membership_prob","outlier_score_glosh"
+"Rudy Gobert","MIN",2380,"C",0,0,0,0,100,0.2719,0.2768
+"Neemias Queta","BOS",1926,"C",0,0,0,0,100,0.3242,0.2208
+"Moussa Diabaté","CHO",1899,"C",0,0,0,1,99,0.4151,0.0999
+"Ryan Kalkbrenner","CHO",1479,"C",0,0,0,0,100,0.2916,0.2568
+"Luke Kornet","SAS",1430,"C",0,0,0,8,92,0.2913,0.257
+"Mark Williams","PHO",1416,"C",0,0,0,0,100,0.474,0
+"Jericho Sims","MIL",1318,"C",0,0,0,21,79,0.3535,0.1856
+"Yves Missi","NOP",1297,"C",0,0,0,0,100,0.4029,0.1856
+"Andre Drummond","PHI",1231,"C",0,0,0,1,99,0,0.4735
+"Jaxson Hayes","LAL",1207,"C",0,0,0,0,100,0.3685,0.1662
+"Daniel Gafford","DAL",1195,"C",0,0,0,0,100,0.4735,0
+"Mitchell Robinson","NYK",1175,"C",0,0,0,24,76,0.0523,0.4444
+"Jakob Poeltl","TOR",1149,"C",0,0,0,0,100,0.1754,0.3614
+"Robert Williams","POR",1008,"C",0,0,0,5,95,0.2869,0.2617

@@ -1,0 +1,4 @@
+"hdb_name","hdb_cluster","n_players","z_usg_percent","z_ast_percent","z_freq_pnr_handler","z_freq_iso","z_freq_spot_up","z_freq_roll_man","z_freq_cut","z_x3p_ar","z_percent_fga_from_x3_10_range","z_percent_fga_from_x16_3p_range","z_percent_fga_from_x0_3_range","z_percent_dunks_of_fga","z_f_tr","z_orb_percent","z_drb_percent","z_blk_percent","z_stl_percent","pos_pg","pos_sg","pos_sf","pos_pf","pos_c"
+"Pure rim bigs",1,14,-1.23,-1.03,-1.1,-1.37,-1.75,1.45,1.82,-1.97,0.4,-1.41,2.07,1.76,1.32,1.77,1.25,1.46,-0.5,0,0,0,4.3,95.7
+"Main pool",2,201,0.07,0.06,0.18,0.08,0.24,-0.2,-0.21,0.27,-0.15,0.13,-0.19,-0.2,-0.18,-0.24,-0.26,-0.22,0.06,20.4,24.5,24.6,21.3,9.3
+"Outliers",0,64,0.04,0.05,-0.32,0.04,-0.38,0.3,0.26,-0.42,0.39,-0.11,0.15,0.23,0.28,0.37,0.53,0.38,-0.08,16,12.7,13.7,19.5,38.1
