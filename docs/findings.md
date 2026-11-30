@@ -34,6 +34,10 @@ None of the six roles meets the overpaid or underpaid rule.
 - **Main population:** both indexes are above 1, at 1.265 [0.973, 1.709] and 1.264 [1.033, 1.556]. The VORP interval includes 1, so the result is no clear difference.
 - **Robustness:** with the steal % 1.0 role labels (25 Versatile forwards), the indexes are 1.440 [1.111, 2.000] and 1.386 [1.097, 1.777]. That result is overpaid.
 
+**Other roles whose result changes in a robustness check** (steal % 1.0 role labels):
+- **Low-usage wings:** the main-population result is no clear difference, at 1.079 [0.687, 2.086] and 0.835 [0.593, 1.153]. With the steal % 1.0 labels (26 players), the indexes are 0.643 [0.430, 0.973] and 0.643 [0.441, 0.870]. That result is underpaid.
+- **Floor spacers:** the main-population result is no clear difference, at 1.228 [0.819, 2.272] and 0.880 [0.673, 1.130]. With the steal % 1.0 labels (40 players), the indexes are 1.544 [1.040, 2.889] and 0.957 [0.755, 1.205]. That result is metric-dependent.
+
 ## 3. Lead creators are metric-dependent (11 players)
 
 - **VORP:** the index is 0.621 [0.434, 0.813], below 1, and the interval excludes 1.
@@ -94,6 +98,17 @@ Tiers for veteran non-max contracts:
 | With 500-999-minute players (217) | High | 74 | 1.291 [1.115, 1.540] | 1.641 [1.463, 1.892] | overpaid |
 
 Note: low-paid players only reach 1,000 minutes if they play well.
+
+Players by role and tier (Low / Middle / High):
+
+| Role | Main population (166) | With 500-999-minute players (217) |
+|---|---|---|
+| Secondary guards | 9 / 8 / 18 | 15 / 10 / 19 |
+| Versatile forwards | 7 / 4 / 21 | 10 / 6 / 23 |
+| Lead creators | 3 / 1 / 7 | 3 / 1 / 8 |
+| Rim bigs | 13 / 4 / 9 | 17 / 8 / 10 |
+| Floor spacers | 10 / 12 / 7 | 16 / 19 / 7 |
+| Low-usage wings | 15 / 12 / 6 | 25 / 13 / 7 |
 
 ## Limitations
 
