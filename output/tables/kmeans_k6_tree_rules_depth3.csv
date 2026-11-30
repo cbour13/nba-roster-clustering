@@ -1,0 +1,8 @@
+"leaf_node","predicted_cluster","predicted_cluster_name","players","correctly_classified","mixed_leaf","rule","share_of_players"
+8,1,"Secondary guards",53,48,FALSE,"[.91 .00 .09 .00 .00 .00] when pnr_handler_freq >= 0.18 & cut_freq < 0.043 & spot_up_freq >= 0.17","19%"
+9,2,"Versatile forwards",11,7,FALSE,"[.18 .64 .09 .00 .00 .09] when pnr_handler_freq >= 0.18 & cut_freq >= 0.043 & spot_up_freq >= 0.17","4%"
+12,2,"Versatile forwards",56,40,FALSE,"[.00 .71 .20 .04 .00 .05] when pnr_handler_freq < 0.18 & cut_freq < 0.167 & three_pa_rate < 0.43","20%"
+5,3,"Lead creators",25,24,FALSE,"[.00 .04 .96 .00 .00 .00] when pnr_handler_freq >= 0.18 & spot_up_freq < 0.17","9%"
+13,4,"Rim bigs",36,31,FALSE,"[.00 .03 .00 .86 .00 .11] when pnr_handler_freq < 0.18 & cut_freq >= 0.167 & three_pa_rate < 0.43","13%"
+14,5,"Floor spacers",46,33,FALSE,"[.04 .11 .00 .00 .72 .13] when pnr_handler_freq < 0.18 & three_pa_rate >= 0.43 & share_0_3ft < 0.17","16%"
+15,6,"Low-usage wings",52,40,FALSE,"[.06 .10 .02 .00 .06 .77] when pnr_handler_freq < 0.18 & three_pa_rate >= 0.43 & share_0_3ft >= 0.17","19%"

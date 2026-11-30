@@ -37,12 +37,14 @@ nba-roster-clustering/
 ├── prompts/                    # instructions given to Claude Code, by phase
 │   ├── phase2.md
 │   ├── phase3.md
-│   └── phase4.md
+│   ├── phase4.md
+│   └── phase5.md
 ├── r/                          # analysis scripts
 │   ├── 01_get_data.R
 │   ├── 01b_get_salaries_espn.R
 │   ├── 02_clean_merge.R
-│   └── 03_prepare_variables.R
+│   ├── 03_prepare_variables.R
+│   └── 04_kmeans.R
 ├── renv/                       # package environment
 ├── report/                     # final report
 ├── .gitignore
@@ -71,7 +73,7 @@ nba-roster-clustering/
    | 2. Get the data | `01_get_data.R`, `01b_get_salaries_espn.R` |
    | 3. Clean and merge | `02_clean_merge.R` (needs `data/interim/name_fixes.csv`; a copy is in `output/tables/name_fixes_applied.csv`) |
    | 4. Prepare the clustering variables | `03_prepare_variables.R` |
-   | 5. K-means | Not written yet |
+   | 5. K-means | `04_kmeans.R` |
    | 6. HDBSCAN | Not written yet |
    | 7. Compare the two methods | Not written yet |
    | 8. Hybrid players | Not written yet |

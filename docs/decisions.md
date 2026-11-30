@@ -250,3 +250,99 @@ Entry template:
 - **Why:** Named by the user from the loadings. PC1's highest loadings are assist %, usage %, 16 ft-3P share and P&R ball handler frequency; its lowest are cut frequency, offensive rebound %, dunk share and roll-man frequency. PC2's highest are 3PA rate and spot-up frequency; its lowest are 3-10 ft share, usage % and assist %. PC3 is led by steal % (−0.62).
 - **Alternatives considered:** None.
 - **Supersedes:** None.
+
+## 2026-11-29 — Project random seed: 2026
+
+- **Decision:** The project seed is 2026. Every script that uses randomness calls `set.seed(2026)` (CLAUDE.md rule 4); `r/04_kmeans.R` is the first.
+- **Phase / script:** All phases from Phase 5 on.
+- **Why:** Chosen by the user when asked. Any fixed integer works equally well; it's needed so results can be reproduced exactly.
+- **Alternatives considered:** 42.
+- **Supersedes:** None.
+
+## 2026-11-29 — K-means diagnostics settings
+
+- **Decision:** Run k-means (`stats::kmeans`, default Hartigan-Wong algorithm and settings) on the weighted 279-player matrix for k = 2 to 10, with 100 random starts each and `set.seed(2026)` before each k. For each k, record the total within-cluster sum of squares, the average silhouette (`cluster::silhouette` on Euclidean distances in the weighted matrix, the distance k-means uses), the smallest cluster size, and bootstrap stability: `fpc::clusterboot` with 100 resamples (`bootmethod = "boot"`, seed 2026), running the same 100-start k-means on each resample and recording each cluster's mean Jaccard. Profiles are saved for k = 4 to 8. Salary, VORP, Win Shares and BPM are not used. The per-k seed and the silhouette distance are how Claude applied the prompt.
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** Set in the Phase 5 prompt. The user chooses k from these diagnostics. Per the plan, a mean Jaccard of 0.75 or more is stable and below 0.6 is not trustworthy.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — K-means: k = 6
+
+- **Decision:** Use k = 6 for the k-means solution. Clusters are numbered 1 to 6 until the user names them.
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** It passes the user's rules: no cluster below 0.6 Jaccard (lowest 0.672), and the smallest cluster has 33 players. It also separates lead creators from secondary guards, and pure shooters from low-usage wings, which k = 4 lumps together. Caveats: only three of the six clusters reach 0.75 Jaccard (0.884, 0.801, 0.766), and the average silhouette peaks at k = 3. Limitation: defense is measured only by steal %, block % and defensive rebound %, so defensive roles are weakly separated.
+- **Alternatives considered:** k = 4 (all clusters above 0.6 Jaccard, but it combines the groups above); k = 3 (highest silhouette).
+- **Supersedes:** None.
+
+## 2026-11-29 — Final k = 6 fit, distances and centers
+
+- **Decision:** Fit the final k = 6 solution with the same settings as the diagnostics (`set.seed(2026)`, 100 random starts), so the labels match the k = 6 column of `kmeans_labels_k2_10.csv`. Save each player's cluster and his Euclidean distance to all six centers on the weighted matrix (`data/processed/kmeans_k6_players.csv`), and the centers (`data/processed/kmeans_k6_centers.csv`).
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** Set in the Phase 5 prompt. Phase 8 uses the distances to find hybrids.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — Players with 500-999 minutes: nearest k = 6 center, tentative
+
+- **Decision:** Assign each of the 100 players with 500 to 999 minutes to his nearest k = 6 center (Euclidean distance on the weighted matrix built with the Phase 4 settings), flagged as tentative, in a separate file (`data/processed/kmeans_k6_players_500_999.csv`). They don't change the clusters or centers.
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** Set in the Phase 5 prompt. They were not used to fit anything.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — Steal % weight sensitivity test
+
+- **Decision:** Rerun k = 6 with steal % at weight 1.0 and everything else the same, and compare it with the main solution (steal % at 0.5) by the adjusted Rand index (`mclust::adjustedRandIndex`) and a cross-table. To see which clusters changed most, Claude pairs each main cluster with one steal-1.0 cluster so that the most players stay together (best of all 720 one-to-one pairings). Result: adjusted Rand index 0.611, 52 of 279 players move. The main solution keeps steal % at 0.5.
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** The user planned this test when setting steal % to 0.5 in Phase 4.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — Decision tree for reading the k = 6 clusters
+
+- **Decision:** Fit a classification tree (`rpart`, depth 3 at most, other settings at their defaults, `set.seed(2026)` for its internal cross-validation) that predicts the k = 6 cluster from the 17 role variables in their original units (shares 0-1, percentages as stored). Report its accuracy on the same 279 players. It is a guide to the splits that define each cluster, not a prediction model.
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** Set in the Phase 5 prompt; the plan presents the tree as "how to read the clusters".
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — Decision tree: depth 4, with cross-validated accuracy
+
+- **Decision:** The main decision tree has a maximum depth of 4, with every other setting unchanged (`rpart` defaults, `set.seed(2026)`). It is the main tree figure. The depth-3 tree is kept for comparison (`output/tables/kmeans_k6_tree_comparison.csv`, `kmeans_k6_tree_rules_depth3.csv`). Both depths also get 10-fold cross-validated accuracy: Claude assigns the 279 players to 10 random folds with `set.seed(2026)`, uses the same folds for both depths, and predicts each fold with a tree fitted on the other nine. Result: depth 3 has 7 leaves, 79.9% accuracy on the fitted players and 71.0% cross-validated; depth 4 has 9 leaves, 84.2% and 76.7%. The tree is still a reading guide only and doesn't change the cluster labels.
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** The user chose depth 4 because depth 3 classified only 57% of cluster 3.
+- **Alternatives considered:** Depth 3.
+- **Supersedes:** The depth setting in "2026-11-29 — Decision tree for reading the k = 6 clusters" (depth 3).
+
+## 2026-11-29 — Names for the six k-means clusters
+
+- **Decision:** 1 = Secondary guards, 2 = Versatile forwards, 3 = Lead creators, 4 = Rim bigs, 5 = Floor spacers, 6 = Low-usage wings. The names are labels only and don't change any assignment. The lookup table is `data/processed/kmeans_k6_cluster_names.csv`, and the names are used in the Phase 5 tables and the tree figure.
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** Named by the user from the cluster profiles, the highest-minute players and the decision tree.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — Steal % stays at 0.5; the 1.0 test is a limitation
+
+- **Decision:** Keep steal % at weight 0.5 in the main solution. Record the steal % 1.0 test as a limitation: with steal % at 1.0, the adjusted Rand index against the main solution is 0.61 and 52 of 279 players move cluster. The steal % 1.0 labels are saved in `data/processed/kmeans_k6_steal_1.0_labels.csv` for Phase 9.
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** User's decision after the sensitivity test. It confirms "2026-11-29 — Steal % weight 0.5" (Phase 4).
+- **Alternatives considered:** Steal % at 1.0.
+- **Supersedes:** None.
+
+## 2026-11-29 — Versatile forwards and Low-usage wings are the hardest to describe with rules
+
+- **Decision:** Note that clusters 2 (Versatile forwards) and 6 (Low-usage wings) are the hardest to describe with simple rules: they have the lowest cross-validated tree accuracy at depth 4 (66% and 70%). In the tree rules table, the 12-player leaf that predicts Versatile forwards (3PA rate ≥ 0.43, 0-3 ft share < 0.17, 3-10 ft share ≥ 0.16; 5 of 12 correct) is flagged as mixed. Claude flags a leaf as mixed when its predicted cluster is under half of its players; only that leaf qualifies.
+- **Phase / script:** Phase 5, `r/04_kmeans.R`
+- **Why:** User's note from the Phase 5 review.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-29 — Future work: better defensive data
+
+- **Decision:** List better defensive data as future work. Defense is measured only by steal %, block % and defensive rebound %, so defensive roles are weakly separated in the clusters.
+- **Phase / script:** Phase 5 review; for the limitations section of the report.
+- **Why:** User's note from the Phase 5 review.
+- **Alternatives considered:** None.
+- **Supersedes:** None.

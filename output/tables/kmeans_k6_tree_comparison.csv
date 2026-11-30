@@ -1,0 +1,16 @@
+"measure","players","depth_3","depth_4"
+"leaves",,7,9
+"accuracy, fitted players",279,0.799,0.842
+"accuracy, 10-fold cross-validated",279,0.71,0.767
+"cluster 1 (Secondary guards) accuracy, fitted players",55,0.873,0.873
+"cluster 2 (Versatile forwards) accuracy, fitted players",59,0.797,0.864
+"cluster 3 (Lead creators) accuracy, fitted players",42,0.571,0.81
+"cluster 4 (Rim bigs) accuracy, fitted players",33,0.939,0.939
+"cluster 5 (Floor spacers) accuracy, fitted players",36,0.917,0.861
+"cluster 6 (Low-usage wings) accuracy, fitted players",54,0.741,0.741
+"cluster 1 (Secondary guards) accuracy, 10-fold cross-validated",55,0.8,0.8
+"cluster 2 (Versatile forwards) accuracy, 10-fold cross-validated",59,0.661,0.661
+"cluster 3 (Lead creators) accuracy, 10-fold cross-validated",42,0.548,0.786
+"cluster 4 (Rim bigs) accuracy, 10-fold cross-validated",33,0.879,0.879
+"cluster 5 (Floor spacers) accuracy, 10-fold cross-validated",36,0.639,0.861
+"cluster 6 (Low-usage wings) accuracy, 10-fold cross-validated",54,0.741,0.704
