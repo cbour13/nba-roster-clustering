@@ -16,7 +16,6 @@ This project groups 2025-26 NBA players into types by how they're used, then aud
 - The audit uses veteran non-max contracts only.
 - A cluster is called overpaid or underpaid only when VORP and Win Shares agree.
 
-The full plan is in [`docs/NBA Roster Strategy Clustering Build Plan.md`](docs/NBA%20Roster%20Strategy%20Clustering%20Build%20Plan.md).
 
 ## Project structure
 
@@ -35,16 +34,6 @@ nba-roster-clustering/
 ├── output/
 │   ├── figures/                # saved figures (final/ holds the report and slide charts)
 │   └── tables/                 # saved tables
-├── prompts/                    # instructions given to Claude Code, by phase
-│   ├── phase2.md
-│   ├── phase3.md
-│   ├── phase4.md
-│   ├── phase5.md
-│   ├── phase6.md
-│   ├── phase7.md
-│   ├── phase8.md
-│   ├── phase9.md
-│   └── phase10.md
 ├── r/                          # analysis scripts
 │   ├── 01_get_data.R
 │   ├── 01b_get_salaries_espn.R
@@ -76,23 +65,6 @@ nba-roster-clustering/
    - Run `r/01b_get_salaries_espn.R` to get the ESPN salaries.
    - Copy the five play-type tables from nba.com/stats by hand. `r/01_get_data.R` pulls them with hoopR, but NBA.com timed out, so the current files were copied by hand.
    - Create `cap_reference.csv` from the values in `docs/data_sources.md`.
-5. Run the scripts in `r/` in numeric order. There is one script per phase, except Phase 2, which has one per data source.
-
-   | Phase | Script |
-   |---|---|
-   | 1. Setup | None (done by hand) |
-   | 2. Get the data | `01_get_data.R`, `01b_get_salaries_espn.R` |
-   | 3. Clean and merge | `02_clean_merge.R` (needs `data/interim/name_fixes.csv`; a copy is in `output/tables/name_fixes_applied.csv`) |
-   | 4. Prepare the clustering variables | `03_prepare_variables.R` |
-   | 5. K-means | `04_kmeans.R` |
-   | 6. HDBSCAN | `05_hdbscan.R` |
-   | 7. Compare the two methods | `06_compare.R` |
-   | 8. Hybrid players | `07_hybrids.R` |
-   | 9. Value audit | `08_value.R` |
-   | 10. Visuals | `09_visuals.R` |
-   | 11. Strategy, write-up and final checks | Not written yet |
-
-6. Render the report in `report/`.
 
 ## Data
 
