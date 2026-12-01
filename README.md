@@ -33,7 +33,7 @@ nba-roster-clustering/
 │   ├── findings.md             # value audit findings (Phase 9)
 │   └── NBA Roster Strategy Clustering Build Plan.md
 ├── output/
-│   ├── figures/                # saved figures
+│   ├── figures/                # saved figures (final/ holds the report and slide charts)
 │   └── tables/                 # saved tables
 ├── prompts/                    # instructions given to Claude Code, by phase
 │   ├── phase2.md
@@ -43,7 +43,8 @@ nba-roster-clustering/
 │   ├── phase6.md
 │   ├── phase7.md
 │   ├── phase8.md
-│   └── phase9.md
+│   ├── phase9.md
+│   └── phase10.md
 ├── r/                          # analysis scripts
 │   ├── 01_get_data.R
 │   ├── 01b_get_salaries_espn.R
@@ -53,7 +54,8 @@ nba-roster-clustering/
 │   ├── 05_hdbscan.R
 │   ├── 06_compare.R
 │   ├── 07_hybrids.R
-│   └── 08_value.R
+│   ├── 08_value.R
+│   └── 09_visuals.R
 ├── renv/                       # package environment
 ├── report/                     # final report
 ├── .gitignore
@@ -87,7 +89,7 @@ nba-roster-clustering/
    | 7. Compare the two methods | `06_compare.R` |
    | 8. Hybrid players | `07_hybrids.R` |
    | 9. Value audit | `08_value.R` |
-   | 10. Visuals | Not written yet |
+   | 10. Visuals | `09_visuals.R` |
    | 11. Strategy, write-up and final checks | Not written yet |
 
 6. Render the report in `report/`.

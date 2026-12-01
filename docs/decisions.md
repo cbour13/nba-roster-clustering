@@ -456,3 +456,45 @@ Entry template:
 - **Why:** Added by the user after seeing results, because the clearest overpaid players were mostly mid-size veteran deals and the clearest underpaid players mostly small deals.
 - **Alternatives considered:** None.
 - **Supersedes:** None.
+
+## 2026-11-30 — Final chart colors (role-to-color table)
+
+- **Decision:** One Okabe-Ito color per k-means role, the same in every final chart:
+
+  | Role | Color | Hex |
+  |---|---|---|
+  | Secondary guards | sky blue | `#56B4E9` |
+  | Versatile forwards | bluish green | `#009E73` |
+  | Lead creators | vermillion | `#D55E00` |
+  | Rim bigs | reddish purple | `#CC79A7` |
+  | Floor spacers | orange | `#E69F00` |
+  | Low-usage wings | blue | `#0072B2` |
+
+  HDBSCAN groups: Pure rim bigs use the Rim bigs color (`#CC79A7`), since all 14 are k-means Rim bigs; Main pool, the one extra color, is Okabe-Ito black (`#000000`); Outliers are gray (`#9E9E9E`), and gray is used for nothing else. Okabe-Ito yellow (`#F0E442`) is not used because it is hard to see on a light background.
+- **Phase / script:** Phase 10, `r/09_visuals.R`
+- **Why:** The user asked for the Okabe-Ito colorblind-safe palette, one color per role, gray for HDBSCAN Outliers only, and one extra color for the Main pool, which Claude picked.
+- **Alternatives considered:** Yellow for the Main pool (too faint on white).
+- **Supersedes:** The placeholder colors used in the Phase 5 to 9 figures (those figures are unchanged).
+
+## 2026-11-30 — Final chart design details
+
+- **Decision:** How Claude built the Phase 10 charts. All of them come from saved outputs, and no analysis changes.
+  - **2D maps:** each hull covers the 90% of a group's players closest to its center, measured in the PC1-PC2 map. HDBSCAN Outliers get no hull, since they are noise. Hybrids (ratio above 0.75) are drawn as hollow markers and the 13 unique players as triangles (hollow if also hybrid). Group names and player names are placed by one label-repel layer (seed 2026), so they don't overlap.
+  - **Role profile heatmap:** colors run from blue (`#2166AC`) below average through gray (`#EBEBEB`) at zero to red (`#B2182B`) above, with each signed value printed in its cell.
+  - **Price-index charts:** filled bars are VORP and outlined bars are Win Shares, with 95% intervals, a line at 1, and the result under the user's rule printed at the right. The salary-tier chart shows the main population (166 players) and is marked exploratory.
+  - **Decision tree:** refitted with the same data, settings and seed as Phase 5, and checked to give the same rules.
+  - **3D GIF:** rgl can't render on this machine (no OpenGL snapshot support without XQuartz), so the frames are built in R instead. Each frame rotates the PC1-PC3 scores about the vertical axis, PC3 is flipped so higher means more steals, and the view is tilted 20° from above. Points are drawn far to near, with nearer points slightly larger, and gifski joins 100 frames at 10 frames per second into a 10-second seamless loop. Roles are also shown by marker shape. Six players are labeled, one per role: Derrick White, Amen Thompson, Jokić, Gobert, DiVincenzo, Mikal Bridges.
+  - **Grayscale:** every chart was checked in grayscale. Where colors alone couldn't be told apart, labels, shapes or printed values carry the groups.
+- **Phase / script:** Phase 10, `r/09_visuals.R`
+- **Why:** Needed to carry out the Phase 10 prompt. The titles are the user's, except the salary-against-production chart, which has a descriptive title.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-11-30 — Chart 04 remade with rgl (new file; the earlier GIF is kept)
+
+- **Decision:** Add `output/figures/final/04b_roles_3d_rotation_rgl.gif`, the rotating 3D chart drawn with rgl, and keep `04_roles_3d_rotation.gif` unchanged. Same colors, marker shapes, six labels (Derrick White, Amen Thompson, Jokić, Gobert, DiVincenzo, Mikal Bridges), flipped PC3 and caption as the earlier GIF, and the same 10-second seamless loop (100 frames at 10 frames per second, 3.6° per frame, viewed from 20° above). rgl draws the 3D scene in an X11 window and takes a snapshot of each frame. The title, legend and caption are drawn once in R and stacked around every frame with magick. gifski joins the frames.
+- **Setup this needed:** The first rgl install (Posit Package Manager binary) had no OpenGL, so rgl 1.3.36 was reinstalled from CRAN, whose macOS build includes OpenGL. The user installed XQuartz, and Claude started it (`open -a XQuartz`) so rgl could open a window. `r/09_visuals.R` skips this chart with a message if rgl can't open a window.
+- **Phase / script:** Phase 10, `r/09_visuals.R`
+- **Why:** Requested by the user once XQuartz was installed.
+- **Alternatives considered:** None.
+- **Supersedes:** The statement in "2026-11-30 — Final chart design details" that rgl can't render on this machine. That held for the first install and is no longer true.
