@@ -59,3 +59,8 @@ data/
 
 # macOS folder settings
 .DS_Store
+
+# Kept locally only (removed from the repository on GitHub)
+docs/CLAUDE.md
+docs/NBA Roster Strategy Clustering Build Plan.md
+prompts/

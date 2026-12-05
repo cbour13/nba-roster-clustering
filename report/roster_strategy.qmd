@@ -1,0 +1,1183 @@
+---
+pagetitle: "NBA roster strategy · 2025-26"
+format:
+  html:
+    embed-resources: true
+    html-math-method: plain   # no MathJax: no formulas, and nothing may load from the web
+    page-layout: custom
+    title-block-style: none
+    toc: false
+    anchor-sections: false
+    theme: [default, site.scss]
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+# Phase 11: the presentation as a structured demo app: a fixed sidebar on
+# the left and one view at a time. Everything shown is read from saved
+# outputs (output/tables, output/figures, data/processed); no new analysis.
+# Every number on the page comes from a table by code.
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+})
+rd   <- function(path) utils::read.csv(path, check.names = FALSE, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+tab  <- function(f) rd(file.path("..", "output", "tables", f))
+proc <- function(f) rd(file.path("..", "data", "processed", f))
+kbl  <- function(df, align = NULL) knitr::kable(df, format = "html", escape = FALSE, align = align, row.names = FALSE)
+raw_html <- function(...) cat("```{=html}\n", ..., "\n```\n", sep = "")
+
+money   <- function(x) ifelse(is.na(x), "—", paste0("$", formatC(x, format = "f", digits = 0, big.mark = ",")))
+money_m <- function(x, d = 1) ifelse(is.na(x), "—", paste0("$", formatC(x / 1e6, format = "f", digits = d), "M"))
+num     <- function(x, d = 0) formatC(x, format = "f", digits = d, big.mark = ",")
+pct     <- function(x, d = 1) paste0(formatC(100 * x, format = "f", digits = d), "%")
+ix      <- function(v, lo, hi) ifelse(is.na(v), "—", sprintf("%.2f [%.2f, %.2f]", v, lo, hi))
+nice    <- function(x) { x <- gsub("_", " ", x); paste0(toupper(substr(x, 1, 1)), substr(x, 2, nchar(x))) }
+
+# Phase 10 colors (docs/decisions.md).
+role_cols <- c("Secondary guards" = "#56B4E9", "Versatile forwards" = "#009E73", "Lead creators" = "#D55E00",
+               "Rim bigs" = "#CC79A7", "Floor spacers" = "#E69F00", "Low-usage wings" = "#0072B2")
+hdb_cols  <- c("Pure rim bigs" = "#CC79A7", "Main pool" = "#000000", "Outliers" = "#9E9E9E")
+chip <- function(name, cols = role_cols) {
+  col <- unname(cols[name])
+  ifelse(is.na(col), name, sprintf('<span class="chip" style="background:%s"></span>%s', col, name))
+}
+
+# Tables and data.
+players     <- proc("players_2025_26.csv")
+players_all <- rd(file.path("..", "data", "interim", "players_all_2025_26.csv"))
+cap         <- rd(file.path("..", "data", "raw", "cap_reference.csv"))          # read only
+spot_up     <- rd(file.path("..", "data", "raw", "playtype_spot_up.csv"))       # read only
+row_counts  <- tab("row_counts_phase3.csv")
+settings    <- tab("variable_settings_phase4.csv")
+pcvar       <- tab("pca_variance_explained.csv")
+kdiag       <- tab("kmeans_diagnostics.csv")
+kprof       <- tab("kmeans_profile_k6.csv")
+knames      <- proc("kmeans_k6_cluster_names.csv")
+tree_cmp    <- tab("kmeans_k6_tree_comparison.csv")
+steal_ari   <- tab("kmeans_k6_steal_sensitivity_ari.csv")
+hdiag       <- tab("hdbscan_diagnostics.csv")
+hprof       <- tab("hdbscan_final_profile.csv")
+cmp_agree   <- tab("compare_agreement.csv")
+cmp_xt      <- tab("compare_crosstab.csv")
+hy_role     <- tab("hybrids_by_role.csv")
+hy_test     <- tab("value_hybrid_test.csv")
+hy_cor      <- tab("value_hybrid_correlations.csv")
+vrole       <- tab("value_role_price_index.csv")
+vrob        <- tab("value_role_price_index_robustness.csv")
+vtier       <- tab("value_salary_tier_index.csv")
+vctx        <- tab("value_contract_group_context.csv")
+vside       <- tab("value_paid_under_1000_min.csv")
+xcheck      <- tab("salary_crosscheck.csv")
+fixes       <- tab("name_fixes_applied.csv")
+km_p        <- proc("kmeans_k6_players.csv")
+hdb_p       <- proc("hdbscan_final_players.csv")
+hdb_lab     <- proc("hdbscan_labels.csv")
+hyb         <- proc("hybrids_2025_26.csv")
+pcs         <- proc("pca_scores_2025_26.csv")
+role_levels <- knames$name[order(knames$cluster)]
+hdb_levels  <- c("Pure rim bigs", "Main pool", "Outliers")
+
+# Numbers used in the text, all derived from the tables above.
+n_all   <- nrow(players_all)
+n_final <- nrow(players)
+n_main  <- sum(vrole$players)
+min_filter <- sub(".*?([0-9,]+)-minute.*", "\\1", grep("minute filter", row_counts$step, value = TRUE)[1])
+k_range <- range(kdiag$k)
+k_final <- nrow(knames)
+k_row   <- kdiag[kdiag$k == k_final, ]
+k_jacc  <- as.numeric(strsplit(k_row$cluster_jaccards, ", ")[[1]])
+sil_best_k <- kdiag$k[which.max(kdiag$avg_silhouette)]
+run_cols  <- setdiff(names(hdb_lab), c("player_id", "player"))
+final_lab <- hdb_p$hdb_cluster[match(hdb_lab$player_id, hdb_p$player_id)]
+hdb_run   <- run_cols[vapply(run_cols, function(cn) identical(hdb_lab[[cn]], final_lab), logical(1))][1]
+hdb_minpts <- as.integer(sub(".*minpts", "", hdb_run))
+hdb_row    <- hdiag[hdiag$run == hdb_run, ]
+n_runs_pass <- sum(hdiag$passes_user_rule)
+grp_n <- setNames(hprof$n_players, hprof$hdb_name)
+cutoffs  <- as.numeric(sub("hybrid cutoff ", "", unique(hy_test$test)))
+cut_main <- cutoffs[1]
+n_extreme <- sum(hyb$is_extreme)
+hy_all   <- hy_role[hy_role$role == "All players", ]
+pc2_var  <- pcvar$cumulative_share[2]; pc3_var <- pcvar$cumulative_share[3]
+mle      <- as.numeric(gsub("[$,]", "", regmatches(vtier$tier, gregexpr("\\$[0-9,]+", vtier$tier)) |> unlist() |> unique()))
+taxpayer_mle <- min(mle); nontaxpayer_mle <- max(mle)
+capv <- function(item) cap$value[cap$item == item]
+lc <- vrole[vrole$role == "Lead creators", ]
+
+# Player pricing screen (Phase 9 section 11, added after professor feedback).
+plab <- tab("value_player_labels.csv")
+pcnt <- tab("value_player_label_counts.csv")
+pset <- tab("value_player_rule_settings.csv")
+pchk <- tab("value_professor_checks.csv")
+pval <- function(s) pset$value[pset$setting == s]
+z_cut      <- as.numeric(pval("standardized residual threshold"))
+stable_pct <- as.numeric(pval("stable if label kept in at least"))
+n_resample <- as.numeric(pval("stability resamples"))
+low_tier_txt <- sub("salary up to ", "", pval("low salary tier (never labeled overpriced)"))
+n_traded <- sum(grepl("^[0-9]+TM$", players$team))
+n_distinct_players <- length(unique(players$player_id))
+stopifnot(all(!grepl("FAIL", pchk$result)))
+# Players named in the author's text: salary read from the label table, and a
+# check that each still carries the label the text gives him.
+sal_m <- function(name) money_m(plab$salary_2025_26[plab$player == name])
+has_label <- function(name, label, stable) {
+  r <- plab[plab$player == name, ]
+  nrow(r) == 1 && r$label == label && r$stable == stable
+}
+stopifnot(has_label("Neemias Queta", "underpriced", TRUE), has_label("Derrick White", "underpriced", TRUE),
+          has_label("Patrick Williams", "overpriced", TRUE), has_label("Trey Murphy III", "underpriced", FALSE))
+p_all   <- pcnt[pcnt$role == "All roles", ]
+flagged <- plab[plab$label %in% c("underpriced", "overpriced"), ]
+over_stable_min <- min(plab$salary_2025_26[plab$label == "overpriced" & plab$stable])
+```
+
+```{r sidebar}
+#| results: asis
+# The sidebar: the eight sections in order (Visualizations & Results with its
+# views underneath) and the appendix. Always visible, at every screen width.
+nav <- list(
+  list("view-summary", "1", "Executive Summary"),
+  list("view-context", "2", "Business Question & Context"),
+  list("view-data", "3", "Data Description"),
+  list("view-methods", "4", "Methodology"),
+  list("view-roles", "5", "Visualizations & Results"),
+  list("view-roles", "", "Player roles", TRUE),
+  list("view-maps", "", "Cluster maps", TRUE),
+  list("view-compare", "", "Methods compared", TRUE),
+  list("view-hybrids", "", "Hybrid players", TRUE),
+  list("view-value", "", "Value audit", TRUE),
+  list("view-pricing", "", "Player pricing", TRUE),
+  list("view-lookup", "", "Player lookup", TRUE),
+  list("view-implications", "6", "Managerial Implications"),
+  list("view-limits", "7", "Limitations & Risks"),
+  list("view-conclusion", "8", "Conclusion"),
+  list("view-appendix", "A", "Appendix and More Charts")
+)
+items <- vapply(nav, function(n) {
+  sub <- length(n) > 3 && isTRUE(n[[4]])
+  sprintf('<li%s><a href="#%s" data-view="%s"%s><span class="num">%s</span>%s</a></li>',
+          if (sub) ' class="sub"' else "", n[[1]], n[[1]], if (sub) "" else ' data-main="1"', n[[2]], n[[3]])
+}, character(1))
+raw_html(
+  '<aside class="app-sidebar">',
+  '<div class="app-brand"><div class="name">NBA roster strategy</div>',
+  '<div class="sub">Player roles, clustering and value · 2025-26</div></div>',
+  '<ul class="app-nav">', paste(items, collapse = "\n"), '</ul>',
+  sprintf('<div class="app-foot"><a class="app-repo" href="%s" target="_blank" rel="noopener">%s<span>Code on GitHub</span></a>%s players with %s+ minutes · %s roles · value audit on %s veteran non-max contracts</div>',
+          "https://github.com/cbour13/nba-roster-clustering",
+          # GitHub mark drawn inline, so nothing is loaded from the web.
+          '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
+          num(n_final), min_filter, k_final, num(n_main)),
+  '</aside>'
+)
+```
+
+:::::::::: {.app-main}
+
+<!-- ===================================================================== -->
+::::: {#view-summary .view}
+
+[Executive Summary]{.eyebrow}
+
+# NBA roster strategy in the apron era
+
+[Which player types did teams overpay or underpay in 2025-26, and how should a GM build a roster under the aprons?]{.view-sub}
+
+```{r kpis}
+#| results: asis
+kpi <- function(v, l) sprintf('<div class="kpi"><div class="v">%s</div><div class="l">%s</div></div>', v, l)
+raw_html('<div class="kpis">',
+  kpi(num(n_final), sprintf("players with %s+ minutes (of %s)", min_filter, num(n_all))),
+  kpi(k_final, "k-means roles"),
+  kpi(nrow(hprof), sprintf("HDBSCAN groups (%s Outliers)", grp_n[["Outliers"]])),
+  kpi(pct(hy_all$hybrid_share_075), sprintf("hybrids (ratio above %.2f)", cut_main)),
+  kpi(num(n_main), "veteran non-max contracts in the value audit"),
+  '</div>')
+```
+
+:::: {.card-panel}
+### Executive summary
+**General Insight:** Don't look for a bargain role. Roles blend together and are priced about evenly. The savings are in the contracts the apron hold down.
+
+- **Player roles overlap heavily.** K-means sorts 279 players into six roles, but HDBSCAN finds only one distinct type, the pure rim big, and 45% of players sit between two roles. That pattern is consistent with a positionless style of play.
+- **No role was clearly over- or underpaid in 2025-26.** Hybrid players were priced like everyone else.
+- **Contract type and size mattered more than role.** Rookie-scale production cost 27% to 40% less than veteran production, and small veteran deals cost about 70% less per unit than the population rate.
+- **Availability was the largest overpay.** Ten players earned about $416M while playing under 1,000 minutes each.
+
+**What a GM should do:** avoid overpriced mid-size deals near the aprons, use cap room to collect good contracts from apron teams, and fill missing roles at fair prices.
+
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-context .view}
+
+[Business Question & Context]{.eyebrow}
+
+# The question and the cap rules
+
+[What a GM is trying to decide, and the 2025-26 rules that shape it.]{.view-sub}
+
+:::: {.card-panel}
+### The question
+
+> How should an NBA general manager structure a roster that fits today's style of play while getting the most value out of a limited salary cap?
+
+- We group the `r num(n_final)` players with `r min_filter`+ minutes in 2025-26 into types by **how they are used**, not by how good they are.
+- Then we audit **what teams paid each type against what it produced**, using the `r num(n_main)` veteran non-max contracts, the deals a GM actually negotiates.
+- The aprons make every mid-size contract a trade-off, so knowing which types are cheap or expensive per unit of production matters more than ever.
+::::
+
+:::: {.card-panel}
+### The 2025-26 cap rules
+
+```{r cap-table}
+cap_tbl <- data.frame(
+  Rule = c("Salary cap", "First apron", "Second apron", "Non-taxpayer mid-level exception", "Taxpayer mid-level exception",
+           "Max contract tiers"),
+  Amount = c(money(capv("salary_cap")), money(capv("first_apron")), money(capv("second_apron")),
+             money(nontaxpayer_mle), money(taxpayer_mle),
+             paste(pct(cap$value[grepl("^max_contract_tier", cap$item)], 0), collapse = ", ")),
+  `What it means for a GM` = c("Spending limit for signing free agents with cap space",
+                               "Above it: no sign-and-trades in, smaller exceptions, tighter trade rules",
+                               "Above it: no mid-level exception, frozen draft picks, no salary aggregation in trades",
+                               "Main tool for teams under the first apron to add a veteran",
+                               "The smaller exception left to teams above the first apron",
+                               "Share of the cap a max contract pays, by years of service"),
+  check.names = FALSE)
+kbl(cap_tbl, align = c("l", "r", "l"))
+```
+
+[Cap and aprons: NBA.com 2025-26 announcement (`data/raw/cap_reference.csv`). Mid-level exceptions: the salary-tier cutoffs in `output/tables/value_salary_tier_index.csv`.]{.tiny .muted}
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-data .view}
+
+[Data Description]{.eyebrow}
+
+# Data and variables
+
+[Where the data come from, who is in the sample, and what the clustering is allowed to see.]{.view-sub}
+
+::: {.grid-2}
+:::: {.card-panel}
+### Sources
+
+- **Basketball-Reference** season stats (Kaggle "NBA Stats (1947-present)" and its GitHub mirror)
+- **NBA.com play types**, copied by hand from nba.com/stats
+- **ESPN** 2025-26 salaries; `salary.csv` (gabriel1200/site_Data) as a cross-check only
+- **NBA.com** cap and apron levels
+::::
+:::: {.card-panel}
+### Sample
+
+```{r sample-table}
+kbl(data.frame(Step = c("All 2025-26 players", paste0(min_filter, "+ minutes (clustering sample)"),
+                        "Veteran non-max contracts (value audit)"),
+               Players = num(c(n_all, n_final, n_main))), align = c("l", "r"))
+```
+
+- **One row per player:** `r num(n_final)` rows, `r num(n_distinct_players)` distinct players; the `r n_traded` traded players are combined into one row each.
+- **One season:** every salary, cap, apron and exception figure is for 2025-26 (one known exception, Dončić's ESPN salary; see Limitations).
+::::
+:::
+
+:::: {.card-panel}
+### The `r nrow(settings)` role variables, by block
+
+```{r role-vars}
+block_names <- c(creation = "Creation", play_type = "Play type", shot_profile = "Shot profile",
+                 interior = "Interior", perimeter_defense = "Defense")
+rv <- settings |>
+  group_by(block) |>
+  summarise(Variables = paste(label, collapse = ", "), n = n(), Weight = first(weight), .groups = "drop") |>
+  mutate(Block = block_names[block], order = match(block, names(block_names))) |>
+  arrange(order) |>
+  transmute(Block, Variables, `Variables in block` = n, `Weight per variable` = sprintf("%.2f", Weight))
+kbl(rv, align = c("l", "l", "r", "r"))
+```
+
+[Each block counts equally in the distances (weight = 1 / √(block size)); steal % is weighted down so it carries one variable's share.]{.tiny .muted}
+::::
+
+:::: {.card-panel}
+### Value variables held out
+
+The clustering sees **only how players are used**. These are kept out and used afterwards, to describe and price the roles:
+
+- **Pay:** 2025-26 salary (ESPN), contract group (rookie scale, max level, veteran non-max, and others)
+- **Production:** VORP and Win Shares (both used for every price result), BPM, true shooting %
+- **Shooting quality:** regressed 3P% (raw 3P% pulled toward the league average)
+- **Profile:** age, years of experience, All-Star selection, position mix
+
+[Why: if quality went into the clustering, the clusters would become "good" and "bad" players, and any finding that a type is underpaid would be true by construction.]{.tiny .muted}
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-methods .view}
+
+[Methodology]{.eyebrow}
+
+# How the groups and prices are built
+
+[Two clustering methods, one measure of in-between players, one price measure with a fixed decision rule, and a player-level screen.]{.view-sub}
+
+::: {.grid-2}
+:::: {.card-panel}
+### K-means: `r k_final` player roles
+
+- Grouped the `r num(n_final)` players on the `r nrow(settings)` weighted role variables, testing k = `r k_range[1]` to `r k_range[2]`.
+- For each k: how tight the groups are, how well separated they are (silhouette), and how **stable** each group is when the data are resampled.
+- **Chosen: k = `r k_final`**, the largest k where no group is unstable under resampling (lowest stability score `r sprintf("%.3f", k_row$lowest_jaccard)`; smallest group `r k_row$smallest_cluster` players).
+- A shallow decision tree turns the groups into plain rules.
+::::
+:::: {.card-panel}
+### HDBSCAN: density-based groups
+
+- Finds groups only where players are **densely packed**, and labels everyone else as an outlier instead of forcing them into a group.
+- Run on the first three principal components; the minimum group size of **`r hdb_minpts`** was chosen by a rule set before any run: at least two groups, under half the players as outliers, every group stable under resampling (`r n_runs_pass` settings passed).
+- **Result:** one Main pool (`r grp_n[["Main pool"]]` players), a core of Pure rim bigs (`r grp_n[["Pure rim bigs"]]`), and `r grp_n[["Outliers"]]` Outliers.
+::::
+:::
+
+::: {.grid-2}
+:::: {.card-panel}
+### The hybrid ratio
+
+- For each player: **distance to his own role's center ÷ distance to the next-closest role's center**.
+- Near 0: a clear example of his role. Near 1: halfway between two roles.
+- **Hybrid** if the ratio is above `r sprintf("%.2f", cut_main)` (checked again at `r paste(sprintf("%.2f", sort(setdiff(cutoffs, cut_main))), collapse = " and ")`).
+- **Unique** if he is far from every role center (`r n_extreme` players).
+::::
+:::: {.card-panel}
+### The price index and the decision rule
+
+- **Price index** for a group = its salary per unit of production ÷ the same for all `r num(n_main)` veteran non-max players. Above 1: the group cost more per unit; below 1: less.
+- Computed with **VORP** and with **Win Shares**, each with a bootstrap interval.
+- **Over- or underpaid** only if both indexes are on the same side of 1 and neither interval includes 1. **Metric-dependent** if they fall on opposite sides and at least one interval excludes 1. Otherwise **no clear difference**.
+- Rookie-scale and max contracts are set by the CBA, so they are context only.
+::::
+:::
+
+:::: {.card-panel}
+### The player rule: underpriced, fairly priced, overpriced
+
+- For each of the `r num(n_main)` veteran non-max players: how far his VORP and his Win Shares sit above or below his role's salary trend line, measured in standard deviations of that role's distances from the line.
+- **Underpriced:** both more than `r z_cut` standard deviation above the line. **Overpriced:** both more than `r z_cut` below. Otherwise **fairly priced**.
+- Players paid up to `r low_tier_txt` (the low salary tier) are never labeled overpriced; they are shown as **not assessed**.
+- **Stable label:** the player keeps his label in at least `r pct(stable_pct, 0)` of `r num(n_resample)` resamples of players within his role, with the trend lines refit each time.
+- **This is a screen, not a test.** It points to players worth a closer look. Statistical claims are made only for groups.
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-roles .view}
+
+[Visualizations & Results]{.eyebrow}
+
+# Player roles
+
+[How many roles the data support, what defines each one, and who is in it.]{.view-sub}
+
+:::: {.card-panel}
+![](../output/figures/final/01_choosing_k.png){fig-alt="Within-cluster sum of squares, average silhouette and lowest cluster Jaccard for k = 2 to 10, with k = 6 marked."}
+
+::: takeaway
+Five clusters is unstable because there are two equally good ways to use the fifth one. Six is the first k with room for both, which is why stability recovers there and falls again at seven.
+:::
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- At k = `r k_final`, the six groups' stability scores (mean Jaccard) are `r paste(sprintf("%.3f", k_jacc), collapse = ", ")`; the lowest is `r sprintf("%.3f", min(k_jacc))`.
+- The average silhouette peaks at k = `r sil_best_k` (`r sprintf("%.3f", max(kdiag$avg_silhouette))`); at k = `r k_final` it is `r sprintf("%.3f", k_row$avg_silhouette)`. Low silhouettes at every k mean the league is a continuum, not separate boxes.
+- Caution: only some of the six groups are strongly stable; the weakest sits just above the cutoff.
+:::
+::::
+
+:::: {.card-panel}
+![](../output/figures/final/02_role_profiles.png){fig-alt="Heatmap of each role's average z-score on the 17 role variables."}
+
+::: takeaway
+This table displays each group's z-score on each variable used. Some brief interpretations:
+
+- **Versatile forwards:** A unique quality of this group is that no variable has a z-score above 1. This is consistent with how we interpret this group: jack of all trades, master of none.
+- **Lead creators:** Predictably, Lead creators have the highest usage by a considerable margin. The trend of heliocentric basketball manifests itself in the table.
+- **Rim bigs:** A direct effect of the high usage in the Lead creators role is present in the Rim bigs group. Cut frequency and 3PA rate have high and low z-scores, respectively. This captures the trend of teams using their lead creators to prioritize lob opportunities for bigs as spacing has become more relevant in basketball strategy.
+
+:::
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Values are average z-scores within each role: +1 means one standard deviation above the `r num(n_final)`-player average.
+- Caution: defense enters only through steal %, block % and defensive rebound %, so defensive roles are weakly separated.
+:::
+::::
+
+:::: {.card-panel}
+### The six roles
+
+```{r roles-table}
+zc  <- grep("^z_", names(kprof), value = TRUE)
+lab <- setNames(settings$label, paste0("z_", settings$variable))
+traits <- apply(kprof[zc], 1, function(z) {
+  o <- order(-z)[1:3]
+  paste(sprintf("%s (%+.1f)", lab[zc[o]], z[o]), collapse = "; ")
+})
+# Examples: the three players with the most minutes in each role, except that
+# Lead creators shows Luka Dončić in place of Jamal Murray (author's choice of a
+# premier creator). The check stops the render if he is not in that role.
+swap <- c("Jamal Murray" = "Luka Dončić")
+stopifnot(km_p$km_name[match(swap, km_p$player)] == km_p$km_name[match(names(swap), km_p$player)])
+examples <- vapply(strsplit(kprof$top8_by_minutes, "; "), function(x) {
+  x <- head(x, 3)
+  x[x %in% names(swap)] <- swap[x[x %in% names(swap)]]
+  paste(x, collapse = ", ")
+}, character(1))
+kbl(data.frame(Role = chip(kprof$cluster_name), Players = kprof$n_players,
+               `Defining traits (average z-score)` = traits, Examples = examples, check.names = FALSE),
+    align = c("l", "r", "l", "l"))
+```
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Stability by role (mean Jaccard): `r paste(sprintf("%s %.2f", kprof$cluster_name, kprof$mean_jaccard), collapse = "; ")`.
+- The decision tree classifies `r pct(tree_cmp$depth_4[tree_cmp$measure == "accuracy, 10-fold cross-validated"])` of players correctly in cross-validation; Versatile forwards and Low-usage wings are the hardest roles to describe with simple rules.
+:::
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-maps .view}
+
+[Visualizations & Results]{.eyebrow}
+
+# Cluster maps
+
+[Every player on the two main dimensions of play style, then in three dimensions. Hover for details.]{.view-sub}
+
+:::: {.card-panel}
+### K-means draws six roles; HDBSCAN finds one mass, a rim-big core and outliers
+
+```{r cluster-map}
+map <- pcs |>
+  select(player_id, player, team, pc1, pc2, pc3) |>
+  inner_join(km_p |> select(player_id, role = km_name), by = "player_id") |>
+  inner_join(hdb_p |> select(player_id, hdb = hdb_name), by = "player_id") |>
+  inner_join(hyb |> select(player_id, hybrid_ratio, is_hybrid, is_extreme), by = "player_id") |>
+  mutate(symbol = case_when(is_extreme & is_hybrid ~ "triangle-up-open", is_extreme ~ "triangle-up",
+                            is_hybrid ~ "circle-open", TRUE ~ "circle"),
+         hover = sprintf("<b>%s</b> (%s)<br>Role: %s<br>HDBSCAN group: %s<br>Hybrid ratio: %.3f",
+                         player, team, role, hdb, hybrid_ratio))
+add_group <- function(p, d, name, col, visible) {
+  plotly::add_trace(p, data = d, x = ~pc1, y = ~pc2, type = "scatter", mode = "markers", name = name,
+                    text = ~hover, hoverinfo = "text", visible = visible,
+                    marker = list(color = col, symbol = d$symbol, size = 10,
+                                  line = list(color = ifelse(grepl("open", d$symbol), col, "white"), width = 1.6)))
+}
+p <- plotly::plot_ly(height = 620)
+for (r in role_levels) p <- add_group(p, filter(map, role == r), r, role_cols[[r]], TRUE)
+for (g in hdb_levels)  p <- add_group(p, filter(map, hdb == g), g, hdb_cols[[g]], FALSE)
+n_r <- length(role_levels); n_g <- length(hdb_levels)
+p |>
+  plotly::layout(
+    updatemenus = list(list(type = "buttons", direction = "right", x = 0, xanchor = "left", y = 1.1, yanchor = "top",
+                            buttons = list(
+                              list(label = "K-means roles", method = "update",
+                                   args = list(list(visible = c(rep(TRUE, n_r), rep(FALSE, n_g))))),
+                              list(label = "HDBSCAN groups", method = "update",
+                                   args = list(list(visible = c(rep(FALSE, n_r), rep(TRUE, n_g)))))))),
+    xaxis = list(title = "On-ball creation (PC1)", zeroline = FALSE, gridcolor = "#E7E7E7"),
+    yaxis = list(title = "Perimeter spacing (PC2)", zeroline = FALSE, gridcolor = "#E7E7E7"),
+    legend = list(title = list(text = "Click to hide or show")), margin = list(t = 60, l = 70),
+    plot_bgcolor = "white", paper_bgcolor = "white") |>
+  plotly::config(displaylogo = FALSE, modeBarButtonsToRemove = list("lasso2d", "select2d"))
+```
+
+::: takeaway
+**How to read it.** Each dot is a player, placed by how they are used. **Right** = more on-ball creation; **left** = more cutting and rolling. **Up** = more catch-and-shoot threes; **down** = more shots inside the arc.
+
+- **Lead creators** (lower right): run the offense
+- **Secondary guards** (right): set up teammates
+- **Floor spacers** (top): spot-up shooters
+- **Low-usage wings** (upper left): rarely have the ball
+- **Rim bigs** (lower left): finish at the rim
+- **Versatile forwards** (middle): a bit of everything
+
+**HDBSCAN button:** most players form one Main pool (`r grp_n[["Main pool"]]`); only `r grp_n[["Pure rim bigs"]]` Pure rim bigs stand apart, with `r grp_n[["Outliers"]]` Outliers at the edges. Hollow dots are hybrids; triangles are players unlike any role.
+
+**Bottom line:** the roles blend into one another, so treat them as a guide, not hard walls.
+:::
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Buttons switch between the six k-means roles and the three HDBSCAN groups. Hollow markers are hybrids; triangles are the unique players.
+- PC1 and PC2 hold `r pct(pc2_var)` of the variation in the weighted role variables.
+- HDBSCAN: `r grp_n[["Pure rim bigs"]]` Pure rim bigs, `r grp_n[["Main pool"]]` Main pool, `r grp_n[["Outliers"]]` Outliers. Caution: its groups appear only at small minimum group sizes, and average membership probability is low (`r sprintf("%.2f", hdb_row$avg_membership_prob_clustered)` for clustered players).
+:::
+::::
+
+:::: {.card-panel}
+### 2025-26 player roles in three dimensions
+
+```{r plot-3d}
+p3 <- plotly::plot_ly(height = 640)
+for (r in role_levels) {
+  p3 <- plotly::add_trace(p3, data = filter(map, role == r), x = ~pc1, y = ~pc2, z = ~ -pc3,
+                          type = "scatter3d", mode = "markers", name = r, text = ~hover, hoverinfo = "text",
+                          marker = list(color = role_cols[[r]], size = 4.5, line = list(color = "white", width = 0.5)))
+}
+p3 |>
+  plotly::layout(scene = list(xaxis = list(title = "On-ball creation (PC1)"),
+                              yaxis = list(title = "Perimeter spacing (PC2)"),
+                              zaxis = list(title = "Steal activity (PC3)"),
+                              aspectmode = "data"),
+                 margin = list(t = 10, l = 0, r = 0, b = 0), paper_bgcolor = "white") |>
+  plotly::config(displaylogo = FALSE)
+```
+
+::: takeaway
+**How to read it.** The same map with a third axis, **steal activity** (higher = more steals). Drag to rotate, scroll to zoom.
+
+- **Highest:** Low-usage wings and Secondary guards, the active-hands defenders
+- **Lowest:** Floor spacers and Lead creators
+- **Middle:** Rim bigs and Versatile forwards
+
+**Bottom line:** the third axis pulls ball-hawking guards and wings away from pure shooters, but the roles still overlap.
+:::
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Drag to rotate, scroll to zoom. PC3 is flipped so that higher means more steals.
+- The three axes explain `r pct(pc3_var)` of the variation.
+- Caution: PC3 is driven mostly by steal %, a single variable.
+:::
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-compare .view}
+
+[Visualizations & Results]{.eyebrow}
+
+# Methods compared
+
+[Where the k-means roles land among the HDBSCAN groups.]{.view-sub}
+
+:::: {.card-panel}
+![](../output/figures/final/05_method_comparison.png){fig-alt="Heatmap of the six k-means roles against the three HDBSCAN groups, with counts and row percentages."}
+
+::: takeaway
+## Intresting Takeaways {.smaller}
+
+**K-means names six roles. However,  only one is a distinct type. The exceptions are one-of-a-kind players while the rest blend in.**
+
+- **Rim bigs are really two groups.** Of the 33, 14 are pure rim-runners who cut, dunk and rebound and do little else, such as Gobert, Queta and Gafford. HDBSCAN treats them as the league's one true type. The other 17 are outliers, bigs like Jarrett Allen, Zubac and Hartenstein who each add something different, so they never form a second group.
+- **Lead creators hold the most individual players.** 15 of the 42 are outliers with no stylistic twin, led by Jokić, Giannis, Embiid and Wembanyama, who pair a creator's usage with a big man's game. Star guards like Maxey and Murray sit in the Main pool because many guards play their way, while a rookie guard, Isaiah Collier, is an outlier. Outlier describes style, not quality.
+- **Versatile forwards mostly blend in.** 48 of the 59 fall in the Main pool, including Scottie Barnes. The 11 outliers are forwards who do their work inside and rarely shoot threes, such as Amen Thompson, Dyson Daniels and Zion.
+
+**How should a GM should understand these takeaways?**
+
+- **Pure rim bigs: shop on price.** Fourteen players do nearly the same job, so there is always an alternative. Two of the clearest underpaid players in the role, Queta and Diabaté, are pure rim bigs earning about $2.3M each.
+- **The blended roles: shop on skills, not labels.** These roles shade into each other, and 45% of players sit between two of them. A gap at one role can often be filled by a player from the role next to it.
+- **One-of-a-kind players: plan around them.** No one plays like Jokić or Giannis, so losing one means rebuilding the system. That raises the stakes on their contracts and their health.
+:::
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Agreement between the methods is low: adjusted Rand index `r sprintf("%.3f", cmp_agree$adjusted_rand_index[1])` with Outliers as their own group, `r sprintf("%.3f", cmp_agree$adjusted_rand_index[2])` without them.
+- Every Pure rim big is a k-means Rim big (`r cmp_xt[["Pure rim bigs (n)"]][cmp_xt$role == "Rim bigs"]` of `r cmp_xt$players[cmp_xt$role == "Rim bigs"]` Rim bigs); `r cmp_xt[["Outliers (n)"]][cmp_xt$role == "Rim bigs"]` other Rim bigs are HDBSCAN Outliers.
+:::
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-hybrids .view}
+
+[Visualizations & Results]{.eyebrow}
+
+# Hybrid players
+
+[Players who sit between two roles, and whether the market prices them differently.]{.view-sub}
+
+:::: {.card-panel}
+![](../output/figures/hybrids_ratio_histogram.png){fig-alt="Histogram of the hybrid ratio for 279 players with cutoffs at 0.70, 0.75 and 0.80."}
+
+::: takeaway
+## Hybrids show the roles have no gaps between them {.smaller}
+
+The hybrid ratio compares a player's distance to his own role's center with his distance to the next-closest role. Near 0 means squarely in his role. Near 1 means on the border between two.
+
+| | If roles were separate groups | The data |
+|---|---|---|
+| Where players pile up | Near each role's center | Between 0.6 and 0.95 |
+| Near the border (close to 1) | Almost empty | Still crowded, with roughly 40 players above 0.9 |
+| Clearly inside a role (below 0.5) | Most players | Roughly 20 players, about 8% |
+
+- **The typical player sits at about 0.72.** The next role is only about 1.4 times as far away as his own.
+- **The players never thin out near the borders.** A real gap between groups would leave that stretch empty.
+- **Rim bigs are the exception at every cutoff:** 36%, 21% and 15% hybrids, against 38% to 56% for every other role at 0.75.
+
+**Takeaway:** if the six roles were separate groups, most players would sit close to their own role's center. Instead, 45% sit nearly as close to a second role. Rim bigs are the one exception, which matches HDBSCAN finding them to be the league's one distinct type.
+
+::: {.notes}
+- Say "no clearly separated groups," not "no real groups." The roles still describe real differences in style.
+- The exception is the pure rim big, not every big. A fifth of Rim bigs are hybrids, and HDBSCAN kept only 14 of the 33 as its tight core.
+- Eleven of the 125 hybrids are far from every role, such as Giannis and Jokić. They are unique players, not in-between ones.
+:::
+:::
+
+[The hybrid share by role at all three cutoffs and the hybrid price test are in the Appendix.]{.tiny .muted}
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-value .view}
+
+[Visualizations & Results]{.eyebrow}
+
+# Value audit
+
+[What teams paid each type against what it produced, on veteran non-max contracts.]{.view-sub}
+
+```{r value-notes-data}
+rb  <- vrole[vrole$role == "Rim bigs", ]; vf <- vrole[vrole$role == "Versatile forwards", ]
+rbr <- vrob[vrob$role == "Rim bigs" & vrob$result_changed, ][1, ]
+vfr <- vrob[vrob$role == "Versatile forwards" & vrob$result_changed, ][1, ]
+tm  <- vtier[grepl("^main", vtier$scenario), ]
+vet <- vctx[vctx$contract_group == "veteran_non_max", ]; rook <- vctx[vctx$contract_group == "rookie_scale", ]; mx <- vctx[vctx$contract_group == "max_level", ]
+top10 <- head(vside, 10)
+```
+
+:::: {.card-panel}
+![](../output/figures/final/06_role_price_index.png){fig-alt="Paired bars of each role's price index with VORP and Win Shares and 95% intervals."}
+
+::: takeaway
+## Why no role was mispriced {.smaller}
+
+**If every team prices players with the same information, bargains by role should not exist.**
+
+- **Analytics is already priced in.** Every NBA team employs analytics staff, and the metrics used here (VORP and Win Shares) are public. If a role were cheap for what it produced, teams would bid for it until the gap closed.
+- **The audit matches that prediction.** No role was clearly over- or underpaid, and hybrid players were priced like everyone else.
+- **The gaps that exist come from rules, not judgment.** Rookie-scale production cost 27% to 40% less than veteran production because the CBA sets those salaries. Where teams bid freely, role made no clear difference.
+- **For a GM:** don't hunt for a bargain role. Look where the rules hold prices down, which means draft picks and minimum-level deals.
+
+Source for analytics adoption: MIT study of NBA analytics investment (2025).
+
+::: {.notes}
+- "No clear difference" is not proof of no gap. The intervals are wide, and Lead creators has only 11 players.
+- Rational pricing is an assumption. The same MIT study found that teams with more analytics staff won more games, so teams are not equally analytical.
+- One result does not fit neatly. Among negotiated veteran deals, large contracts cost 34% to 62% more per unit of production. That may be a premium for a player who produces a lot in one roster spot, or contracts signed years earlier.
+- Teams price players with private tracking data, not the public metrics used here.
+:::
+:::
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Tentative leanings: Rim bigs cheap (`r ix(rb$vorp_index, rb$vorp_ci_low, rb$vorp_ci_high)` / `r ix(rb$ws_index, rb$ws_ci_low, rb$ws_ci_high)`), `r rbr$result` in one robustness check (`r rbr$scenario`).
+- Versatile forwards expensive (`r ix(vf$vorp_index, vf$vorp_ci_low, vf$vorp_ci_high)` / `r ix(vf$ws_index, vf$ws_ci_low, vf$ws_ci_high)`), `r vfr$result` in one robustness check (`r vfr$scenario`).
+- Lead creators are metric-dependent with only `r lc$players` players.
+- Caution: no role passes the rule in the main population; the leanings each pass in only one robustness check.
+:::
+::::
+
+:::: {.card-panel}
+![](../output/figures/final/07_salary_tier_price_index.png){fig-alt="Paired bars of the price index for low, middle and high salary tiers, marked exploratory."}
+
+
+::: {.notes}
+This is a likely explanation, not a result. The audit did not test age. Examples under the player rule: Patrick Williams (`r sal_m("Patrick Williams")`) is overpriced with a stable label, and Trey Murphy III (`r sal_m("Trey Murphy III")`) is underpriced with an unstable one. Both are young players on second contracts.
+:::
+
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Exploratory: the tiers were added after seeing the role results.
+- Results: `r paste(sprintf("%s %s", sub(" \\(.*", "", tm$tier), tm$result), collapse = "; ")`; the same with the 500-999-minute players added.
+- Caution: low-paid players only reach the minute threshold if they play well, so the Low tier is selected on performance.
+:::
+::::
+
+::: {.grid-2}
+:::: {.card-panel}
+### Cost by contract type
+
+```{r contract-table}
+ct <- vctx |>
+  transmute(`Contract group` = nice(contract_group), Players = players,
+            `Total salary` = money_m(total_salary),
+            `Per VORP` = money_m(salary_per_vorp, 2), `Per Win Share` = money_m(salary_per_ws, 2))
+kbl(ct, align = c("l", rep("r", 4)))
+```
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Against veteran non-max: rookie scale costs `r sprintf("%.2f", rook$salary_per_vorp / vet$salary_per_vorp)`× per VORP and `r sprintf("%.2f", rook$salary_per_ws / vet$salary_per_ws)`× per Win Share; max level `r sprintf("%.2f", mx$salary_per_vorp / vet$salary_per_vorp)`× and `r sprintf("%.2f", mx$salary_per_ws / vet$salary_per_ws)`×.
+- Caution: point values, no intervals; rookie and max salaries are set by the CBA.
+:::
+::::
+:::: {.card-panel}
+### The ten highest-paid players under `r min_filter` minutes
+
+```{r side-table}
+kbl(data.frame(Player = top10$player, Salary = money_m(top10$salary_2025_26),
+               Minutes = ifelse(top10$did_not_play, "did not play", num(top10$mp)), Games = top10$games,
+               check.names = FALSE),
+    align = c("l", "r", "r", "r"))
+```
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Together they earned `r money(sum(top10$salary_2025_26))` in 2025-26; `r sum(top10$did_not_play)` did not play at all.
+- This spending sits outside the main analysis, which needs `r min_filter`+ minutes.
+:::
+::::
+:::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-pricing .view}
+
+[Visualizations & Results]{.eyebrow}
+
+# Player pricing
+
+[Which veteran non-max players produced well above or below what their pay suggests, under the player rule.]{.view-sub}
+
+```{r pricing-data}
+labelled   <- plab[plab$label %in% c("underpriced", "overpriced", "not assessed"), ]
+unstable   <- labelled[!labelled$stable, ]
+low_tier   <- plab[grepl("^Low", plab$salary_tier), ]
+lc_players <- pcnt$players[pcnt$role == "Lead creators"]
+all_row    <- pcnt[pcnt$role == "All roles", ]
+```
+
+:::: {.card-panel}
+### Counts by role under the player rule
+
+```{r pricing-counts}
+cell <- function(n, s) ifelse(n == 0, "0", sprintf('%d <span class="muted">(%d)</span>', n, s))
+pc <- data.frame(Role = ifelse(pcnt$role %in% names(role_cols), chip(pcnt$role), sprintf("<b>%s</b>", pcnt$role)),
+                 Players = pcnt$players,
+                 Underpriced = cell(pcnt$underpriced, pcnt$underpriced_stable),
+                 `Fairly priced` = cell(pcnt$fairly_priced, pcnt$fairly_priced_stable),
+                 Overpriced = cell(pcnt$overpriced, pcnt$overpriced_stable),
+                 `Not assessed` = cell(pcnt$not_assessed, pcnt$not_assessed_stable), check.names = FALSE)
+kbl(pc, align = c("l", rep("r", 5)))
+```
+
+[In brackets: players whose label is stable (kept in at least `r pct(stable_pct, 0)` of `r num(n_resample)` resamples). Veteran non-max contracts only.]{.tiny .muted}
+
+::: takeaway
+Most veteran contracts sit close to their role's trend line: `r p_all$fairly_priced` of `r p_all$players` players are fairly priced. The screen flags `r p_all$underpriced` as underpriced and `r p_all$overpriced` as overpriced, and `r sum(flagged$stable)` of those `r nrow(flagged)` labels hold up under resampling. Underpriced players appear at every salary level, from Queta at `r sal_m("Neemias Queta")` to Derrick White at `r sal_m("Derrick White")`, while the stable overpriced players are all on deals of `r money_m(over_stable_min, 0)` or more. These labels are a screen, not a test. They show who stood out from his role in one season.
+:::
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- A screen, not a test: the labels point to players worth a closer look. Statistical claims are made only for groups (Value audit).
+- Of the `r nrow(labelled)` players labeled underpriced, overpriced or not assessed, `r nrow(unstable)` fall below `r pct(stable_pct, 0)` stability. Of the `r all_row$fairly_priced` fairly priced players, `r all_row$fairly_priced - all_row$fairly_priced_stable` do.
+- `r nrow(low_tier)` players are in the low salary tier (up to `r low_tier_txt`); `r all_row$not_assessed` of them would meet the overpriced condition and is shown as not assessed.
+- Lead creators has only `r lc_players` veteran non-max players, so its trend line is the least certain.
+- The labels rest on the Phase 9 straight-line trend of production on salary within each role.
+:::
+::::
+
+:::: {.card-panel}
+### Players with stable labels
+
+```{r pricing-stable}
+st <- labelled[labelled$stable, ]
+st <- st[order(match(st$label, c("underpriced", "overpriced", "not assessed")), -st$label_stability, -st$salary_2025_26), ]
+kbl(data.frame(Player = st$player, Role = chip(st$role), Label = nice(st$label), Salary = money_m(st$salary_2025_26),
+               `VORP (std.)` = sprintf("%+.2f", st$z_vorp), `Win Shares (std.)` = sprintf("%+.2f", st$z_ws),
+               Stability = pct(st$label_stability, 1), check.names = FALSE),
+    align = c("l", "l", "l", "r", "r", "r", "r"))
+```
+
+[Std. = distance from the role's salary trend line, in standard deviations of that role's residuals.]{.tiny .muted}
+
+::: {.callout-note collapse="true" title="Numbers and cautions"}
+- Labeled players below `r pct(stable_pct, 0)` stability (left out above): `r paste(sprintf("%s (%s, %s)", unstable$player, unstable$label, pct(unstable$label_stability, 1)), collapse = "; ")`.
+- Stability shows how much a label depends on which teammates-in-role happen to be in the sample, not whether the player is truly mispriced.
+:::
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-lookup .view}
+
+[Visualizations & Results]{.eyebrow}
+
+# Player lookup
+
+[Search any player, team or role; click a column to sort.]{.view-sub}
+
+:::: {.card-panel}
+```{r lookup}
+look <- players |>
+  select(player_id, player, team, salary_2025_26, vorp) |>
+  inner_join(hyb |> select(player_id, own_role, second_role, hybrid_ratio), by = "player_id") |>
+  inner_join(hdb_p |> select(player_id, hdb_name), by = "player_id") |>
+  transmute(Player = player, Team = team, Role = own_role, `Second-closest role` = second_role,
+            `Hybrid ratio` = hybrid_ratio, `HDBSCAN group` = hdb_name, Salary = salary_2025_26, VORP = vorp) |>
+  arrange(Player)
+DT::datatable(look, rownames = FALSE, class = "compact stripe hover", width = "100%",
+              options = list(pageLength = 15, dom = "ftip", language = list(search = "Search:"),
+                             columnDefs = list(list(className = "dt-right", targets = 4:7)))) |>
+  DT::formatCurrency("Salary", digits = 0) |>
+  DT::formatRound("Hybrid ratio", 3)
+```
+
+[Salary is blank for the `r sum(is.na(look$Salary))` players with no 2025-26 ESPN salary.]{.tiny .muted}
+::::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-implications .view}
+
+[Managerial Implications]{.eyebrow}
+
+# What a GM should do
+
+[Three strategies, each shown through a real summer 2026 move and tied to the apron rules.]{.view-sub}
+
+```{r implications-data}
+# Model numbers for this tab, read from the Phase 9 and offseason tables.
+# Each check stops the render if a table no longer matches the text.
+mv26 <- tab("offseason_2026_moves.csv")
+tms  <- tab("value_team_measures.csv")
+trl  <- tab("value_trend_lines.csv")
+word    <- function(n) c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")[n]
+ordinal <- function(n) paste0(n, ifelse(n %% 100 %in% 11:13, "th", c("th", "st", "nd", "rd", rep("th", 6))[n %% 10 + 1]))
+row_of  <- function(df, name) { r <- df[df$player == name, ]; stopifnot(nrow(r) == 1); r }
+out_pct <- setNames(cmp_xt[["Outliers (row %)"]], cmp_xt$role)
+out_pct <- out_pct[names(out_pct) %in% names(role_cols)]
+# Strategy 1: Dennis Schröder
+s1 <- row_of(mv26, "Dennis Schröder"); s1_25 <- row_of(plab, "Dennis Schröder")
+stopifnot(s1$role == "Secondary guards", names(which.min(out_pct)) == "Secondary guards",
+          s1_25$label == "overpriced", !s1_25$stable, s1$financial_label == "overpriced", s1$z_vorp < -z_cut, s1$z_ws < -z_cut)
+# Strategy 2: Isaiah Joe
+s2 <- row_of(mv26, "Isaiah Joe"); s2_25 <- row_of(plab, "Isaiah Joe")
+stopifnot(s2$role == "Floor spacers", s2_25$label == "underpriced", s2_25$stable,
+          s2$financial_label == "underpriced", s2$z_vorp > z_cut, s2$z_ws > z_cut)
+s2_z <- sprintf("%.1f", mean(c(s2$z_vorp, s2$z_ws)))
+# Strategy 3: Sandro Mamukelashvili. The alternate Finding is used because a
+# Low-usage wings trend line is flat or negative (step 4 of the prompt).
+s3 <- row_of(mv26, "Sandro Mamukelashvili"); s3_25 <- row_of(plab, "Sandro Mamukelashvili")
+luw <- trl[trl$role == "Low-usage wings", ]
+lal <- tms[tms$team == "LAL", ]
+stopifnot(s3$role == "Low-usage wings", s3_25$label == "underpriced", s3_25$stable,
+          any(luw$slope_per_1m_salary <= 0),
+          lal$lead_creators == max(tms$lead_creators), sum(tms$lead_creators == lal$lead_creators) == 1)
+```
+
+::: takeaway
+**2025-26 performance is used to assess 2026-27 decisions. New salaries are converted to 2025-26 cap terms.**
+:::
+
+Each strategy is shown through one real summer 2026 move.
+
+:::: {.card-panel .strategy}
+[Strategy 1]{.eyebrow}
+
+### Don't carry an overpriced mid-size guard near the aprons
+
+[**Example:** Dennis Schröder, Cleveland to Charlotte]{.strategy-example}
+
+Role
+:   Secondary guards. This is the role with the fewest one-of-a-kind players (`r sprintf("%.1f%%", out_pct[["Secondary guards"]])` outliers), so its players are the easiest to replace.
+
+Finding
+:   Schröder was labeled `r s1_25$label` in 2025-26, though that label held in only `r pct(s1_25$label_stability, 0)` of resamples, and he is `r s1$financial_label` at his 2026-27 salary of `r money_m(s1$salary_2026_27)`, more than `r word(z_cut)` standard deviation below his role's trend line on both VORP and Win Shares.
+
+Rule for a GM
+:   Before giving a mid-size, multi-year deal to a Secondary guard, check whether the same production is available on a smaller contract. If you have cap room, charge a price for taking these contracts from other teams.
+
+Link to the apron rules
+:   Cleveland paid cash to move him and stay under the second apron. An overpriced contract costs more than its salary once a team is near the aprons, because the team has to give something up to remove it.
+
+[Source: [nba.com/news/charlotte-cleveland-trade-schroder-mann](https://www.nba.com/news/charlotte-cleveland-trade-schroder-mann){target="_blank"}]{.tiny .muted}
+::::
+
+:::: {.card-panel .strategy}
+[Strategy 2]{.eyebrow}
+
+### Use cap flexibility to collect good contracts from apron teams
+
+[**Example:** Isaiah Joe, Oklahoma City to Detroit]{.strategy-example}
+
+Role
+:   Floor spacers.
+
+Finding
+:   Joe was a stable `r s2_25$label` player in 2025-26 at `r money_m(s2_25$salary_2025_26)` and is still `r s2$financial_label` at his 2026-27 salary of `r money_m(s2$salary_2026_27)`, about `r s2_z` standard deviations above his role's line on both metrics.
+
+Rule for a GM
+:   Watch teams that are over the second apron. They have to sell, and the player rule shows which of their role players are worth more than they cost. If you are the team cutting salary, shed your overpriced contracts first.
+
+Link to the apron rules
+:   Oklahoma City was projected well over the second apron once its stars' new contracts began, and traded Joe for two second-round picks. The aprons moved an underpriced player from a team that could not afford him to one that could.
+
+[Sources: [nba.com/thunder/news/thunder-trade-detroit-260706](https://www.nba.com/thunder/news/thunder-trade-detroit-260706){target="_blank"} (trade) · [bleacherreport.com](https://bleacherreport.com/articles/25446394-isaiah-joe-traded-pistons-latest-nba-rumors-thunders-return-ahead-free-agency){target="_blank"} (second apron projection)]{.tiny .muted}
+::::
+
+:::: {.card-panel .strategy}
+[Strategy 3]{.eyebrow}
+
+### Fill missing roles with fairly priced players, and re-check the price at the new salary
+
+[**Example:** Sandro Mamukelashvili, Toronto to the Lakers]{.strategy-example}
+
+Role
+:   Low-usage wings.
+
+Finding
+:   He was one of the clearest `r s3_25$label` players in 2025-26 at `r money_m(s3_25$salary_2025_26)`, then signed for four years and $52M. The model cannot judge his new salary, because pay barely tracks production among Low-usage wings. The Lakers were the only team with `r word(lal$lead_creators)` Lead creators and ranked `r ordinal(lal$cheap_deal_ws_share_rank)` in production from cheap deals.
+
+Rule for a GM
+:   A bargain lasts only until the contract ends, so judge a signing at the salary you will pay, not the one he earned last season. Add the roles your roster lacks before adding another creator.
+
+Link to the apron rules
+:   A `r money_m(s3$salary_2026_27, 0)` starting salary is in the range of the full mid-level exception, which teams above the first apron cannot use. Only a team with room could make this signing.
+
+[Sources: [nba.com/lakers/news/lakers-sign-forward-sandro-mamukelashvili](https://www.nba.com/lakers/news/lakers-sign-forward-sandro-mamukelashvili){target="_blank"} (signing) · [nbcsports.com](https://www.nbcsports.com/fantasy/basketball/player-news/2026-07-01/shams-lakers-sign-sandro-mamukelashvili){target="_blank"} (contract terms)]{.tiny .muted}
+::::
+
+:::::
+
+
+<!-- ===================================================================== -->
+::::: {#view-limits .view}
+
+[Limitations & Risks]{.eyebrow}
+
+# Limitations and risks
+
+[What the analysis cannot see, and what could change the conclusions.]{.view-sub}
+
+```{r limits-data}
+luka  <- xcheck[grepl("Doncic", xcheck$player), ][1, ]
+n_rr  <- vctx$players[vctx$contract_group == "released_and_resigned"]
+no_sal <- players$player[players$contract_group == "unknown"]
+ari_s <- steal_ari$adjusted_rand_index[1]; moved <- steal_ari$players_moved[1]
+```
+
+::: {.grid-2}
+:::: {.card-panel}
+### Limitations
+
+- **Defense is only partly measured:** steal %, block % and defensive rebound % are the only defensive inputs.
+- **One season, one salary year:** a 2025-26 salary is one year of what are usually multi-year deals.
+- **CBA-set contracts:** `r vctx$players[vctx$contract_group == "rookie_scale"]` rookie-scale and `r vctx$players[vctx$contract_group == "max_level"]` max contracts are context only, not priced.
+- **The minute filter:** `r num(n_all - n_final)` players under `r min_filter` minutes are left out, including injured or benched high earners.
+- **Salaries:** ESPN shows only a player's latest deal; `r n_rr` released-and-re-signed players are excluded, and ESPN lists Dončić at `r money(luka$espn_salary)` against a `r money(luka$salary_csv_salary)` contract. `r length(no_sal)` players have no salary (`r paste(no_sal, collapse = ", ")`).
+- **Name-based joins:** NBA.com and salary data have no player ID; `r nrow(fixes)` names were fixed by hand.
+- **Hand-copied play types:** the spot-up and cut tables may miss some traded players' second teams (the spot-up table has exactly `r nrow(spot_up)` rows); missing players count as 0%.
+::::
+:::: {.card-panel}
+### Risks to the conclusions
+
+- **Small groups:** Lead creators has only `r lc$players` veteran non-max players, and the unique players are too few to price.
+- **Metric dependence:** VORP and Win Shares can disagree; only results that agree on both are called over- or underpaid.
+- **Choices made after seeing results:** the clarified metric-dependent rule and the salary-tier check were added after the first results; both are labeled as such.
+- **Sensitivity to weights:** weighting steal % fully changes the roles noticeably (adjusted Rand index `r sprintf("%.2f", ari_s)`, `r moved` players move).
+- **Weak density structure:** HDBSCAN finds groups only at small minimum sizes, with low membership probabilities.
+- **"Overpaid" at the minimum** is not meaningful: some minimum-salary players appear in the overpaid lists.
+::::
+:::
+
+:::::
+
+<!-- ===================================================================== -->
+::::: {#view-conclusion .view}
+
+[Conclusion]{.eyebrow}
+
+# Conclusion
+
+[The answer to the business question, and what to do next.]{.view-sub}
+
+```{r conclusion-data}
+# Numbers for the conclusion, read from the Phase 9 tables (some loaded in
+# earlier chunks: vrole, vtier, vet, rook, top10, p_all, over_stable_min).
+n_ncd <- sum(vrole$result == "no clear difference"); n_md <- sum(vrole$result == "metric-dependent")
+tier_main <- vtier[grepl("^main", vtier$scenario), ]
+t_low <- tier_main[grepl("^Low", tier_main$tier), ]; t_high <- tier_main[grepl("^High", tier_main$tier), ]
+pct_range <- function(a, b) { v <- sort(round(100 * c(a, b))); paste0(v[1], "% to ", v[2], "%") }
+rook_less <- pct_range(1 - rook$salary_per_vorp / vet$salary_per_vorp, 1 - rook$salary_per_ws / vet$salary_per_ws)
+low_less  <- pct_range(1 - t_low$vorp_index, 1 - t_low$ws_index)
+high_more <- pct_range(t_high$vorp_index - 1, t_high$ws_index - 1)
+stopifnot(n_ncd + n_md == k_final, t_low$result == "underpaid", t_high$result == "overpaid",
+          all(hy_test$result[hy_test$group == "hybrid only"] == "no clear difference"))
+```
+
+:::: {.card-panel}
+### The answer
+
+**Build the roster around roles rather than positions, and look for value in contracts, not in a type of player.**
+
+The league played a positionless game in 2025-26. K-means sorts the `r num(n_final)` players into `r k_final` roles, but HDBSCAN sees most of them as one connected pool (`r grp_n[["Main pool"]]` players) and finds only one distinct type, the `r grp_n[["Pure rim bigs"]]` pure rim bigs. `r pct(hy_all$hybrid_share_075, 0)` of players sit nearly as close to a second role as to their own. The market prices these roles about evenly: `r word(n_ncd)` of the `r word(k_final)` roles show no clear difference in salary per unit of production, the other is metric-dependent, and hybrid players are priced like everyone else.
+
+What a GM can control is the contract. On that, four results point the same way:
+
+- **Fill roles, not labels.** Roles shade into each other, so a gap in one can be covered from the role next to it, and most veterans are paid what their role pays for their production: `r p_all$fairly_priced` of `r p_all$players` veteran non-max players are fairly priced under the player rule.
+- **Get depth from contracts the rules keep cheap.** Rookie-scale production cost `r rook_less` less than veteran production. Veteran deals up to the taxpayer mid-level exception cost `r low_less` less per unit than the veteran average, while deals above the non-taxpayer mid-level cost `r high_more` more (exploratory).
+- **Avoid overpriced mid-size deals near the aprons.** Every stable overpriced veteran was paid `r money_m(over_stable_min, 0)` or more. Above the aprons those contracts are expensive to move, and teams with cap room can collect underpriced players from teams that must cut salary.
+- **Pay for availability, and plan around the few irreplaceable players.** The largest overpay was for players who barely played: ten players earned `r money_m(sum(top10$salary_2025_26), 0)` while playing under `r min_filter` minutes each. One-of-a-kind stars have no substitute in any role, so losing one means rebuilding around someone else.
+::::
+
+::: {.grid-2}
+:::: {.card-panel}
+### How far the evidence goes
+
+- **One season.** Roles, prices and labels come from 2025-26 only; the summer 2026 check uses 2025-26 performance to assess 2026-27 decisions.
+- **A screen, not a test.** Player labels flag who stood out from his role; statistical claims are made only for groups.
+- **Box-score measures.** VORP and Win Shares capture defense only partly, and the roles see defense only through steal %, block % and defensive rebound %.
+- **One year of each contract.** A season's salary is one year of what are usually multi-year deals.
+::::
+:::: {.card-panel}
+### Next steps
+
+1. **Add seasons.** Repeat the roles and the price audit for earlier seasons to see whether role prices and player labels hold over time.
+2. **Re-test summer 2026.** Score the 2026 moves against 2026-27 production once the season ends.
+3. **Price whole contracts.** Use every year of a deal, with options and guarantees, instead of one season's salary.
+4. **Measure defense and availability directly.** Add tracking-based defensive data and games missed, so defensive roles separate better and availability is priced.
+::::
+:::
+
+:::::
+
+
+<!-- ===================================================================== -->
+::::: {#view-appendix .view}
+
+[Appendix and More Charts]{.eyebrow}
+
+# Appendix and more charts
+
+[Supporting charts and tables.]{.view-sub}
+
+:::: {.card-panel}
+![](../output/figures/final/09_decision_tree.png){fig-alt="Depth-4 classification tree predicting the k-means role from the role variables."}
+::::
+
+:::: {.card-panel}
+![](../output/figures/final/08_salary_vs_production.png){fig-alt="Small-multiple scatters of salary against VORP and Win Shares within each role, with trend lines."}
+::::
+
+:::: {.card-panel}
+### Robustness of the role price index
+
+```{r robustness}
+rbt <- vrob |>
+  transmute(Check = ifelse(grepl("steal", scenario), "Steal % at weight 1.0", "With 500-999-minute players"),
+            Role = chip(role), Players = players,
+            VORP = ix(vorp_index, vorp_ci_low, vorp_ci_high), `Win Shares` = ix(ws_index, ws_ci_low, ws_ci_high),
+            Result = result, `Main result` = main_result, Changed = ifelse(result_changed, "yes", ""))
+kbl(rbt, align = c("l", "l", "r", "r", "r", "l", "l", "c"))
+```
+::::
+
+:::: {.card-panel}
+### Hybrid share by role at three cutoffs
+
+```{r hybrid-share}
+share_cols <- grep("^hybrid_share_", names(hy_role), value = TRUE)
+hs <- hy_role[c("role", "players", share_cols)]
+names(hs) <- c("Role", "Players", sprintf("Above %s", sub("hybrid_share_0", "0.", share_cols)))
+hs$Role <- chip(hs$Role)
+hs[-(1:2)] <- lapply(hs[-(1:2)], pct, d = 0)
+kbl(hs, align = c("l", rep("r", ncol(hs) - 1)))
+```
+::::
+
+:::: {.card-panel}
+### Hybrid price test, veteran non-max contracts
+
+```{r hybrid-test}
+ht <- hy_test |>
+  transmute(Cutoff = sub("hybrid cutoff ", "", test), Group = nice(group), Players = players,
+            VORP = ix(vorp_index, vorp_ci_low, vorp_ci_high), `Win Shares` = ix(ws_index, ws_ci_low, ws_ci_high),
+            Result = result)
+kbl(ht, align = c("l", "l", "r", "r", "r", "l"))
+```
+
+Rank correlation of the hybrid ratio with the value residual: VORP `r sprintf("%.3f", hy_cor$spearman_rho[1])`, Win Shares `r sprintf("%.3f", hy_cor$spearman_rho[2])`. Hybrids are not undervalued.
+::::
+
+:::: {.card-panel}
+### Static version: cluster maps
+
+![](../output/figures/final/03_cluster_maps.png){fig-alt="K-means roles and HDBSCAN groups on PC1 against PC2, side by side."}
+::::
+
+:::: {.card-panel}
+### Static version: three dimensions
+
+![](../output/figures/final/04c_roles_3d_still.png){fig-alt="Still frame of PC1 to PC3 colored by k-means role, PC3 flipped."}
+::::
+
+:::::
+
+::::::::::
+
+```{=html}
+<script>
+// One view at a time: the sidebar shows a view and highlights its link;
+// Previous / Next links walk through the views in sidebar order.
+// Views start visible so the interactive charts and table are drawn at full width;
+// once the page has loaded, the app switches to one view at a time.
+window.addEventListener("load", function () {
+  document.body.classList.add("app-ready");
+  var views = Array.prototype.slice.call(document.querySelectorAll(".view"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".app-nav a[data-view]"));
+  var order = views.map(function (v) { return v.id; });
+  var title = function (id) {
+    var a = document.querySelector('.app-nav li.sub a[data-view="' + id + '"]') ||
+            document.querySelector('.app-nav a[data-view="' + id + '"]');
+    return a ? a.textContent.replace(/^[0-9A]+/, "").trim() : id;
+  };
+  views.forEach(function (v, i) {
+    var pager = document.createElement("div");
+    pager.className = "view-pager";
+    var prev = i > 0 ? '<a href="#' + order[i - 1] + '" data-view="' + order[i - 1] + '">← ' + title(order[i - 1]) + '</a>' : "<span></span>";
+    var next = i < order.length - 1 ? '<a href="#' + order[i + 1] + '" data-view="' + order[i + 1] + '">' + title(order[i + 1]) + ' →</a>' : "<span></span>";
+    pager.innerHTML = prev + next;
+    v.appendChild(pager);
+  });
+  function show(id) {
+    if (order.indexOf(id) < 0) id = order[0];
+    views.forEach(function (v) { v.classList.toggle("active", v.id === id); });
+    var active = null;
+    links.forEach(function (a) { a.classList.remove("active"); });
+    links.forEach(function (a) {
+      if (a.dataset.view === id && (!active || a.parentElement.classList.contains("sub"))) active = a;
+    });
+    if (active) {
+      active.classList.add("active");
+      if (active.parentElement.classList.contains("sub")) {
+        var parent = document.querySelector('.app-nav a[data-main="1"][data-view="view-roles"]');
+        if (parent) parent.classList.add("active");
+      }
+    }
+    window.scrollTo(0, 0);
+    // Charts drawn while hidden need to resize once their view is shown.
+    setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 60);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-view]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", "#" + a.dataset.view);
+    show(a.dataset.view);
+  });
+  show(location.hash.slice(1));
+});
+</script>
+```

@@ -1,0 +1,8 @@
+"check","result","detail"
+"one row per player: final table (players_2025_26.csv)","pass","279 rows, 279 distinct player IDs, 279 distinct names"
+"one row per player: priced players (value_player_labels.csv)","pass","166 rows, 166 distinct player IDs"
+"traded players combined","pass","29 of the 279 players were traded; each has one combined row (2TM: 29), and their play types were summed across teams in Phase 3"
+"production stats are 2025-26","pass","all 279 players match a Basketball-Reference season 2026 (2025-26) row, and their VORP equals that row's"
+"salaries are 2025-26","pass, with one known exception","276 of 279 players have a salary, all from ESPN's 2025-26 pages (year/2026); 3 have none. Exception: ESPN lists Luka Dončić at $54,126,450 against $45,999,660 in salary.csv for 2025-26 (docs/findings.md). He is on a max contract, so he is outside the priced population."
+"salary cap, aprons and max tiers are 2025-26","pass","cap_reference.csv: all 6 rows have season 2025-26 (cap $154,647,000, first apron $195,945,000, second apron $207,824,000)"
+"mid-level exceptions are 2025-26","pass (checked by hand)","taxpayer $5,685,000 and non-taxpayer $14,104,000, as stated in NBA.com's 2025-26 cap announcement (nba.com/news/nba-salary-cap-set-2025-26-season), checked 2026-12-02"

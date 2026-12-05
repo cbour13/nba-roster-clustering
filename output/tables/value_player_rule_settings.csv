@@ -1,0 +1,8 @@
+"setting","value"
+"population","veteran non-max contracts"
+"players","166"
+"standardized residual threshold","1"
+"low salary tier (never labeled overpriced)","salary up to $5,685,000"
+"stability resamples","2000"
+"seed","2026"
+"stable if label kept in at least","0.9"

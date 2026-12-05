@@ -44,9 +44,10 @@ nba-roster-clustering/
 │   ├── 06_compare.R
 │   ├── 07_hybrids.R
 │   ├── 08_value.R
-│   └── 09_visuals.R
+│   ├── 09_visuals.R
+│   └── 10_offseason_2026.R      # exploratory: summer 2026 moves judged with the 2025-26 model
 ├── renv/                       # package environment
-├── report/                     # final report
+├── report/                     # final presentation: roster_strategy.qmd, a demo app with a sidebar (one view per section)
 ├── .gitignore
 ├── .Rprofile
 ├── LICENSE

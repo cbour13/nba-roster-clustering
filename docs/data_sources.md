@@ -116,3 +116,29 @@ Notes:
 - **Some column names contain a line break**, for example `"FT` / `Freq%"` across two lines, inside quotes. The files use Windows line endings (CRLF) and have no newline at the end.
 - **The sort order differs.** `pnr_handler` is sorted by player name; the other four are sorted by `PTS`, highest first.
 - **Names keep accented characters** (for example, Nikola Jokić), like the Basketball-Reference files and unlike the ESPN salary file.
+
+## Salaries 2026-27: ESPN (exploratory offseason check only)
+
+Source: ESPN's [NBA player salaries](https://www.espn.com/nba/salaries/_/year/2027) set to 2026-27 (all 13 pages). Scraped on 2026-12-04 by `r/10_offseason_2026.R`, which copies the Phase 2 scraper (`r/01b_get_salaries_espn.R`) with the season changed. It scrapes only if the file is missing, so the saved file is never overwritten. Used only by `r/10_offseason_2026.R`.
+
+| File | Link | Rows | Columns |
+|---|---|---|---|
+| `salaries_2026_27_espn.csv` | [link](https://www.espn.com/nba/salaries/_/year/2027) | 565 lines: 513 player rows + 52 header rows | 4 |
+
+Notes:
+
+- **Same layout as the 2025-26 file:** saved as scraped, no separate header line, ESPN's header row repeated 4 times per page, every value text as shown.
+- **Unlike 2025-26, some players appear more than once.** 43 rows are exact copies of another row (same name, team and salary). 12 players are listed twice for the same team with different salaries. For DeRozan, Caldwell-Pope and Klay Thompson the larger figure equals the 2026-27 amount of their old contract in `salary.csv`, apparently still being paid after release. The other 9 pairs differ by 10% or less. The user's rule: drop exact copies, and use the lower figure (see `docs/decisions.md`).
+- **All 30 teams are NBA teams;** no player is listed under a non-NBA team.
+- **The team is ESPN's team on the scrape date (2026-12-04),** so it reflects any trade made during the 2026-27 season so far.
+
+## Salary cap reference 2026-27
+
+| File | Link | Rows | Columns |
+|---|---|---|---|
+| `cap_reference_2026_27.csv` | [NBA Communications release](https://pr.nba.com/2026-27-salary-cap/) | 3 | 4 |
+
+Created by hand on 2026-12-04 from NBA Communications' official release of June 30, 2026 ("NBA sets Salary Cap for 2026-27 season at $164.961 million"), in the same format as `cap_reference.csv`, which is not edited (CLAUDE.md rule 2):
+
+- Salary cap $164,961,000, first apron $209,015,000, second apron $221,686,000 (`unit = usd`).
+- The release also gives a tax level of $200,428,000 and mid-level exceptions of $15,044,000 (non-taxpayer), $6,064,000 (taxpayer) and $9,366,000 (room); these are not stored.

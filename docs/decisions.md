@@ -498,3 +498,120 @@ Entry template:
 - **Why:** Requested by the user once XQuartz was installed.
 - **Alternatives considered:** None.
 - **Supersedes:** The statement in "2026-11-30 — Final chart design details" that rgl can't render on this machine. That held for the first install and is no longer true.
+
+## 2026-12-01 — Presentation deck (Phase 11)
+
+- **Decision:** Build `slides/roster_strategy.qmd` as a Quarto revealjs deck, rendered to one self-contained file, `slides/roster_strategy.html`. It is light, uses the Phase 10 role colors and loads nothing from the web.
+  - **Sections:** eight, in the order the user set, each opened by a section slide, plus an appendix.
+  - **Numbers:** every number on a slide or in the speaker notes is read from `output/tables`, `data/processed` or `data/raw` by code. The mid-level exception amounts are parsed from the salary-tier labels in `value_salary_tier_index.csv`. Thresholds that appear in no table (the 0.6 and 0.75 Jaccard levels, the seed, the number of resamples) are described in words instead of typed in.
+  - **Interactive charts and table:**
+    - The cluster map (plotly) has buttons that switch between k-means roles and HDBSCAN groups, with hover details.
+    - The 3D plot (plotly) has PC3 flipped and can be dragged to rotate.
+    - The player lookup (DT) is searchable.
+  - **TODO slots:** the user's slots carry only "TODO (mine)" and a one-line reminder: the executive summary, the takeaway under each results chart, three strategy slides with four slots each, and the conclusion.
+  - **Static 3D still:** the appendix still of the 3D view is the first frame of the rgl GIF, saved as `output/figures/final/04c_roles_3d_still.png`.
+  - **No MathJax:** the deck sets `html-math-method: plain`, so it makes no web request when it opens.
+- **Phase / script:** Phase 11, `slides/roster_strategy.qmd`
+- **Why:** Set in the demo prompt. Implementation details by Claude.
+- **Alternatives considered:** None.
+- **Supersedes:** None.
+
+## 2026-12-01 — Presentation as a one-page website
+
+- **Decision:** Add a web-page version of the presentation, `report/roster_strategy.qmd`, rendered to one self-contained file, `report/roster_strategy.html`. It is a single scrolling page split into the same eight sections plus the appendix, with a section menu on the left. Content, charts, interactive plotly charts, player lookup, TODO slots and table-driven numbers are the same as the deck. Slide-only features are dropped. The speaker notes become collapsible "Numbers and cautions" boxes, and the separate section slides become section headings. The page uses a simple light theme with system fonts and loads nothing from the web. The slide deck in `slides/` is kept.
+- **Phase / script:** Phase 11, `report/roster_strategy.qmd`
+- **Why:** The user asked for the presentation as more of a website split into sections, with a similar but simpler format.
+- **Alternatives considered:** A multi-page Quarto website (one page per section). Not chosen because it would no longer be one file that works offline.
+- **Supersedes:** None (the slide deck stays).
+
+## 2026-12-01 — Presentation as a structured demo app (the only version)
+
+- **Decision:** The presentation is a single deliverable, `report/roster_strategy.qmd`, rendered to one self-contained file, `report/roster_strategy.html`. The slide deck (`slides/`) and the one-page scrolling version are removed. The page is laid out like a dashboard app:
+  - **Sidebar:** a white navigation sidebar fixed on the left at every screen width. It lists the eight sections in order, with the Visualizations & Results views (Player roles, Cluster maps, Methods compared, Hybrid players, Value audit, Player lookup) under section 5, and the Appendix.
+  - **One view at a time:** each item in the sidebar opens its own view, with Previous / Next links at the bottom.
+  - **Main area:** a light gray background. Each view has a header (section label, title, one-line purpose) and white cards. Number tiles on the overview are read from the tables.
+  - **Same content as before:** table-driven numbers, the interactive plotly cluster map (with the k-means/HDBSCAN toggle) and 3D plot, the searchable player lookup, collapsible "Numbers and cautions" notes, and the 22 TODO (mine) slots.
+  - **Charts are drawn before switching:** views start visible so the interactive charts and table render at full width, and the page switches to one view at a time once it has loaded.
+  - **Offline:** no web fonts, no MathJax, no external links.
+- **Phase / script:** Phase 11, `report/roster_strategy.qmd`
+- **Why:** The user asked for only one version, with a sidebar on the left at all times, that feels like a structured demo rather than slides, using a Plotly app as the reference. The reference app is behind a login, so its exact styling couldn't be seen; the layout follows the usual Dash app pattern.
+- **Alternatives considered:** Keeping the slide deck alongside; a single scrolling page.
+- **Supersedes:** "2026-12-01 — Presentation deck (Phase 11)" and "2026-12-01 — Presentation as a one-page website".
+
+## 2026-12-02 — Player pricing screen (added after professor feedback, after seeing results)
+
+- **Decision:** Label each veteran non-max player (the 166-player main population) as underpriced, fairly priced, overpriced or not assessed:
+  - **Standardized residuals:** divide the player's VORP and Win Shares residuals (the Phase 9 trend lines within each role, production on salary) by the standard deviation of residuals in his role.
+  - **Underpriced:** both above +1. **Overpriced:** both below -1. Otherwise **fairly priced**.
+  - **Low salary tier:** players in the low tier (salary up to $5,685,000, the 2025-26 taxpayer mid-level exception, the same cutoff as the Phase 9 tier check) are never labeled overpriced; a low-tier player who meets the overpriced condition is shown as **"not assessed"**. Low-tier players can still be labeled underpriced or fairly priced.
+  - **A descriptive screen, not a significance test.** Statistical claims are made only for groups.
+  - **Label stability:** resample players within each role 2,000 times with seed 2026, refit both trend lines on each resample, and record how often each player keeps his label. A label is **stable** at 90% or more.
+  - **Implementation details chosen by Claude Code, for the user to confirm:** each resample keeps the role's size and draws with replacement; in every resample all of the role's original players are labeled again, using the refit lines and the standard deviation of the resample's own residuals (sample SD, n − 1, as in the original); stability is the share of the 2,000 resamples that give the original label.
+- **Phase / script:** Phase 9, `r/08_value.R` (new section 11; nothing earlier in the script or its outputs changed). Outputs: `output/tables/value_player_labels.csv`, `value_player_label_counts.csv`, `value_player_rule_settings.csv`, `value_professor_checks.csv`. Shown in `report/roster_strategy.qmd`.
+- **Why:** The professor's feedback asks for a clear definition of underpriced and overpriced players, proof that each player appears once, and salary and cap figures from the same season. No further reason given for the low-tier exception.
+- **Alternatives considered:** None given.
+- **Supersedes:** None. Adds a player-level screen alongside the group results in "2026-11-29 — Clarified price-index rule (decided after seeing results)".
+
+## 2026-12-02 — Presentation changes after professor feedback
+
+- **Decision:** In `report/roster_strategy.qmd`:
+  - **Data Description:** one line stating one row per player (traded players combined), and one stating that all salary and cap figures are 2025-26.
+  - **Methodology:** one card defining the player rule, including that it is a screen.
+  - **Results:** a new view, "Player pricing", with counts by role (underpriced, fairly priced, overpriced, not assessed) and the players with stable labels.
+  - **Hybrid players:** reduced to one results card; the hybrid share by role and the hybrid price test move to the appendix.
+- **Phase / script:** Phase 11, `report/roster_strategy.qmd`
+- **Why:** The professor's feedback (see the entry above).
+- **Alternatives considered:** None given.
+- **Supersedes:** None.
+
+## 2026-12-04 — Player pricing screen: implementation details confirmed
+
+- **Decision:** The user confirmed the three details listed as "for the user to confirm" in "2026-12-02 — Player pricing screen (added after professor feedback, after seeing results)":
+  1. **Low tier:** a low-tier player (salary up to $5,685,000) who would meet the overpriced condition is shown as "not assessed"; low-tier players can still be labeled underpriced or fairly priced.
+  2. **Resampling:** each stability resample keeps the role's size and draws players with replacement; in every resample all of the role's original players are labeled again.
+  3. **Spread:** in each resample, the standard deviation comes from that resample's own residuals (sample SD, n − 1).
+- **Phase / script:** Phase 9, `r/08_value.R` (section 11). No code or output changes: the 2026-12-02 run already used these details.
+- **Why:** No further reason given.
+- **Alternatives considered:** For the low tier, labeling every low-tier player "not assessed" (57 players). No alternatives were raised for the other two.
+- **Supersedes:** None. Confirms the 2026-12-02 entry.
+
+## 2026-12-04 — Team table for choosing a case study; traded players go to their most-minutes team (decided after seeing the Phase 9 player labels)
+
+- **Decision:** Build one table with a row per team (30 teams) from the 279 players and the Phase 9 player labels, with each team's rank on every measure:
+  1. Players in the data, and the number of Lead creators.
+  2. Number of stable underpriced players, and number of stable overpriced players (labels from "2026-12-02 — Player pricing screen").
+  3. Total 2025-26 salary of the team's stable overpriced players.
+  4. Share of the team's Win Shares (summed over its players among the 279) that came from low-tier veteran non-max deals (salary up to $5,685,000), rookie-scale deals and two-way deals.
+  - **The user's rule for traded players:** each traded player counts for the team where he played the most minutes in 2025-26 (per-team minutes from Basketball-Reference, season 2026). His whole-season numbers go to that team.
+  - **Details chosen by Claude Code, for the user to confirm:** (a) "two-way deals" are the contract group `two_way_or_partial` (paid below the minimum salary: 7 players, which may include partial-season deals as well as two-way contracts); (b) ranks run from 1 = highest value on every measure, and tied teams share the best rank.
+- **Phase / script:** Phase 9, `r/08_value.R` (new section 12; nothing earlier changed). Outputs: `output/tables/value_team_measures.csv`, `output/tables/value_team_traded_assignment.csv`.
+- **Why:** To choose a team for a case study using the same four measures for all 30 teams. No further reason given for the traded-player rule.
+- **Alternatives considered:** None given.
+- **Supersedes:** None.
+
+## 2026-12-04 — Exploratory: summer 2026 moves judged with the 2025-26 model
+
+- **Decision (exploratory; logged before running):** 2025-26 performance is used to assess 2026-27 decisions. Every player's production, role, trend line and team context are from 2025-26; only his 2026-27 team and salary are new.
+  - **A move** is one of the 279 players whose 2026-27 team differs from his 2025-26 team. Same-team players whose salary rose more than 25% are listed separately as **re-signings**.
+  - **Excluded:** moves with a 2026-27 salary under $4,000,000, treated as minimum deals. Rookies and two-way players are not in the 279.
+  - **Financial fit:** convert the 2026-27 salary to 2025-26 cap terms (× $154,647,000 / $164,961,000), then compute both standardized residuals against his role's 2025-26 trend line using his 2025-26 VORP and Win Shares. Label him with the existing player rule (2026-12-02 entry). Underpriced or fairly priced passes; overpriced fails. A converted salary at or above the max-level line (24% of the 2025-26 cap, the Phase 3 cutoff) or outside his role's fitted salary range is **"outside the range"**.
+  - **Tactical fit:** for the new team, its share of 2025-26 minutes in each role using only the players it kept, compared with the league average share. He passes if the team was below average in his role. A Lead creator joining a team that kept two or more Lead creators fails.
+  - **Verdict:** good if both pass, poor if both fail, mixed otherwise.
+  - **The user's answers to questions raised before the run:**
+    1. A player traded during 2025-26 has his **end-of-season team** as his 2025-26 team (a mid-season trade is not a summer move).
+    2. When ESPN lists a player twice for the same team with different 2026-27 salaries, the **lower figure** is used. (For DeRozan, Caldwell-Pope and Klay Thompson the larger figure is the old contract's 2026-27 amount in `salary.csv`, still being paid after release.) Exact duplicate rows are dropped.
+    3. When the financial test gives no pass or fail ("outside the range", or a low-tier player who would be overpriced and is "not assessed"), the verdict is **"not rated"**, counted separately in the team summary.
+    4. The 2026-27 cap goes in a **new raw file**, `data/raw/cap_reference_2026_27.csv`; `cap_reference.csv` is not edited (CLAUDE.md rule 2).
+  - **Details chosen by Claude Code, for the user to confirm:** the league average share is the share of all 2025-26 minutes played by the 279 players in each role; a team "kept" a player if he is among the 279, finished 2025-26 with that team and is listed with it in 2026-27; re-signings get the financial test only (the tactical test is about joining a new team), and all are listed with a flag for those under $4,000,000; a player's 2026-27 team is ESPN's team on the scrape date (2026-12-04), so a trade made during 2026-27 also counts as a move.
+- **Phase / script:** Exploratory, after Phase 11: `r/10_offseason_2026.R`. New raw files: `data/raw/salaries_2026_27_espn.csv` (ESPN, scraped once by the script), `data/raw/cap_reference_2026_27.csv` (by hand).
+- **Why:** A forward-looking, exploratory check of which summer 2026 moves were a good financial and tactical fit, as the professor asked, stating clearly that 2025-26 performance is used to assess 2026-27 decisions. Describes results only; the user writes the interpretation.
+- **Alternatives considered:** Most-minutes team for traded players (66 moves at $4M+ instead of 56); the higher or neither of two ESPN salaries; "mixed" for moves with no financial result; adding rows to `cap_reference.csv`.
+- **Supersedes:** None.
+
+## 2026-12-04 — Team table: ranking and traded-player rule confirmed
+
+- **Decision:** The user confirmed two details of "2026-12-04 — Team table for choosing a case study; traded players go to their most-minutes team (decided after seeing the Phase 9 player labels)": (1) rank 1 is the highest value on every measure, with tied teams sharing the best rank; (2) traded players count for the team where they played the most minutes in 2025-26.
+- **Phase / script:** Phase 9, `r/08_value.R` (section 12). No code or output changes: the existing table already uses both.
+- **Why:** No further reason given.
+- **Alternatives considered:** None given.
+- **Supersedes:** None. Confirms the earlier entry.

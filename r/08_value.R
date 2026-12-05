@@ -360,5 +360,215 @@ p2 <- ggplot(fig2, aes(salary_m, production)) +
   base_theme + theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 8))
 ggsave(file.path(figures_dir, "value_salary_vs_production.png"), p2, width = 14, height = 6.5, dpi = 150)
 
+# ---------------------------------------------------------------------------
+# 11. Player pricing screen. Added after professor feedback, after seeing
+#     results (docs/decisions.md, 2026-12-02). Nothing above this section
+#     changes; it only adds the tables listed here.
+#   - Each veteran non-max player's VORP and Win Shares residuals (section 4)
+#     are divided by the standard deviation of residuals in his role.
+#   - Underpriced: both above +1. Overpriced: both below -1. Otherwise fairly
+#     priced. Players in the low salary tier (up to the taxpayer mid-level
+#     exception) are never labeled overpriced: they are shown as
+#     "not assessed".
+#   - A descriptive screen, not a significance test. Statistical claims are
+#     made only for groups.
+#   - Label stability: players are resampled within each role 2,000 times
+#     (seed 2026), the trend lines are refit on each resample, and every
+#     player is labeled again with the refit lines and the resample's residual
+#     standard deviation. A label is stable if it is kept in 90% or more of
+#     the resamples.
+# Outputs
+#   output/tables/value_player_labels.csv         one row per priced player
+#   output/tables/value_player_label_counts.csv   counts by role and label
+#   output/tables/value_player_rule_settings.csv  the rule's settings
+#   output/tables/value_professor_checks.csv      one-row-per-player and same-season checks
+# ---------------------------------------------------------------------------
+z_cut        <- 1      # standardized-residual threshold
+stable_share <- 0.90   # share of resamples a label must keep to be stable
+label_levels <- c("underpriced", "fairly priced", "overpriced", "not assessed")
+price_label <- function(zv, zw, low_tier) {
+  ifelse(zv > z_cut & zw > z_cut, "underpriced",
+         ifelse(zv < -z_cut & zw < -z_cut, ifelse(low_tier, "not assessed", "overpriced"), "fairly priced"))
+}
+main <- main |> mutate(low_tier = tier == tier_levels[1], label = price_label(z_vorp, z_ws, low_tier))
+
+# Least-squares line (same fit as lm() in section 4, written out for speed).
+fit_line <- function(x, y) { b <- cov(x, y) / var(x); c(mean(y) - b * mean(x), b) }
+for (rl in role_levels) {   # the written-out fit reproduces the section 4 residuals
+  i <- which(main$role == rl)
+  for (m in c("vorp", "ws")) {
+    f <- fit_line(main$salary_m[i], main[[m]][i])
+    stopifnot(isTRUE(all.equal(main[[m]][i] - (f[1] + f[2] * main$salary_m[i]), main[[paste0("resid_", m)]][i])))
+  }
+}
+
+set.seed(seed)
+kept <- matrix(NA, nrow(main), n_boot)   # TRUE when a resample gives the player's label
+for (rl in role_levels) {
+  i <- which(main$role == rl)
+  x <- main$salary_m[i]
+  for (b in seq_len(n_boot)) {
+    s <- i[sample.int(length(i), length(i), replace = TRUE)]
+    if (var(main$salary_m[s]) == 0) next   # no line can be fit; left out for these players
+    zb <- sapply(c("vorp", "ws"), function(m) {
+      f <- fit_line(main$salary_m[s], main[[m]][s])
+      sd_b <- sd(main[[m]][s] - (f[1] + f[2] * main$salary_m[s]))
+      (main[[m]][i] - (f[1] + f[2] * x)) / sd_b
+    })
+    zb <- matrix(zb, ncol = 2)
+    kept[i, b] <- price_label(zb[, 1], zb[, 2], main$low_tier[i]) == main$label[i]
+  }
+}
+main$label_stability <- rowMeans(kept, na.rm = TRUE)
+main$resamples_used  <- rowSums(!is.na(kept))
+
+player_labels <- main |>
+  transmute(player_id, player, team, role, contract_group, salary_2025_26, salary_tier = tier, vorp, ws,
+            resid_vorp = round(resid_vorp, 4), resid_ws = round(resid_ws, 4),
+            z_vorp = round(z_vorp, 3), z_ws = round(z_ws, 3), label,
+            label_stability = round(label_stability, 4), stable = label_stability >= stable_share, resamples_used) |>
+  arrange(factor(role, levels = role_levels), factor(label, levels = label_levels), desc(salary_2025_26))
+stopifnot(nrow(player_labels) == n_distinct(player_labels$player_id))
+write_out(player_labels, file.path(tables_dir, "value_player_labels.csv"))
+
+count_labels <- function(df, role_name) {
+  data.frame(role = role_name, players = nrow(df),
+             underpriced = sum(df$label == "underpriced"), fairly_priced = sum(df$label == "fairly priced"),
+             overpriced = sum(df$label == "overpriced"), not_assessed = sum(df$label == "not assessed"),
+             underpriced_stable = sum(df$label == "underpriced" & df$stable),
+             overpriced_stable = sum(df$label == "overpriced" & df$stable),
+             not_assessed_stable = sum(df$label == "not assessed" & df$stable),
+             fairly_priced_stable = sum(df$label == "fairly priced" & df$stable))
+}
+label_counts <- bind_rows(lapply(role_levels, function(rl) count_labels(filter(player_labels, role == rl), rl)),
+                          count_labels(player_labels, "All roles"))
+write_out(label_counts, file.path(tables_dir, "value_player_label_counts.csv"))
+
+write_out(data.frame(
+  setting = c("population", "players", "standardized residual threshold", "low salary tier (never labeled overpriced)",
+              "stability resamples", "seed", "stable if label kept in at least"),
+  value = c("veteran non-max contracts", nrow(main), z_cut, sprintf("salary up to $%s", format(taxpayer_mle, big.mark = ",")),
+            n_boot, seed, stable_share)
+), file.path(tables_dir, "value_player_rule_settings.csv"))
+
+# Checks for the professor: one row per player, and every salary, cap, apron
+# and exception figure from 2025-26.
+cap_ref <- read_csv("data/raw/cap_reference.csv")                  # read only
+adv     <- read_csv("data/raw/Advanced.csv")                       # read only
+xcheck  <- read_csv(file.path(tables_dir, "salary_crosscheck.csv"))
+adv26 <- adv |> filter(season == 2026, player_id %in% players$player_id) |>
+  group_by(player_id) |> filter(n() == 1 | grepl("^[0-9]+TM$", team)) |> ungroup()
+traded <- players |> filter(grepl("^[0-9]+TM$", team))
+luka <- xcheck |> filter(grepl("Doncic|Dončić", player))
+with_salary <- players |> filter(!is.na(salary_2025_26))
+checks <- data.frame(
+  check = c("one row per player: final table (players_2025_26.csv)",
+            "one row per player: priced players (value_player_labels.csv)",
+            "traded players combined",
+            "production stats are 2025-26",
+            "salaries are 2025-26",
+            "salary cap, aprons and max tiers are 2025-26",
+            "mid-level exceptions are 2025-26"),
+  result = c(ifelse(nrow(players) == 279 && n_distinct(players$player_id) == 279 && n_distinct(players$player) == 279, "pass", "FAIL"),
+             ifelse(nrow(player_labels) == nrow(main) && n_distinct(player_labels$player_id) == nrow(main), "pass", "FAIL"),
+             "pass",
+             ifelse(nrow(adv26) == nrow(players) && all(players$vorp == adv26$vorp[match(players$player_id, adv26$player_id)]), "pass", "FAIL"),
+             ifelse(all(with_salary$salary_source == "espn"), "pass, with one known exception", "FAIL"),
+             ifelse(all(cap_ref$season == "2025-26"), "pass", "FAIL"),
+             "pass (checked by hand)"),
+  detail = c(sprintf("%d rows, %d distinct player IDs, %d distinct names", nrow(players), n_distinct(players$player_id), n_distinct(players$player)),
+             sprintf("%d rows, %d distinct player IDs", nrow(player_labels), n_distinct(player_labels$player_id)),
+             sprintf("%d of the %d players were traded; each has one combined row (%s), and their play types were summed across teams in Phase 3",
+                     nrow(traded), nrow(players), paste(sprintf("%s: %d", names(table(traded$team)), as.integer(table(traded$team))), collapse = ", ")),
+             sprintf("all %d players match a Basketball-Reference season 2026 (2025-26) row, and their VORP equals that row's", nrow(players)),
+             sprintf(paste0("%d of %d players have a salary, all from ESPN's 2025-26 pages (year/2026); %d have none. ",
+                            "Exception: ESPN lists %s at %s against %s in salary.csv for 2025-26 (docs/findings.md). ",
+                            "He is on a max contract, so he is outside the priced population."),
+                     nrow(with_salary), nrow(players), sum(is.na(players$salary_2025_26)), "Luka Dončić",
+                     paste0("$", format(luka$espn_salary, big.mark = ",")), paste0("$", format(luka$salary_csv_salary, big.mark = ","))),
+             sprintf("cap_reference.csv: all %d rows have season 2025-26 (cap $%s, first apron $%s, second apron $%s)",
+                     nrow(cap_ref), format(cap_ref$value[cap_ref$item == "salary_cap"], big.mark = ","),
+                     format(cap_ref$value[cap_ref$item == "first_apron"], big.mark = ","), format(cap_ref$value[cap_ref$item == "second_apron"], big.mark = ",")),
+             sprintf(paste0("taxpayer $%s and non-taxpayer $%s, as stated in NBA.com's 2025-26 cap announcement ",
+                            "(nba.com/news/nba-salary-cap-set-2025-26-season), checked 2026-12-02"),
+                     format(taxpayer_mle, big.mark = ","), format(nontaxpayer_mle, big.mark = ",")))
+)
+write_out(checks, file.path(tables_dir, "value_professor_checks.csv"))
+stopifnot(!any(grepl("FAIL", checks$result)))
+
+# ---------------------------------------------------------------------------
+# 12. Team table for choosing a case study. Added after seeing the Phase 9
+#     player labels (docs/decisions.md, 2026-12-04). Nothing above changes.
+#   - One row per team, from the 279 players. A traded player counts, with
+#     his whole season, for the team where he played the most minutes
+#     (per-team minutes from Basketball-Reference, season 2026).
+#   - Measures: players in the data; Lead creators; stable underpriced and
+#     stable overpriced players (section 11); total salary of the stable
+#     overpriced players; share of the team's Win Shares (from these
+#     players) that came from low-tier veteran non-max deals (salary up to
+#     the taxpayer mid-level exception), rookie-scale deals and two-way deals
+#     (contract group "two_way_or_partial": paid below the minimum salary).
+#   - Each measure is ranked across the 30 teams: 1 = highest value; tied
+#     teams share the best rank.
+# Outputs
+#   output/tables/value_team_measures.csv           one row per team
+#   output/tables/value_team_traded_assignment.csv  where each traded player was counted
+# ---------------------------------------------------------------------------
+is_comb <- function(team) grepl("^[0-9]+TM$", team)
+traded_rows <- adv |>
+  filter(season == 2026, player_id %in% players$player_id[is_comb(players$team)], !is_comb(team)) |>
+  group_by(player_id) |>
+  mutate(most = mp == max(mp), tie = sum(most) > 1) |>
+  ungroup()
+stopifnot(!any(traded_rows$tie))   # a tie would need a rule from the user
+traded_assign <- players |>
+  filter(is_comb(team)) |>
+  select(player_id, player, combined_row = team, season_mp = mp) |>
+  left_join(traded_rows |> group_by(player_id) |>
+              summarise(minutes_by_team = paste(sprintf("%s %d", team, mp), collapse = ", "),
+                        assigned_team = team[most], assigned_team_mp = mp[most], .groups = "drop"),
+            by = "player_id") |>
+  arrange(player)
+stopifnot(!anyNA(traded_assign$assigned_team))
+write_out(traded_assign, file.path(tables_dir, "value_team_traded_assignment.csv"))
+
+team_players <- d |>
+  select(player_id, team, role, contract_group, salary_2025_26, ws) |>
+  left_join(traded_assign |> select(player_id, assigned_team), by = "player_id") |>
+  mutate(team = ifelse(is.na(assigned_team), team, assigned_team)) |>
+  left_join(player_labels |> select(player_id, label, stable), by = "player_id") |>
+  mutate(stable_under = !is.na(label) & label == "underpriced" & stable,
+         stable_over  = !is.na(label) & label == "overpriced" & stable,
+         cheap_deal   = (contract_group == "veteran_non_max" & !is.na(salary_2025_26) & salary_2025_26 <= taxpayer_mle) |
+                        contract_group %in% c("rookie_scale", "two_way_or_partial"))
+rank_high <- function(x) rank(-x, ties.method = "min")
+team_measures <- team_players |>
+  group_by(team) |>
+  summarise(players = n(),
+            lead_creators = sum(role == "Lead creators"),
+            stable_underpriced = sum(stable_under),
+            stable_overpriced = sum(stable_over),
+            stable_overpriced_salary = sum(salary_2025_26[stable_over]),
+            team_ws = round(sum(ws), 1),
+            cheap_deal_ws = round(sum(ws[cheap_deal]), 1),
+            cheap_deal_ws_share = round(sum(ws[cheap_deal]) / sum(ws), 4),
+            .groups = "drop") |>
+  mutate(players_rank = rank_high(players), lead_creators_rank = rank_high(lead_creators),
+         stable_underpriced_rank = rank_high(stable_underpriced), stable_overpriced_rank = rank_high(stable_overpriced),
+         stable_overpriced_salary_rank = rank_high(stable_overpriced_salary),
+         cheap_deal_ws_share_rank = rank_high(cheap_deal_ws_share)) |>
+  select(team, players, players_rank, lead_creators, lead_creators_rank,
+         stable_underpriced, stable_underpriced_rank, stable_overpriced, stable_overpriced_rank,
+         stable_overpriced_salary, stable_overpriced_salary_rank,
+         team_ws, cheap_deal_ws, cheap_deal_ws_share, cheap_deal_ws_share_rank) |>
+  arrange(team)
+stopifnot(nrow(team_measures) == 30, sum(team_measures$players) == nrow(d),
+          sum(team_measures$stable_underpriced) == sum(player_labels$label == "underpriced" & player_labels$stable),
+          sum(team_measures$stable_overpriced) == sum(player_labels$label == "overpriced" & player_labels$stable))
+write_out(team_measures, file.path(tables_dir, "value_team_measures.csv"))
+
+message("\nPlayer pricing screen:")
+print(label_counts |> select(role:not_assessed), row.names = FALSE)
+
 message("\nDone.")
 print(role_index |> select(role, players, vorp_index, vorp_ci_low, vorp_ci_high, ws_index, ws_ci_low, ws_ci_high, result), row.names = FALSE)

@@ -1,0 +1,167 @@
+"player_id","player","team","role","contract_group","salary_2025_26","salary_tier","vorp","ws","resid_vorp","resid_ws","z_vorp","z_ws","label","label_stability","stable","resamples_used"
+"quickim01","Immanuel Quickley","TOR","Secondary guards","veteran_non_max",32500000,"High (above $14,104,000)",2.5,6.5,1.1479,2.6874,1.158,1.297,"underpriced",0.699,FALSE,2000
+"whitede01","Derrick White","BOS","Secondary guards","veteran_non_max",28100001,"High (above $14,104,000)",3.5,7,2.2171,3.2126,2.237,1.551,"underpriced",0.9855,TRUE,2000
+"alexani01","Nickeil Alexander-Walker","ATL","Secondary guards","veteran_non_max",15161800,"High (above $14,104,000)",2.1,6.3,1.0205,2.5867,1.029,1.249,"underpriced",0.6405,FALSE,2000
+"pritcpa01","Payton Pritchard","BOS","Secondary guards","veteran_non_max",7232143,"Middle ($5,685,001 to $14,104,000)",2.8,8.5,1.8452,4.8321,1.861,2.333,"underpriced",1,TRUE,2000
+"gilleco01","Collin Gillespie","PHO","Secondary guards","veteran_non_max",2296274,"Low (up to $5,685,000)",2.6,6.2,1.7228,2.5604,1.738,1.236,"underpriced",0.813,FALSE,2000
+"foxde01","De'Aaron Fox","SAS","Secondary guards","veteran_non_max",37096620,"High (above $14,104,000)",2.4,6.4,0.9757,2.5611,0.984,1.236,"fairly priced",0.4985,FALSE,2000
+"banede01","Desmond Bane","ORL","Secondary guards","veteran_non_max",36725670,"High (above $14,104,000)",2.3,7.4,0.8815,3.5632,0.889,1.72,"fairly priced",0.5775,FALSE,2000
+"suggsja01","Jalen Suggs","ORL","Secondary guards","veteran_non_max",3.5e+07,"High (above $14,104,000)",1.8,2.7,0.4086,-1.1269,0.412,-0.544,"fairly priced",1,TRUE,2000
+"holidjr01","Jrue Holiday","POR","Secondary guards","veteran_non_max",32400000,"High (above $14,104,000)",1.6,3.6,0.2495,-0.212,0.252,-0.102,"fairly priced",0.995,TRUE,2000
+"herroty01","Tyler Herro","MIA","Secondary guards","veteran_non_max",3.1e+07,"High (above $14,104,000)",1.1,2.4,-0.2285,-1.404,-0.23,-0.678,"fairly priced",0.99,TRUE,2000
+"mccolcj01","CJ McCollum","2TM","Secondary guards","veteran_non_max",30666666,"High (above $14,104,000)",1,3,-0.3232,-0.8021,-0.326,-0.387,"fairly priced",0.9855,TRUE,2000
+"simonan01","Anfernee Simons","2TM","Secondary guards","veteran_non_max",27678571,"High (above $14,104,000)",0.7,2.9,-0.5763,-0.885,-0.581,-0.427,"fairly priced",0.979,TRUE,2000
+"brookdi01","Dillon Brooks","PHO","Secondary guards","veteran_non_max",22124110,"High (above $14,104,000)",-0.1,2.1,-1.2889,-1.6532,-1.3,-0.798,"fairly priced",0.805,FALSE,2000
+"powelno01","Norman Powell","MIA","Secondary guards","veteran_non_max",20482758,"High (above $14,104,000)",1.5,4,0.3369,0.2562,0.34,0.124,"fairly priced",0.9995,TRUE,2000
+"sextoco01","Collin Sexton","2TM","Secondary guards","veteran_non_max",19170000,"High (above $14,104,000)",1.1,3.9,-0.0425,0.1637,-0.043,0.079,"fairly priced",1,TRUE,2000
+"monkma01","Malik Monk","SAC","Secondary guards","veteran_non_max",18797618,"High (above $14,104,000)",0.2,1,-0.9366,-2.7341,-0.945,-1.32,"fairly priced",0.552,FALSE,2000
+"nembhan01","Andrew Nembhard","IND","Secondary guards","veteran_non_max",18102000,"High (above $14,104,000)",0.6,2.8,-0.5257,-0.9301,-0.53,-0.449,"fairly priced",0.997,TRUE,2000
+"allengr01","Grayson Allen","PHO","Secondary guards","veteran_non_max",16875000,"High (above $14,104,000)",1.5,3.9,0.3936,0.1769,0.397,0.085,"fairly priced",1,TRUE,2000
+"leverca01","Caris LeVert","DET","Secondary guards","veteran_non_max",14104000,"Middle ($5,685,001 to $14,104,000)",0.5,1.6,-0.5628,-2.1072,-0.568,-1.017,"fairly priced",0.986,TRUE,2000
+"whiteco01","Coby White","2TM","Secondary guards","veteran_non_max",12888889,"Middle ($5,685,001 to $14,104,000)",0.2,2,-0.8437,-1.7003,-0.851,-0.821,"fairly priced",0.8535,FALSE,2000
+"mitchda01","Davion Mitchell","MIA","Secondary guards","veteran_non_max",11600000,"Middle ($5,685,001 to $14,104,000)",0.6,4.3,-0.4235,0.6071,-0.427,0.293,"fairly priced",1,TRUE,2000
+"grimequ01","Quentin Grimes","PHI","Secondary guards","veteran_non_max",8741209,"Middle ($5,685,001 to $14,104,000)",0.2,3.6,-0.7785,-0.0765,-0.785,-0.037,"fairly priced",1,TRUE,2000
+"jonestr01","Tre Jones","CHI","Secondary guards","veteran_non_max",8e+06,"Middle ($5,685,001 to $14,104,000)",1.5,5.7,0.5331,2.0277,0.538,0.979,"fairly priced",0.9445,TRUE,2000
+"dosunay01","Ayo Dosunmu","2TM","Secondary guards","veteran_non_max",7518519,"Middle ($5,685,001 to $14,104,000)",1.4,4.9,0.4407,1.2305,0.445,0.594,"fairly priced",0.9755,TRUE,2000
+"alvarjo01","Jose Alvarado","2TM","Secondary guards","veteran_non_max",4500000,"Low (up to $5,685,000)",0.3,2.2,-0.6118,-1.4522,-0.617,-0.701,"fairly priced",0.95,TRUE,2000
+"rolliry01","Ryan Rollins","MIL","Secondary guards","veteran_non_max",4e+06,"Low (up to $5,685,000)",1.3,3.4,0.396,-0.2494,0.399,-0.12,"fairly priced",1,TRUE,2000
+"jenkida01","Daniss Jenkins","DET","Secondary guards","veteran_non_max",3809524,"Low (up to $5,685,000)",0.5,2.9,-0.401,-0.7483,-0.405,-0.361,"fairly priced",0.9965,TRUE,2000
+"meltode01","De'Anthony Melton","GSW","Secondary guards","veteran_non_max",3080921,"Low (up to $5,685,000)",-0.1,0.7,-0.9895,-2.9441,-0.998,-1.421,"fairly priced",0.4415,FALSE,2000
+"mitchaj01","Ajay Mitchell","OKC","Secondary guards","veteran_non_max",3e+06,"Low (up to $5,685,000)",1.4,4.8,0.5117,1.1564,0.516,0.558,"fairly priced",0.9395,TRUE,2000
+"spencca01","Cam Spencer","MEM","Secondary guards","veteran_non_max",2537989,"Low (up to $5,685,000)",1.8,5.3,0.919,1.659,0.927,0.801,"fairly priced",0.7205,FALSE,2000
+"hylanbo01","Bones Hyland","MIN","Secondary guards","veteran_non_max",2296274,"Low (up to $5,685,000)",1.1,3.1,0.2228,-0.5396,0.225,-0.261,"fairly priced",1,TRUE,2000
+"sheadja01","Jamal Shead","TOR","Secondary guards","veteran_non_max",1955377,"Low (up to $5,685,000)",-0.1,2.7,-0.9718,-0.9377,-0.98,-0.453,"fairly priced",0.972,TRUE,2000
+"middlkh01","Khris Middleton","2TM","Secondary guards","veteran_non_max",33926296,"High (above $14,104,000)",-0.9,0.3,-2.2745,-3.5208,-2.294,-1.7,"overpriced",0.9805,TRUE,2000
+"caldwke01","Kentavious Caldwell-Pope","MEM","Secondary guards","veteran_non_max",21621500,"High (above $14,104,000)",-0.1,0.7,-1.281,-3.0503,-1.292,-1.473,"overpriced",0.924,TRUE,2000
+"schrode01","Dennis Schröder","2TM","Secondary guards","veteran_non_max",14104000,"Middle ($5,685,001 to $14,104,000)",-0.1,1.5,-1.1628,-2.2072,-1.173,-1.066,"overpriced",0.6995,FALSE,2000
+"adebaba01","Bam Adebayo","MIA","Versatile forwards","veteran_non_max",37096620,"High (above $14,104,000)",2.4,6.4,0.9015,1.6636,1.191,1.016,"underpriced",0.506,FALSE,2000
+"murphtr02","Trey Murphy III","NOP","Versatile forwards","veteran_non_max",2.5e+07,"High (above $14,104,000)",2.6,6,1.4221,1.7624,1.88,1.076,"underpriced",0.6715,FALSE,2000
+"hartjo01","Josh Hart","NYK","Versatile forwards","veteran_non_max",19472240,"High (above $14,104,000)",2.5,6.1,1.4686,2.0904,1.941,1.277,"underpriced",0.953,TRUE,2000
+"grantje01","Jerami Grant","POR","Versatile forwards","veteran_non_max",3.2e+07,"High (above $14,104,000)",0.9,4,-0.4634,-0.5262,-0.612,-0.321,"fairly priced",0.959,TRUE,2000
+"wiggian01","Andrew Wiggins","MIA","Versatile forwards","veteran_non_max",28223214,"High (above $14,104,000)",1.7,4.6,0.4367,0.2295,0.577,0.14,"fairly priced",0.9965,TRUE,2000
+"barrerj01","RJ Barrett","TOR","Versatile forwards","veteran_non_max",27705357,"High (above $14,104,000)",1,4,-0.2496,-0.3491,-0.33,-0.213,"fairly priced",0.992,TRUE,2000
+"harrito02","Tobias Harris","DET","Versatile forwards","veteran_non_max",26634146,"High (above $14,104,000)",1.5,5.3,0.2788,0.995,0.368,0.608,"fairly priced",0.9865,TRUE,2000
+"collijo01","John Collins","LAC","Versatile forwards","veteran_non_max",26580000,"High (above $14,104,000)",0.7,4.6,-0.5198,0.2973,-0.687,0.182,"fairly priced",1,TRUE,2000
+"bridgmi02","Miles Bridges","CHO","Versatile forwards","veteran_non_max",2.5e+07,"High (above $14,104,000)",1.9,6.5,0.7221,2.2624,0.954,1.382,"fairly priced",0.5185,FALSE,2000
+"mcdanja02","Jaden McDaniels","MIN","Versatile forwards","veteran_non_max",24858622,"High (above $14,104,000)",1,5.2,-0.1741,0.9683,-0.23,0.591,"fairly priced",1,TRUE,2000
+"gordoaa01","Aaron Gordon","DEN","Versatile forwards","veteran_non_max",22841455,"High (above $14,104,000)",0.9,3.2,-0.2207,-0.9485,-0.292,-0.579,"fairly priced",0.9925,TRUE,2000
+"reidna01","Naz Reid","MIN","Versatile forwards","veteran_non_max",21551724,"High (above $14,104,000)",1.5,4,0.4135,-0.0954,0.547,-0.058,"fairly priced",1,TRUE,2000
+"vucevni01","Nikola Vučević","2TM","Versatile forwards","veteran_non_max",21481481,"High (above $14,104,000)",1.6,4.4,0.5154,0.3075,0.681,0.188,"fairly priced",0.9995,TRUE,2000
+"aldamsa01","Santi Aldama","MEM","Versatile forwards","veteran_non_max",18485916,"High (above $14,104,000)",1.1,2.3,0.0948,-1.6689,0.125,-1.019,"fairly priced",1,TRUE,2000
+"johnske04","Keldon Johnson","SAS","Versatile forwards","veteran_non_max",17500000,"High (above $14,104,000)",1.4,6.4,0.4209,2.4717,0.556,1.509,"fairly priced",0.9785,TRUE,2000
+"okongon01","Onyeka Okongwu","ATL","Versatile forwards","veteran_non_max",1.5e+07,"High (above $14,104,000)",1.6,6,0.6872,2.1748,0.908,1.328,"fairly priced",0.612,FALSE,2000
+"washipj01","P.J. Washington","DAL","Versatile forwards","veteran_non_max",14152174,"High (above $14,104,000)",0.2,1.7,-0.6904,-2.0902,-0.912,-1.276,"fairly priced",0.582,FALSE,2000
+"portibo01","Bobby Portis","MIL","Versatile forwards","veteran_non_max",13580247,"Middle ($5,685,001 to $14,104,000)",0.8,2.8,-0.0752,-0.9666,-0.099,-0.59,"fairly priced",1,TRUE,2000
+"cartewe01","Wendell Carter Jr.","ORL","Versatile forwards","veteran_non_max",10850000,"Middle ($5,685,001 to $14,104,000)",0.8,6.2,-0.0029,2.546,-0.004,1.555,"fairly priced",1,TRUE,2000
+"marshna01","Naji Marshall","DAL","Versatile forwards","veteran_non_max",9e+06,"Middle ($5,685,001 to $14,104,000)",0.8,4.3,0.0462,0.7223,0.061,0.441,"fairly priced",1,TRUE,2000
+"beysa01","Saddiq Bey","NOP","Versatile forwards","veteran_non_max",6118644,"Middle ($5,685,001 to $14,104,000)",1.4,5.4,0.7225,1.9411,0.955,1.185,"fairly priced",0.5515,FALSE,2000
+"filipky01","Kyle Filipowski","UTA","Versatile forwards","veteran_non_max",3e+06,"Low (up to $5,685,000)",0.4,3.1,-0.1948,-0.2303,-0.257,-0.141,"fairly priced",1,TRUE,2000
+"smithdr01","Dru Smith","MIA","Versatile forwards","veteran_non_max",2378870,"Low (up to $5,685,000)",1.2,3,0.6217,-0.3047,0.822,-0.186,"fairly priced",1,TRUE,2000
+"brownbr01","Bruce Brown","DEN","Versatile forwards","veteran_non_max",2296274,"Low (up to $5,685,000)",-0.2,2.9,-0.7761,-0.4013,-1.026,-0.245,"fairly priced",0.996,TRUE,2000
+"santogu01","Gui Santos","GSW","Versatile forwards","veteran_non_max",2221677,"Low (up to $5,685,000)",0.5,2.7,-0.0742,-0.5982,-0.098,-0.365,"fairly priced",0.9995,TRUE,2000
+"jacksgg01","GG Jackson II","MEM","Versatile forwards","veteran_non_max",2221677,"Low (up to $5,685,000)",0.2,1.3,-0.3742,-1.9982,-0.495,-1.22,"fairly priced",0.9555,TRUE,2000
+"portecr01","Craig Porter Jr.","CLE","Versatile forwards","veteran_non_max",2221677,"Low (up to $5,685,000)",1.2,2.8,0.6258,-0.4982,0.827,-0.304,"fairly priced",1,TRUE,2000
+"larsspe01","Pelle Larsson","MIA","Versatile forwards","veteran_non_max",1955377,"Low (up to $5,685,000)",0.4,4.1,-0.1671,0.8128,-0.221,0.496,"fairly priced",1,TRUE,2000
+"jacksja02","Jaren Jackson Jr.","2TM","Versatile forwards","veteran_non_max",3.5e+07,"High (above $14,104,000)",0.5,1.4,-0.9429,-3.25,-1.246,-1.985,"overpriced",0.7635,FALSE,2000
+"huntede01","De'Andre Hunter","2TM","Versatile forwards","veteran_non_max",23303571,"High (above $14,104,000)",-0.6,1.1,-1.7329,-3.0676,-2.29,-1.873,"overpriced",1,TRUE,2000
+"kuzmaky01","Kyle Kuzma","MIL","Versatile forwards","veteran_non_max",21810605,"High (above $14,104,000)",-0.1,1.9,-1.1934,-2.206,-1.577,-1.347,"overpriced",0.936,TRUE,2000
+"mannte01","Terance Mann","BRK","Versatile forwards","veteran_non_max",15500000,"High (above $14,104,000)",-0.6,1.8,-1.5261,-2.0458,-2.017,-1.249,"overpriced",0.9225,TRUE,2000
+"avdijde01","Deni Avdija","POR","Lead creators","veteran_non_max",14375000,"High (above $14,104,000)",3.5,7,1.5963,2.6243,1.879,1.751,"underpriced",0.979,TRUE,2000
+"brunsja01","Jalen Brunson","NYK","Lead creators","veteran_non_max",34944001,"High (above $14,104,000)",3.3,8.8,0.021,0.7186,0.025,0.479,"fairly priced",0.977,TRUE,2000
+"sengual01","Alperen Şengün","HOU","Lead creators","veteran_non_max",33944954,"High (above $14,104,000)",3.7,8,0.4878,0.0986,0.574,0.066,"fairly priced",0.9875,TRUE,2000
+"randlju01","Julius Randle","MIN","Lead creators","veteran_non_max",30864198,"High (above $14,104,000)",2.3,7.4,-0.7062,0.0536,-0.831,0.036,"fairly priced",0.995,TRUE,2000
+"johnsja05","Jalen Johnson","ATL","Lead creators","veteran_non_max",3e+07,"High (above $14,104,000)",4,7.5,1.0515,0.3093,1.238,0.206,"fairly priced",0.9835,TRUE,2000
+"giddejo01","Josh Giddey","CHI","Lead creators","veteran_non_max",2.5e+07,"High (above $14,104,000)",2,3.2,-0.6141,-3.0899,-0.723,-2.061,"fairly priced",0.7085,FALSE,2000
+"derozde01","DeMar DeRozan","SAC","Lead creators","veteran_non_max",24570000,"High (above $14,104,000)",1.1,5.6,-1.4854,-0.6124,-1.748,-0.409,"fairly priced",0.841,FALSE,2000
+"reaveau01","Austin Reaves","LAL","Lead creators","veteran_non_max",13937574,"Middle ($5,685,001 to $14,104,000)",2.1,5.6,0.2255,1.3032,0.265,0.869,"fairly priced",0.933,TRUE,2000
+"porteke02","Kevin Porter Jr.","MIL","Lead creators","veteran_non_max",5134000,"Low (up to $5,685,000)",1.3,2.8,0.0142,0.0892,0.017,0.06,"fairly priced",0.9795,TRUE,2000
+"westbru01","Russell Westbrook","SAC","Lead creators","veteran_non_max",2296274,"Low (up to $5,685,000)",0.7,0.4,-0.3961,-1.7995,-0.466,-1.2,"fairly priced",0.8925,FALSE,2000
+"willibr03","Brandon Williams","DAL","Lead creators","veteran_non_max",2270735,"Low (up to $5,685,000)",0.9,2.5,-0.1944,0.3051,-0.229,0.204,"fairly priced",0.9735,TRUE,2000
+"kornelu01","Luke Kornet","SAS","Rim bigs","veteran_non_max",1.1e+07,"Middle ($5,685,001 to $14,104,000)",2,6.9,0.9564,2.0745,1.425,1.203,"underpriced",0.8,FALSE,2000
+"quetane01","Neemias Queta","BOS","Rim bigs","veteran_non_max",2349578,"Low (up to $5,685,000)",2.4,9,1.6242,4.5225,2.42,2.622,"underpriced",1,TRUE,2000
+"diabamo01","Moussa Diabaté","CHO","Rim bigs","veteran_non_max",2270735,"Low (up to $5,685,000)",1.8,7.4,1.0266,2.9257,1.53,1.696,"underpriced",0.9435,TRUE,2000
+"goberru01","Rudy Gobert","MIN","Rim bigs","veteran_non_max",3.5e+07,"High (above $14,104,000)",1.8,8.7,0.0134,2.909,0.02,1.686,"fairly priced",0.9815,TRUE,2000
+"harteis01","Isaiah Hartenstein","OKC","Rim bigs","veteran_non_max",28500000,"High (above $14,104,000)",1.8,5.3,0.2146,-0.2295,0.32,-0.133,"fairly priced",0.989,TRUE,2000
+"claxtni01","Nic Claxton","BRK","Rim bigs","veteran_non_max",25352272,"High (above $14,104,000)",1.4,4.8,-0.0879,-0.6029,-0.131,-0.35,"fairly priced",0.9975,TRUE,2000
+"allenja01","Jarrett Allen","CLE","Rim bigs","veteran_non_max",2e+07,"High (above $14,104,000)",1.8,6.4,0.4778,1.2124,0.712,0.703,"fairly priced",0.9145,TRUE,2000
+"poeltja01","Jakob Poeltl","TOR","Rim bigs","veteran_non_max",19500000,"High (above $14,104,000)",1,4.3,-0.3067,-0.8675,-0.457,-0.503,"fairly priced",0.997,TRUE,2000
+"nurkiju01","Jusuf Nurkić","UTA","Rim bigs","veteran_non_max",19375000,"High (above $14,104,000)",0.9,1.5,-0.4029,-3.6624,-0.6,-2.123,"fairly priced",0.9655,TRUE,2000
+"zubaciv01","Ivica Zubac","2TM","Rim bigs","veteran_non_max",18102000,"High (above $14,104,000)",0.6,4.2,-0.6635,-0.9112,-0.989,-0.528,"fairly priced",0.9465,TRUE,2000
+"stewais01","Isaiah Stewart","DET","Rim bigs","veteran_non_max",1.5e+07,"High (above $14,104,000)",0.7,4.1,-0.4674,-0.8864,-0.697,-0.514,"fairly priced",0.992,TRUE,2000
+"gaffoda01","Daniel Gafford","DAL","Rim bigs","veteran_non_max",14386320,"High (above $14,104,000)",0.8,4.1,-0.3484,-0.8617,-0.519,-0.5,"fairly priced",0.999,TRUE,2000
+"williro04","Robert Williams","POR","Rim bigs","veteran_non_max",13285713,"Middle ($5,685,001 to $14,104,000)",1.7,4.5,0.5856,-0.4175,0.873,-0.242,"fairly priced",0.9995,TRUE,2000
+"robinmi01","Mitchell Robinson","NYK","Rim bigs","veteran_non_max",12954546,"Middle ($5,685,001 to $14,104,000)",1.6,5.8,0.4959,0.8959,0.739,0.519,"fairly priced",0.9245,TRUE,2000
+"sharpda01","Day'Ron Sharpe","BRK","Rim bigs","veteran_non_max",6250000,"Middle ($5,685,001 to $14,104,000)",1,3.5,0.1035,-1.1344,0.154,-0.658,"fairly priced",1,TRUE,2000
+"drumman01","Andre Drummond","PHI","Rim bigs","veteran_non_max",5e+06,"Low (up to $5,685,000)",0.4,3.4,-0.4578,-1.1841,-0.682,-0.686,"fairly priced",0.948,TRUE,2000
+"hayesja02","Jaxson Hayes","LAL","Rim bigs","veteran_non_max",3449324,"Low (up to $5,685,000)",1,5,0.1902,0.4783,0.283,0.277,"fairly priced",0.984,TRUE,2000
+"barlodo01","Dominick Barlow","PHI","Rim bigs","veteran_non_max",3415000,"Low (up to $5,685,000)",0.4,3.9,-0.4088,-0.6204,-0.609,-0.36,"fairly priced",0.991,TRUE,2000
+"simsje01","Jericho Sims","MIL","Rim bigs","veteran_non_max",2461463,"Low (up to $5,685,000)",-0.4,3.2,-1.1793,-1.282,-1.757,-0.743,"fairly priced",0.807,FALSE,2000
+"garzalu01","Luka Garza","BOS","Rim bigs","veteran_non_max",2461463,"Low (up to $5,685,000)",1.2,5.3,0.4207,0.818,0.627,0.474,"fairly priced",0.91,TRUE,2000
+"kalkbry01","Ryan Kalkbrenner","CHO","Rim bigs","veteran_non_max",2296274,"Low (up to $5,685,000)",1.4,5.7,0.6259,1.2246,0.933,0.71,"fairly priced",0.7355,FALSE,2000
+"baglema01","Marvin Bagley III","2TM","Rim bigs","veteran_non_max",2296274,"Low (up to $5,685,000)",0.8,3.8,0.0259,-0.6754,0.039,-0.392,"fairly priced",0.999,TRUE,2000
+"achiupr01","Precious Achiuwa","SAC","Rim bigs","veteran_non_max",2111516,"Low (up to $5,685,000)",0.2,2.9,-0.5684,-1.5679,-0.847,-0.909,"fairly priced",0.76,FALSE,2000
+"ighodos01","Oso Ighodaro","PHO","Rim bigs","veteran_non_max",1955377,"Low (up to $5,685,000)",0.9,4.7,0.1364,0.2384,0.203,0.138,"fairly priced",0.9935,TRUE,2000
+"bonaad01","Adem Bona","PHI","Rim bigs","veteran_non_max",1955377,"Low (up to $5,685,000)",-0.3,2.9,-1.0636,-1.5616,-1.585,-0.905,"fairly priced",0.5385,FALSE,2000
+"raynama01","Maxime Raynaud","SAC","Rim bigs","veteran_non_max",1272870,"Low (up to $5,685,000)",-0.2,3.6,-0.9425,-0.8342,-1.404,-0.484,"fairly priced",0.956,TRUE,2000
+"joeis01","Isaiah Joe","OKC","Floor spacers","veteran_non_max",12362338,"Middle ($5,685,001 to $14,104,000)",1.7,5.5,1.0459,2.0512,1.365,1.276,"underpriced",0.934,TRUE,2000
+"divindo01","Donte DiVincenzo","MIN","Floor spacers","veteran_non_max",11990000,"Middle ($5,685,001 to $14,104,000)",1.7,5.2,1.0572,1.7783,1.38,1.106,"underpriced",0.7345,FALSE,2000
+"champju02","Julian Champagnie","SAS","Floor spacers","veteran_non_max",3e+06,"Low (up to $5,685,000)",1.9,6.2,1.5297,3.4309,1.997,2.134,"underpriced",0.999,TRUE,2000
+"vassede01","Devin Vassell","SAS","Floor spacers","veteran_non_max",2.7e+07,"High (above $14,104,000)",1.3,4.9,0.2022,0.3886,0.264,0.242,"fairly priced",0.9635,TRUE,2000
+"johnsca02","Cameron Johnson","DEN","Floor spacers","veteran_non_max",21057065,"High (above $14,104,000)",0.6,3.7,-0.3176,-0.38,-0.415,-0.236,"fairly priced",0.9805,TRUE,2000
+"barneha02","Harrison Barnes","SAS","Floor spacers","veteran_non_max",1.9e+07,"High (above $14,104,000)",1,4.8,0.1447,0.8694,0.189,0.541,"fairly priced",0.9965,TRUE,2000
+"hachiru01","Rui Hachimura","LAL","Floor spacers","veteran_non_max",18259259,"High (above $14,104,000)",-0.1,3.2,-0.9328,-0.6769,-1.218,-0.421,"fairly priced",0.9585,TRUE,2000
+"dortlu01","Luguentz Dort","OKC","Floor spacers","veteran_non_max",18222222,"High (above $14,104,000)",0,3,-0.8317,-0.8742,-1.086,-0.544,"fairly priced",0.9065,TRUE,2000
+"robindu01","Duncan Robinson","DET","Floor spacers","veteran_non_max",16834692,"High (above $14,104,000)",1.5,6.1,0.7104,2.3266,0.927,1.447,"fairly priced",0.5625,FALSE,2000
+"thompkl01","Klay Thompson","DAL","Floor spacers","veteran_non_max",16666667,"High (above $14,104,000)",0.2,0.5,-0.5846,-3.2612,-0.763,-2.029,"fairly priced",0.7775,FALSE,2000
+"kispeco01","Corey Kispert","2TM","Floor spacers","veteran_non_max",13975000,"Middle ($5,685,001 to $14,104,000)",0,1.8,-0.703,-1.7658,-0.918,-1.099,"fairly priced",0.602,FALSE,2000
+"moodymo01","Moses Moody","GSW","Floor spacers","veteran_non_max",11574074,"Middle ($5,685,001 to $14,104,000)",0.7,3.1,0.0698,-0.2915,0.091,-0.181,"fairly priced",1,TRUE,2000
+"kennalu01","Luke Kennard","2TM","Floor spacers","veteran_non_max",1.1e+07,"Middle ($5,685,001 to $14,104,000)",0.9,4.5,0.2872,1.1501,0.375,0.716,"fairly priced",0.9965,TRUE,2000
+"onealro01","Royce O'Neale","PHO","Floor spacers","veteran_non_max",10125000,"Middle ($5,685,001 to $14,104,000)",1.5,4.6,0.9137,1.3137,1.193,0.817,"fairly priced",0.7495,FALSE,2000
+"hausesa01","Sam Hauser","BOS","Floor spacers","veteran_non_max",10044643,"Middle ($5,685,001 to $14,104,000)",1.3,5,0.7162,1.7195,0.935,1.07,"fairly priced",0.579,FALSE,2000
+"merrisa01","Sam Merrill","CLE","Floor spacers","veteran_non_max",8482143,"Middle ($5,685,001 to $14,104,000)",0.7,3.7,0.1635,0.5329,0.213,0.332,"fairly priced",1,TRUE,2000
+"willija07","Jaylin Williams","OKC","Floor spacers","veteran_non_max",8450794,"Middle ($5,685,001 to $14,104,000)",1.5,4.1,0.9645,0.9352,1.259,0.582,"fairly priced",0.952,TRUE,2000
+"fontesi01","Simone Fontecchio","MIA","Floor spacers","veteran_non_max",8307692,"Middle ($5,685,001 to $14,104,000)",0.7,2.6,0.1688,-0.5544,0.22,-0.345,"fairly priced",1,TRUE,2000
+"chrisma02","Max Christie","DAL","Floor spacers","veteran_non_max",7714286,"Middle ($5,685,001 to $14,104,000)",0.3,2.7,-0.2132,-0.4113,-0.278,-0.256,"fairly priced",0.998,TRUE,2000
+"batumni01","Nicolas Batum","LAC","Floor spacers","veteran_non_max",5601600,"Low (up to $5,685,000)",0.3,1.8,-0.1491,-1.158,-0.195,-0.72,"fairly priced",0.993,TRUE,2000
+"mcbrimi01","Miles McBride","NYK","Floor spacers","veteran_non_max",4333333,"Low (up to $5,685,000)",0.9,2.7,0.4893,-0.1659,0.639,-0.103,"fairly priced",1,TRUE,2000
+"mykhasv01","Svi Mykhailiuk","UTA","Floor spacers","veteran_non_max",3675000,"Low (up to $5,685,000)",0.1,1.1,-0.2907,-1.7181,-0.38,-1.069,"fairly priced",0.9565,TRUE,2000
+"krejcvi01","Vít Krejčí","2TM","Floor spacers","veteran_non_max",2349578,"Low (up to $5,685,000)",0.1,2.9,-0.2506,0.1781,-0.327,0.111,"fairly priced",0.9985,TRUE,2000
+"greenaj01","A.J. Green","MIL","Floor spacers","veteran_non_max",2301587,"Low (up to $5,685,000)",-0.8,2.4,-1.1491,-0.3184,-1.5,-0.198,"fairly priced",0.989,TRUE,2000
+"hardati02","Tim Hardaway Jr.","DEN","Floor spacers","veteran_non_max",2296274,"Low (up to $5,685,000)",0.7,4.4,0.351,1.682,0.458,1.046,"fairly priced",0.9455,TRUE,2000
+"shamela01","Landry Shamet","NYK","Floor spacers","veteran_non_max",2296274,"Low (up to $5,685,000)",0.5,2.6,0.151,-0.118,0.197,-0.073,"fairly priced",0.9985,TRUE,2000
+"wellsja01","Jaylen Wells","MEM","Floor spacers","veteran_non_max",1955377,"Low (up to $5,685,000)",-0.5,1.6,-0.8386,-1.0933,-1.095,-0.68,"fairly priced",0.829,FALSE,2000
+"nesmiaa01","Aaron Nesmith","IND","Floor spacers","veteran_non_max",1.1e+07,"Middle ($5,685,001 to $14,104,000)",-0.5,0.7,-1.1128,-2.6499,-1.453,-1.649,"overpriced",0.9905,TRUE,2000
+"trentga02","Gary Trent Jr.","MIL","Floor spacers","veteran_non_max",3697105,"Low (up to $5,685,000)",-1.2,-0.1,-1.5914,-2.9197,-2.077,-1.816,"not assessed",0.9995,TRUE,2000
+"bridgmi01","Mikal Bridges","NYK","Low-usage wings","veteran_non_max",24900000,"High (above $14,104,000)",3.2,8,2.6356,5.42,3.419,3.637,"underpriced",0.999,TRUE,2000
+"mamuksa01","Sandro Mamukelashvili","TOR","Low-usage wings","veteran_non_max",2461463,"Low (up to $5,685,000)",2.1,6.2,1.5449,3.1873,2.004,2.139,"underpriced",1,TRUE,2000
+"greenja02","Javonte Green","DET","Low-usage wings","veteran_non_max",2296274,"Low (up to $5,685,000)",1.5,4.7,0.945,1.6841,1.226,1.13,"underpriced",0.778,FALSE,2000
+"greendr01","Draymond Green","GSW","Low-usage wings","veteran_non_max",25892857,"High (above $14,104,000)",0.3,1.7,-0.2648,-0.8608,-0.343,-0.578,"fairly priced",0.783,FALSE,2000
+"turnemy01","Myles Turner","MIL","Low-usage wings","veteran_non_max",25318251,"High (above $14,104,000)",0.5,3,-0.0645,0.4281,-0.084,0.287,"fairly priced",0.787,FALSE,2000
+"carusal01","Alex Caruso","OKC","Low-usage wings","veteran_non_max",18102000,"High (above $14,104,000)",1,2.5,0.4384,-0.2111,0.569,-0.142,"fairly priced",0.936,TRUE,2000
+"huertke01","Kevin Huerter","2TM","Low-usage wings","veteran_non_max",17991071,"High (above $14,104,000)",0.6,2.5,0.0385,-0.2132,0.05,-0.143,"fairly priced",0.934,TRUE,2000
+"vandeja01","Jarred Vanderbilt","LAL","Low-usage wings","veteran_non_max",11571429,"Middle ($5,685,001 to $14,104,000)",0.1,1.8,-0.4589,-1.037,-0.595,-0.696,"fairly priced",0.959,TRUE,2000
+"okorois01","Isaac Okoro","CHI","Low-usage wings","veteran_non_max",1.1e+07,"Middle ($5,685,001 to $14,104,000)",-0.8,2.2,-1.3586,-0.648,-1.762,-0.435,"fairly priced",0.9935,TRUE,2000
+"wiggiaa01","Aaron Wiggins","OKC","Low-usage wings","veteran_non_max",10102802,"Middle ($5,685,001 to $14,104,000)",0.4,2.1,-0.1583,-0.7653,-0.205,-0.514,"fairly priced",0.9995,TRUE,2000
+"jonesde02","Derrick Jones Jr.","LAC","Low-usage wings","veteran_non_max",1e+07,"Middle ($5,685,001 to $14,104,000)",0.5,2.8,-0.0582,-0.0673,-0.076,-0.045,"fairly priced",1,TRUE,2000
+"smithja04","Jalen Smith","CHI","Low-usage wings","veteran_non_max",9e+06,"Middle ($5,685,001 to $14,104,000)",0.4,2.6,-0.1578,-0.2866,-0.205,-0.192,"fairly priced",1,TRUE,2000
+"lopezbr01","Brook Lopez","LAC","Low-usage wings","veteran_non_max",8750000,"Middle ($5,685,001 to $14,104,000)",0.5,2.3,-0.0577,-0.5914,-0.075,-0.397,"fairly priced",1,TRUE,2000
+"oubreke01","Kelly Oubre Jr.","PHI","Low-usage wings","veteran_non_max",8382150,"Middle ($5,685,001 to $14,104,000)",0.2,2.7,-0.3575,-0.1985,-0.464,-0.133,"fairly priced",1,TRUE,2000
+"okogijo01","Josh Okogie","HOU","Low-usage wings","veteran_non_max",7750000,"Middle ($5,685,001 to $14,104,000)",0.3,2.7,-0.2573,-0.2107,-0.334,-0.141,"fairly priced",1,TRUE,2000
+"wadede01","Dean Wade","CLE","Low-usage wings","veteran_non_max",6623456,"Middle ($5,685,001 to $14,104,000)",0.7,3.1,0.1432,0.1676,0.186,0.112,"fairly priced",1,TRUE,2000
+"willizi02","Ziaire Williams","BRK","Low-usage wings","veteran_non_max",6250000,"Middle ($5,685,001 to $14,104,000)",0.1,1.6,-0.4567,-1.3396,-0.592,-0.899,"fairly priced",0.9505,TRUE,2000
+"konchjo01","John Konchar","2TM","Low-usage wings","veteran_non_max",6165000,"Middle ($5,685,001 to $14,104,000)",0.8,2.4,0.2434,-0.5413,0.316,-0.363,"fairly priced",1,TRUE,2000
+"yabusgu01","Guerschon Yabusele","2TM","Low-usage wings","veteran_non_max",5500000,"Low (up to $5,685,000)",-0.1,1.4,-0.6564,-1.5541,-0.851,-1.043,"fairly priced",0.604,FALSE,2000
+"dunnkr01","Kris Dunn","LAC","Low-usage wings","veteran_non_max",5426000,"Low (up to $5,685,000)",0.6,4,0.0437,1.0445,0.057,0.701,"fairly priced",1,TRUE,2000
+"huffja01","Jay Huff","IND","Low-usage wings","veteran_non_max",2349578,"Low (up to $5,685,000)",1.1,3.2,0.545,0.1852,0.707,0.124,"fairly priced",0.9995,TRUE,2000
+"goodwjo01","Jordan Goodwin","PHO","Low-usage wings","veteran_non_max",2349578,"Low (up to $5,685,000)",1.5,3.9,0.945,0.8852,1.226,0.594,"fairly priced",0.906,TRUE,2000
+"champju01","Justin Champagnie","WAS","Low-usage wings","veteran_non_max",2349578,"Low (up to $5,685,000)",0.6,3.1,0.045,0.0852,0.058,0.057,"fairly priced",1,TRUE,2000
+"elliske01","Keon Ellis","2TM","Low-usage wings","veteran_non_max",2301587,"Low (up to $5,685,000)",0.6,2.2,0.045,-0.8158,0.058,-0.547,"fairly priced",1,TRUE,2000
+"jamessi01","Sion James","CHO","Low-usage wings","veteran_non_max",2296274,"Low (up to $5,685,000)",0,3.1,-0.555,0.0841,-0.72,0.056,"fairly priced",0.9995,TRUE,2000
+"paytoga02","Gary Payton II","GSW","Low-usage wings","veteran_non_max",2296274,"Low (up to $5,685,000)",1.1,3.5,0.545,0.4841,0.707,0.325,"fairly priced",0.9915,TRUE,2000
+"camarto01","Toumani Camara","POR","Low-usage wings","veteran_non_max",2221677,"Low (up to $5,685,000)",0.7,4.8,0.145,1.7827,0.188,1.196,"fairly priced",0.9995,TRUE,2000
+"walshjo01","Jordan Walsh","BOS","Low-usage wings","veteran_non_max",2221677,"Low (up to $5,685,000)",0.7,3.8,0.145,0.7827,0.188,0.525,"fairly priced",0.9995,TRUE,2000
+"gueyemo02","Mouhamed Gueye","ATL","Low-usage wings","veteran_non_max",2221677,"Low (up to $5,685,000)",0.2,2.7,-0.355,-0.3173,-0.46,-0.213,"fairly priced",0.9905,TRUE,2000
+"postqu01","Quinten Post","GSW","Low-usage wings","veteran_non_max",1935377,"Low (up to $5,685,000)",0.3,1.9,-0.2549,-1.1228,-0.331,-0.753,"fairly priced",0.9715,TRUE,2000
+"richawi02","Will Richard","GSW","Low-usage wings","veteran_non_max",1272870,"Low (up to $5,685,000)",0.1,2.5,-0.4546,-0.5356,-0.59,-0.359,"fairly priced",0.9255,TRUE,2000
+"willipa01","Patrick Williams","CHI","Low-usage wings","veteran_non_max",1.8e+07,"High (above $14,104,000)",-0.9,-0.1,-1.4615,-2.813,-1.896,-1.888,"overpriced",0.9815,TRUE,2000
+"joneshe01","Herbert Jones","NOP","Low-usage wings","veteran_non_max",13937574,"Middle ($5,685,001 to $14,104,000)",-0.5,0.7,-1.0598,-2.0914,-1.375,-1.403,"overpriced",0.934,TRUE,2000

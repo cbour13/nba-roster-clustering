@@ -1,0 +1,114 @@
+/*-- scss:defaults --*/
+// App-style light theme, system fonts only (no web fonts, so the page works offline).
+$body-bg: #f4f5f7;
+$body-color: #191919;
+$link-color: #0072B2;
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+$headings-font-weight: 700;
+
+/*-- scss:rules --*/
+// ---- Layout: fixed sidebar on the left at every screen width, main area beside it.
+$sidebar-w: 270px;
+.app-sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: $sidebar-w;
+  background: #ffffff; border-right: 1px solid #e3e6ea;
+  padding: 22px 14px 18px; overflow-y: auto; z-index: 1000;
+  display: flex; flex-direction: column;
+}
+.app-main { margin-left: $sidebar-w; padding: 28px 36px 48px; min-height: 100vh; }
+.app-brand { padding: 0 10px 16px; border-bottom: 1px solid #e3e6ea; margin-bottom: 12px; }
+.app-brand .name { font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.app-brand .sub { color: #555; font-size: 0.8rem; margin-top: 2px; }
+.app-nav { list-style: none; margin: 0; padding: 0; }
+.app-nav li { margin: 1px 0; }
+.app-nav a {
+  display: block; padding: 7px 10px; border-radius: 7px; color: #333; text-decoration: none;
+  font-size: 0.9rem; border-left: 3px solid transparent;
+}
+.app-nav a:hover { background: #f0f2f5; }
+.app-nav a.active { background: #e8f1f8; color: #0b3d63; font-weight: 600; border-left-color: #0072B2; }
+.app-nav .num { display: inline-block; width: 1.4em; color: #888; font-variant-numeric: tabular-nums; }
+.app-nav .sub a { padding-left: 34px; font-size: 0.84rem; }
+.app-foot { margin-top: auto; padding: 14px 10px 0; border-top: 1px solid #e3e6ea; color: #555; font-size: 0.75rem; }
+
+// ---- Views: one at a time.
+.view { max-width: 1180px; }
+.app-ready .view { display: none; }
+.app-ready .view.active { display: block; }
+.view-head { margin-bottom: 18px; }
+.eyebrow { color: #0072B2; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.view h1 { font-size: 1.75rem; margin: 2px 0 4px; border: none; padding: 0; }
+.view-sub { color: #555; margin: 0 0 6px; }
+
+// ---- Cards and tiles.
+.card-panel {
+  background: #ffffff; border: 1px solid #e3e6ea; border-radius: 10px;
+  padding: 18px 22px; margin: 0 0 20px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.card-panel h3 { font-size: 1.12rem; margin: 0 0 10px; }
+.card-panel img { max-width: 100%; height: auto; }
+.card-panel figure { margin: 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 0 0 20px; }
+.kpi { background: #ffffff; border: 1px solid #e3e6ea; border-radius: 10px; padding: 14px 16px; }
+.kpi .v { font-size: 1.65rem; font-weight: 700; line-height: 1.15; }
+.kpi .l { color: #555; font-size: 0.82rem; margin-top: 3px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-2 > .card-panel { margin: 0; }
+
+// ---- Slots left for the author: dashed neutral box, never a role or group color.
+.todo {
+  border: 2px dashed #555555; background: #f7f7f7; color: #333333;
+  padding: 0.5em 0.8em; margin: 0.7em 0 0.2em; border-radius: 6px; font-size: 0.92rem;
+}
+.chip { display: inline-block; width: 0.85em; height: 0.85em; border-radius: 2px; margin-right: 0.4em; vertical-align: -0.08em; }
+.muted { color: #555555; }
+.tiny { font-size: 0.8rem; }
+.card-panel table { font-size: 0.9rem; margin-bottom: 0.4rem; }
+.card-panel table th { border-bottom: 2px solid #191919 !important; }
+.dataTables_wrapper { font-size: 0.85rem; }
+.callout { margin: 0.8rem 0 0 !important; }
+
+// ---- Previous / next links added by the page script.
+.view-pager { display: flex; justify-content: space-between; margin-top: 8px; }
+.view-pager a { text-decoration: none; font-size: 0.9rem; padding: 8px 12px; border: 1px solid #e3e6ea; border-radius: 7px; background: #fff; }
+.view-pager a:hover { background: #f0f2f5; }
+
+// Tidy spacing inside the author slots, and no stray title block.
+.todo p:last-child { margin-bottom: 0; }
+#title-block-header { display: none; }
+
+// Link to the code repository, at the top of the sidebar footer.
+.app-repo {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 7px 10px;
+  border: 1px solid #e3e6ea; border-radius: 7px; color: #191919; text-decoration: none;
+  font-size: 0.85rem; font-weight: 600;
+}
+.app-repo:hover { background: #f0f2f5; color: #191919; }
+
+// Written takeaways that replace a TODO slot: blue rule on the left, no dashes.
+.takeaway {
+  border-left: 4px solid #0072B2; background: #f5f9fc; color: #191919;
+  padding: 0.7em 1em; margin: 0.9em 0 0.2em; border-radius: 0 6px 6px 0; font-size: 0.95rem;
+}
+.takeaway p:last-child, .takeaway ul:last-child { margin-bottom: 0; }
+.takeaway ul { padding-left: 1.2em; margin-bottom: 0.6em; }
+
+// Headings and notes written inside a takeaway: sized to the card, not the page.
+.takeaway h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.6em; padding: 0; border: none; }
+.takeaway table { font-size: 0.9rem; margin: 0.4em 0 0.8em; background: #fff; }
+.notes {
+  margin-top: 0.9em; padding-top: 0.6em; border-top: 1px dashed #c9d3dc;
+  color: #444; font-size: 0.88rem;
+}
+.notes::before {
+  content: "Notes"; display: block; margin-bottom: 0.3em; color: #555;
+  font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.notes ul { margin-bottom: 0; }
+
+// Managerial Implications: one card per strategy, slots as labelled rows.
+.strategy h3 { margin: 2px 0 4px; }
+.strategy-example { display: block; color: #333; margin: 0 0 6px; }
+.strategy dl { display: grid; grid-template-columns: 190px 1fr; margin: 10px 0 12px; }
+.strategy dt, .strategy dd { padding: 9px 0; border-top: 1px solid #eceef1; margin: 0; }
+.strategy dt { font-weight: 600; color: #0b3d63; padding-right: 18px; }
