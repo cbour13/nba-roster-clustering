@@ -167,6 +167,7 @@ raw_html(
   '<div class="app-brand"><div class="name">NBA roster strategy</div>',
   '<div class="sub">Player roles, clustering and value · 2025-26</div></div>',
   '<ul class="app-nav">', paste(items, collapse = "\n"), '</ul>',
+  '<ul class="app-nav"><li><a href="https://public.tableau.com/views/NBACLUSTERING/Roleandvaluespread" target="_blank" rel="noopener"><span class="num" aria-hidden="true">&#8599;</span>Tableau dashboard: Role and value spread</a></li></ul>',
   sprintf('<div class="app-foot"><a class="app-repo" href="%s" target="_blank" rel="noopener">%s<span>Code on GitHub</span></a>%s players with %s+ minutes · %s roles · value audit on %s veteran non-max contracts</div>',
           "https://github.com/cbour13/nba-roster-clustering",
           # GitHub mark drawn inline, so nothing is loaded from the web.
@@ -748,6 +749,8 @@ kbl(data.frame(Player = top10$player, Salary = money_m(top10$salary_2025_26),
 # Player pricing
 
 [Which veteran non-max players produced well above or below what their pay suggests, under the player rule.]{.view-sub}
+
+The [Tableau dashboard: Role and value spread](https://public.tableau.com/views/NBACLUSTERING/Roleandvaluespread){target="_blank" rel="noopener"} shows each team's role mix, its Win Shares against salary, and a pricing table of players.
 
 ```{r pricing-data}
 labelled   <- plab[plab$label %in% c("underpriced", "overpriced", "not assessed"), ]
