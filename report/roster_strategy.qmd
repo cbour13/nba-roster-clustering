@@ -202,7 +202,7 @@ raw_html('<div class="kpis">',
 
 :::: {.card-panel}
 ### Executive summary
-**General Insight:** Don't look for a bargain role. Roles blend together and are priced about evenly. The savings are in the contracts the apron hold down.
+**General Insight:** Don't look for a bargain role. Roles blend together and are priced about evenly. The savings are in the contracts the apron holds down.
 
 - **Player roles overlap heavily.** K-means sorts 279 players into six roles, but HDBSCAN finds only one distinct type, the pure rim big, and 45% of players sit between two roles. That pattern is consistent with a positionless style of play.
 - **No role was clearly over- or underpaid in 2025-26.** Hybrid players were priced like everyone else.

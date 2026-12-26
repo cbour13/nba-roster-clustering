@@ -2,6 +2,9 @@
 
 This project groups 2025-26 NBA players into types by how they're used, then audits what teams paid each type against what it produced, to recommend how a GM should build a roster under the apron-era salary cap.
 
+- **Live report:** https://cbour13.github.io/nba-roster-clustering/
+- **Tableau dashboard:** https://public.tableau.com/views/NBACLUSTERING/Roleandvaluespread
+
 ## Business question
 
 > How should an NBA general manager structure a roster that fits today's style of play while getting the most value out of a limited salary cap?
@@ -16,6 +19,13 @@ This project groups 2025-26 NBA players into types by how they're used, then aud
 - The audit uses veteran non-max contracts only.
 - A cluster is called overpaid or underpaid only when VORP and Win Shares agree.
 
+## Key findings
+
+From the 2025-26 value audit of 166 veteran non-max contracts, plus 67 rookie-scale contracts for comparison. Full results, intervals and robustness checks are in [docs/findings.md](docs/findings.md).
+
+1. **No role was clearly over- or underpaid.** Five of the six roles show no clear difference, and the sixth (Lead creators) depends on which production metric is used. Rim bigs lean cheap, but not conclusively. The results for four roles change in a robustness check.
+2. **Rookie-scale contracts cost 27% to 40% less per unit of production** than veteran non-max contracts. Rookie salaries are set by the CBA, not by the market.
+3. **Exploratory: small veteran contracts cost about 70% to 77% less per unit of production than the veteran average**, and large ones cost 34% to 62% more. Low-paid players only reach the 1,000-minute cutoff if they play well, so that group is selected on performance.
 
 ## Project structure
 
@@ -26,11 +36,9 @@ nba-roster-clustering/
 │   ├── interim/                # intermediate data
 │   └── processed/              # analysis-ready data
 ├── docs/
-│   ├── CLAUDE.md               # rules for Claude Code
 │   ├── data_sources.md         # where each raw file came from, and when
 │   ├── decisions.md            # dated log of analytical decisions
-│   ├── findings.md             # value audit findings (Phase 9)
-│   └── NBA Roster Strategy Clustering Build Plan.md
+│   └── findings.md             # value audit findings (Phase 9)
 ├── output/
 │   ├── figures/                # saved figures (final/ holds the report and slide charts)
 │   └── tables/                 # saved tables
