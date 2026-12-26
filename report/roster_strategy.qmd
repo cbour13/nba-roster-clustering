@@ -202,10 +202,10 @@ raw_html('<div class="kpis">',
 
 :::: {.card-panel}
 ### Executive summary
-**General Insight:** Don't look for a bargain role. Roles blend together and are priced about evenly. The savings are in the contracts the apron holds down.
+**General Insight:** Don't count on a bargain role. Roles blend together, and most are priced about evenly. The savings are in the contracts the apron holds down.
 
 - **Player roles overlap heavily.** K-means sorts 279 players into six roles, but HDBSCAN finds only one distinct type, the pure rim big, and 45% of players sit between two roles. That pattern is consistent with a positionless style of play.
-- **No role was clearly over- or underpaid in 2025-26.** Hybrid players were priced like everyone else.
+- **Only Rim bigs came out underpaid in 2025-26, and only narrowly.** No other role was clearly over- or underpaid, and hybrid players were priced like everyone else.
 - **Contract type and size mattered more than role.** Rookie-scale production cost 27% to 40% less than veteran production, and small veteran deals cost about 70% less per unit than the population rate.
 - **Availability was the largest overpay.** Ten players earned about $416M while playing under 1,000 minutes each.
 
@@ -364,7 +364,7 @@ The clustering sees **only how players are used**. These are kept out and used a
 ### The price index and the decision rule
 
 - **Price index** for a group = its salary per unit of production ÷ the same for all `r num(n_main)` veteran non-max players. Above 1: the group cost more per unit; below 1: less.
-- Computed with **VORP** and with **Win Shares**, each with a bootstrap interval.
+- Computed with **VORP** and with **Win Shares**, each with a bootstrap interval (200,000 resamples).
 - **Over- or underpaid** only if both indexes are on the same side of 1 and neither interval includes 1. **Metric-dependent** if they fall on opposite sides and at least one interval excludes 1. Otherwise **no clear difference**.
 - Rookie-scale and max contracts are set by the CBA, so they are context only.
 ::::
@@ -651,7 +651,8 @@ The hybrid ratio compares a player's distance to his own role's center with his 
 
 ```{r value-notes-data}
 rb  <- vrole[vrole$role == "Rim bigs", ]; vf <- vrole[vrole$role == "Versatile forwards", ]
-rbr <- vrob[vrob$role == "Rim bigs" & vrob$result_changed, ][1, ]
+rbr <- vrob[vrob$role == "Rim bigs", ]
+stopifnot(rb$result == "underpaid", all(rbr$result == "underpaid"), sum(vrole$result %in% c("underpaid", "overpaid")) == 1)   # the text below says so
 vfr <- vrob[vrob$role == "Versatile forwards" & vrob$result_changed, ][1, ]
 tm  <- vtier[grepl("^main", vtier$scenario), ]
 vet <- vctx[vctx$contract_group == "veteran_non_max", ]; rook <- vctx[vctx$contract_group == "rookie_scale", ]; mx <- vctx[vctx$contract_group == "max_level", ]
@@ -662,14 +663,14 @@ top10 <- head(vside, 10)
 ![](../output/figures/final/06_role_price_index.png){fig-alt="Paired bars of each role's price index with VORP and Win Shares and 95% intervals."}
 
 ::: takeaway
-## Why no role was mispriced {.smaller}
+## Why most roles were priced about evenly {.smaller}
 
 **If every team prices players with the same information, bargains by role should not exist.**
 
 - **Analytics is already priced in.** Every NBA team employs analytics staff, and the metrics used here (VORP and Win Shares) are public. If a role were cheap for what it produced, teams would bid for it until the gap closed.
-- **The audit matches that prediction.** No role was clearly over- or underpaid, and hybrid players were priced like everyone else.
-- **The gaps that exist come from rules, not judgment.** Rookie-scale production cost 27% to 40% less than veteran production because the CBA sets those salaries. Where teams bid freely, role made no clear difference.
-- **For a GM:** don't hunt for a bargain role. Look where the rules hold prices down, which means draft picks and minimum-level deals.
+- **The audit mostly matches that prediction.** Only Rim bigs came out underpaid, and only narrowly. No other role was clearly over- or underpaid, and hybrid players were priced like everyone else.
+- **Most of the gaps come from rules, not judgment.** Rookie-scale production cost 27% to 40% less than veteran production because the CBA sets those salaries. Where teams bid freely, Rim bigs were the only role to stand out, and only narrowly.
+- **For a GM:** don't count on a bargain role. Look where the rules hold prices down, which means draft picks and minimum-level deals.
 
 Source for analytics adoption: MIT study of NBA analytics investment (2025).
 
@@ -682,10 +683,11 @@ Source for analytics adoption: MIT study of NBA analytics investment (2025).
 :::
 
 ::: {.callout-note collapse="true" title="Numbers and cautions"}
-- Tentative leanings: Rim bigs cheap (`r ix(rb$vorp_index, rb$vorp_ci_low, rb$vorp_ci_high)` / `r ix(rb$ws_index, rb$ws_ci_low, rb$ws_ci_high)`), `r rbr$result` in one robustness check (`r rbr$scenario`).
-- Versatile forwards expensive (`r ix(vf$vorp_index, vf$vorp_ci_low, vf$vorp_ci_high)` / `r ix(vf$ws_index, vf$ws_ci_low, vf$ws_ci_high)`), `r vfr$result` in one robustness check (`r vfr$scenario`).
+- Rim bigs are narrowly underpaid (`r ix(rb$vorp_index, rb$vorp_ci_low, rb$vorp_ci_high)` / `r ix(rb$ws_index, rb$ws_ci_low, rb$ws_ci_high)`): the VORP interval ends just below 1. With 2,000 resamples it ended just above 1, and the result was no clear difference.
+- That result is sensitive to which players count as Rim bigs. Both robustness checks here also give underpaid, but the steal % check has the same Rim bigs, so it adds no new evidence. In a separate Python cross-check, one more or one fewer Rim big in those checks moves the interval past 1.
+- Tentative: Versatile forwards lean expensive (`r ix(vf$vorp_index, vf$vorp_ci_low, vf$vorp_ci_high)` / `r ix(vf$ws_index, vf$ws_ci_low, vf$ws_ci_high)`), `r vfr$result` in one robustness check (`r vfr$scenario`).
 - Lead creators are metric-dependent with only `r lc$players` players.
-- Caution: no role passes the rule in the main population; the leanings each pass in only one robustness check.
+- Caution: Rim bigs are the only role that passes the rule in the main population. Versatile forwards pass in only one robustness check.
 :::
 ::::
 
@@ -988,7 +990,7 @@ ari_s <- steal_ari$adjusted_rand_index[1]; moved <- steal_ari$players_moved[1]
 
 - **Small groups:** Lead creators has only `r lc$players` veteran non-max players, and the unique players are too few to price.
 - **Metric dependence:** VORP and Win Shares can disagree; only results that agree on both are called over- or underpaid.
-- **Choices made after seeing results:** the clarified metric-dependent rule and the salary-tier check were added after the first results; both are labeled as such.
+- **Choices made after seeing results:** the clarified metric-dependent rule and the salary-tier check were added after the first results. The resample count for the price-index intervals was later raised from 2,000 to 200,000 for precision, which moved Rim bigs from no clear difference to underpaid.
 - **Sensitivity to weights:** weighting steal % fully changes the roles noticeably (adjusted Rand index `r sprintf("%.2f", ari_s)`, `r moved` players move).
 - **Weak density structure:** HDBSCAN finds groups only at small minimum sizes, with low membership probabilities.
 - **"Overpaid" at the minimum** is not meaningful: some minimum-salary players appear in the overpaid lists.
@@ -1010,13 +1012,14 @@ ari_s <- steal_ari$adjusted_rand_index[1]; moved <- steal_ari$players_moved[1]
 # Numbers for the conclusion, read from the Phase 9 tables (some loaded in
 # earlier chunks: vrole, vtier, vet, rook, top10, p_all, over_stable_min).
 n_ncd <- sum(vrole$result == "no clear difference"); n_md <- sum(vrole$result == "metric-dependent")
+n_under <- sum(vrole$result == "underpaid")
 tier_main <- vtier[grepl("^main", vtier$scenario), ]
 t_low <- tier_main[grepl("^Low", tier_main$tier), ]; t_high <- tier_main[grepl("^High", tier_main$tier), ]
 pct_range <- function(a, b) { v <- sort(round(100 * c(a, b))); paste0(v[1], "% to ", v[2], "%") }
 rook_less <- pct_range(1 - rook$salary_per_vorp / vet$salary_per_vorp, 1 - rook$salary_per_ws / vet$salary_per_ws)
 low_less  <- pct_range(1 - t_low$vorp_index, 1 - t_low$ws_index)
 high_more <- pct_range(t_high$vorp_index - 1, t_high$ws_index - 1)
-stopifnot(n_ncd + n_md == k_final, t_low$result == "underpaid", t_high$result == "overpaid",
+stopifnot(n_ncd + n_md + n_under == k_final, n_md == 1, lc$result == "metric-dependent", n_under == 1, rb$result == "underpaid", t_low$result == "underpaid", t_high$result == "overpaid",
           all(hy_test$result[hy_test$group == "hybrid only"] == "no clear difference"))
 ```
 
@@ -1025,7 +1028,7 @@ stopifnot(n_ncd + n_md == k_final, t_low$result == "underpaid", t_high$result ==
 
 **Build the roster around roles rather than positions, and look for value in contracts, not in a type of player.**
 
-The league played a positionless game in 2025-26. K-means sorts the `r num(n_final)` players into `r k_final` roles, but HDBSCAN sees most of them as one connected pool (`r grp_n[["Main pool"]]` players) and finds only one distinct type, the `r grp_n[["Pure rim bigs"]]` pure rim bigs. `r pct(hy_all$hybrid_share_075, 0)` of players sit nearly as close to a second role as to their own. The market prices these roles about evenly: `r word(n_ncd)` of the `r word(k_final)` roles show no clear difference in salary per unit of production, the other is metric-dependent, and hybrid players are priced like everyone else.
+The league played a positionless game in 2025-26. K-means sorts the `r num(n_final)` players into `r k_final` roles, but HDBSCAN sees most of them as one connected pool (`r grp_n[["Main pool"]]` players) and finds only one distinct type, the `r grp_n[["Pure rim bigs"]]` pure rim bigs. `r pct(hy_all$hybrid_share_075, 0)` of players sit nearly as close to a second role as to their own. The market prices most of these roles about evenly: `r word(n_ncd)` of the `r word(k_final)` roles show no clear difference in salary per unit of production, Lead creators depend on the metric, and Rim bigs come out underpaid, but only narrowly. Hybrid players are priced like everyone else.
 
 What a GM can control is the contract. On that, four results point the same way:
 

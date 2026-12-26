@@ -425,7 +425,7 @@ price_chart <- function(tab, group_col, cols, title, subtitle) {
     base_theme + theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(colour = ink, size = 11))
 }
 role_idx <- read_csv("output/tables/value_role_price_index.csv")
-p_val <- price_chart(role_idx, "role", role_cols, "No role was clearly over- or underpaid in 2025-26",
+p_val <- price_chart(role_idx, "role", role_cols, "Only Rim bigs came out underpaid in 2025-26, and only narrowly",
                      paste0("Veteran non-max contracts, 166 players. Filled bars: VORP; outlined bars: Win Shares; lines: 95% bootstrap intervals.\n",
                             "Right: result under the rule (over- or underpaid only if both indexes are on the same side of 1 and neither interval includes 1)."))
 save_png(p_val, "06_role_price_index.png", 12, 6.8)

@@ -10,7 +10,8 @@
 #   - Price index for a group = (its total salary / its total production)
 #     divided by the same ratio for the whole main population.
 #   - Computed with VORP and with Win Shares, each with a 95% bootstrap
-#     interval (2,000 resamples of players, seed 2026).
+#     interval (200,000 resamples of players, seed 2026; 2,000 until
+#     2026-12-26, raised for precision after seeing results).
 #   - Overpaid / underpaid only if both indexes are on the same side of 1 and
 #     neither interval includes 1. "Metric-dependent" only when the two
 #     indexes are on opposite sides of 1 and at least one interval excludes 1
@@ -36,7 +37,8 @@ suppressPackageStartupMessages({
 })
 
 seed      <- 2026     # the project seed (docs/decisions.md)
-n_boot    <- 2000     # bootstrap resamples of players
+n_boot    <- 2000     # resamples for player label stability (section 11)
+n_boot_index <- 200000   # bootstrap resamples of players for the price-index intervals
 min_group <- 10       # smallest group for a price index in the hybrid and HDBSCAN tests
 
 tables_dir  <- "output/tables"
@@ -89,15 +91,15 @@ classify <- function(v, v_lo, v_hi, w, w_lo, w_hi) {
   if (excludes_1(v_lo, v_hi) || excludes_1(w_lo, w_hi)) "metric-dependent" else "no clear difference"
 }
 # Index table for the groups in `group` within population `pop`. Resampling
-# draws players from the whole population (seed 2026, 2,000 resamples), so
+# draws players from the whole population (seed 2026, 200,000 resamples), so
 # group sizes vary across resamples. Groups below `min_n` players are listed
 # instead of indexed.
 index_table <- function(pop, group, groups, min_n = 0) {
   v <- price_index(pop$salary_2025_26, pop$vorp, group, groups)
   w <- price_index(pop$salary_2025_26, pop$ws, group, groups)
   set.seed(seed)
-  bv <- bw <- matrix(NA_real_, n_boot, length(groups))
-  for (b in seq_len(n_boot)) {
+  bv <- bw <- matrix(NA_real_, n_boot_index, length(groups))
+  for (b in seq_len(n_boot_index)) {
     i <- sample.int(nrow(pop), nrow(pop), replace = TRUE)
     bv[b, ] <- price_index(pop$salary_2025_26[i], pop$vorp[i], group[i], groups)
     bw[b, ] <- price_index(pop$salary_2025_26[i], pop$ws[i], group[i], groups)
@@ -339,8 +341,8 @@ p1 <- ggplot(fig1, aes(index, role, fill = metric)) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.05))) +
   labs(title = "Role price index, veteran non-max contracts",
        subtitle = sprintf(paste0("%d players. Index = role's salary per unit of production / the same for all %d. ",
-                                 "Above 1 = more salary per unit.\nLines: 95%% bootstrap intervals (2,000 resamples)."),
-                          nrow(main), nrow(main)),
+                                 "Above 1 = more salary per unit.\nLines: 95%% bootstrap intervals (%s resamples)."),
+                          nrow(main), nrow(main), format(n_boot_index, big.mark = ",", scientific = FALSE)),
        x = "Price index (1 = main population)", y = NULL) +
   base_theme + theme(panel.grid.major.y = element_blank())
 ggsave(file.path(figures_dir, "value_role_price_index.png"), p1, width = 10, height = 6, dpi = 150)

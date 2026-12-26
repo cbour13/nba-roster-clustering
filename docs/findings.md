@@ -2,7 +2,7 @@
 
 Scope: 279 players with 1,000+ minutes in the 2025-26 regular season. The main population is the 166 players on veteran non-max contracts.
 
-**Price index.** A group's salary per unit of production, divided by the same ratio for all 166 players. It is computed with VORP and with Win Shares, each with a 95% bootstrap interval (2,000 resamples). Above 1 means more salary per unit of production.
+**Price index.** A group's salary per unit of production, divided by the same ratio for all 166 players. It is computed with VORP and with Win Shares, each with a 95% bootstrap interval (200,000 resamples; raised from 2,000 on 2026-12-26 for precision, after the results were seen). Above 1 means more salary per unit of production.
 
 **Result rule.**
 - **Overpaid or underpaid:** both indexes are on the same side of 1, and neither interval includes 1.
@@ -11,37 +11,41 @@ Scope: 279 players with 1,000+ minutes in the 2025-26 regular season. The main p
 
 Source tables are in `output/tables/value_*.csv`. Each entry below gives the numbers and the result under the rule.
 
-## 1. No role is clearly over- or underpaid
+## 1. Rim bigs are narrowly underpaid; no other role is clearly over- or underpaid
 
-None of the six roles meets the overpaid or underpaid rule.
+Rim bigs are the only role that meets the rule, and only narrowly: their VORP interval ends at 0.993, just below 1. No role is overpaid.
 
 | Role | Players | VORP index | Win Shares index | Result |
 |---|---|---|---|---|
-| Secondary guards | 35 | 1.083 [0.824, 1.498] | 1.292 [1.017, 1.649] | no clear difference |
-| Versatile forwards | 32 | 1.265 [0.973, 1.709] | 1.264 [1.033, 1.556] | no clear difference |
-| Lead creators | 11 | 0.621 [0.434, 0.813] | 1.056 [0.806, 1.316] | metric-dependent |
-| Rim bigs | 26 | 0.724 [0.501, 1.003] | 0.622 [0.425, 0.831] | no clear difference |
-| Floor spacers | 29 | 1.228 [0.819, 2.272] | 0.880 [0.673, 1.130] | no clear difference |
-| Low-usage wings | 33 | 1.079 [0.687, 2.086] | 0.835 [0.593, 1.153] | no clear difference |
+| Secondary guards | 35 | 1.083 [0.815, 1.490] | 1.292 [1.001, 1.653] | no clear difference |
+| Versatile forwards | 32 | 1.265 [0.978, 1.718] | 1.264 [1.020, 1.556] | no clear difference |
+| Lead creators | 11 | 0.621 [0.441, 0.816] | 1.056 [0.810, 1.321] | metric-dependent |
+| Rim bigs | 26 | 0.724 [0.494, 0.993] | 0.622 [0.420, 0.832] | underpaid (narrowly) |
+| Floor spacers | 29 | 1.228 [0.818, 2.267] | 0.880 [0.675, 1.129] | no clear difference |
+| Low-usage wings | 33 | 1.079 [0.674, 2.008] | 0.835 [0.584, 1.147] | no clear difference |
 
-## 2. Two leanings (tentative)
+## 2. How firm the role results are
 
-**Rim bigs: lower cost per unit of production.**
-- **Main population:** both indexes are below 1, at 0.724 [0.501, 1.003] and 0.622 [0.425, 0.831]. The VORP interval reaches 1.003, so the result is no clear difference.
-- **Robustness:** with the 51 veteran non-max players at 500-999 minutes added (35 Rim bigs), the indexes are 0.704 [0.513, 0.965] and 0.612 [0.447, 0.784]. That result is underpaid.
+**Rim bigs: narrowly underpaid, and sensitive to which players are counted.**
+- **Main population:** both indexes are below 1, at 0.724 [0.494, 0.993] and 0.622 [0.420, 0.832]. Neither interval includes 1, so the result is underpaid. The VORP interval ends just below 1.
+- **Resample count:** with the earlier 2,000 resamples, the VORP interval ended at 1.003 and the result was no clear difference. The indexes themselves did not change.
+- **Robustness:** with the 51 veteran non-max players at 500-999 minutes added (35 Rim bigs), the indexes are 0.704 [0.504, 0.959] and 0.612 [0.446, 0.787]. That result is underpaid. The steal % 1.0 role labels also give underpaid, but they contain the same 26 Rim bigs, so that check adds no new evidence.
+- **Python cross-check:** a separate Python version, not in this repository, has the same 26 Rim bigs in the main population and also gives underpaid. In its versions of the two robustness checks, one more or one fewer player counts as a Rim big (36 and 25 players). Both VORP intervals then end just above 1, and the result is no clear difference.
 
-**Versatile forwards: higher cost per unit of production.**
-- **Main population:** both indexes are above 1, at 1.265 [0.973, 1.709] and 1.264 [1.033, 1.556]. The VORP interval includes 1, so the result is no clear difference.
-- **Robustness:** with the steal % 1.0 role labels (25 Versatile forwards), the indexes are 1.440 [1.111, 2.000] and 1.386 [1.097, 1.777]. That result is overpaid.
+**Versatile forwards: higher cost per unit of production (tentative).**
+- **Main population:** both indexes are above 1, at 1.265 [0.978, 1.718] and 1.264 [1.020, 1.556]. The VORP interval includes 1, so the result is no clear difference.
+- **Robustness:** with the steal % 1.0 role labels (25 Versatile forwards), the indexes are 1.440 [1.112, 1.973] and 1.386 [1.097, 1.758]. That result is overpaid.
 
-**Other roles whose result changes in a robustness check** (steal % 1.0 role labels):
-- **Low-usage wings:** the main-population result is no clear difference, at 1.079 [0.687, 2.086] and 0.835 [0.593, 1.153]. With the steal % 1.0 labels (26 players), the indexes are 0.643 [0.430, 0.973] and 0.643 [0.441, 0.870]. That result is underpaid.
-- **Floor spacers:** the main-population result is no clear difference, at 1.228 [0.819, 2.272] and 0.880 [0.673, 1.130]. With the steal % 1.0 labels (40 players), the indexes are 1.544 [1.040, 2.889] and 0.957 [0.755, 1.205]. That result is metric-dependent.
+**Floor spacers: the only other role whose result changes in a robustness check.**
+- The main-population result is no clear difference, at 1.228 [0.818, 2.267] and 0.880 [0.675, 1.129]. With the steal % 1.0 labels (40 players), the indexes are 1.544 [1.025, 2.946] and 0.957 [0.746, 1.217]. That result is metric-dependent.
+
+**Low-usage wings: no longer change.**
+- With the steal % 1.0 labels (26 players), the indexes are 0.643 [0.420, 1.009] and 0.643 [0.435, 0.883]. The result is no clear difference, the same as in the main population. With 2,000 resamples it was underpaid.
 
 ## 3. Lead creators are metric-dependent (11 players)
 
-- **VORP:** the index is 0.621 [0.434, 0.813], below 1, and the interval excludes 1.
-- **Win Shares:** the index is 1.056 [0.806, 1.316], above 1.
+- **VORP:** the index is 0.621 [0.441, 0.816], below 1, and the interval excludes 1.
+- **Win Shares:** the index is 1.056 [0.810, 1.321], above 1.
 - **Result:** metric-dependent. The result is the same in both robustness checks, with 12 and 17 players.
 
 ## 4. Contract type
@@ -60,16 +64,16 @@ Hybrid only means a ratio above the cutoff and not extreme. The figures are from
 
 | Cutoff | Hybrid-only players | VORP index | Win Shares index | Result | Median residual (VORP / WS) |
 |---|---|---|---|---|---|
-| 0.70 | 92 | 1.024 [0.884, 1.205] | 1.006 [0.886, 1.135] | no clear difference | −0.050 / −0.222 |
-| 0.75 | 71 | 0.937 [0.775, 1.136] | 0.957 [0.812, 1.102] | no clear difference | 0.021 / −0.095 |
-| 0.80 | 54 | 0.974 [0.774, 1.269] | 0.992 [0.820, 1.183] | no clear difference | −0.050 / −0.131 |
+| 0.70 | 92 | 1.024 [0.884, 1.198] | 1.006 [0.890, 1.131] | no clear difference | −0.050 / −0.222 |
+| 0.75 | 71 | 0.937 [0.783, 1.135] | 0.957 [0.821, 1.103] | no clear difference | 0.021 / −0.095 |
+| 0.80 | 54 | 0.974 [0.779, 1.263] | 0.992 [0.824, 1.181] | no clear difference | −0.050 / −0.131 |
 
 The Spearman correlation between the hybrid ratio and the residual from each role's salary trend line is −0.104 for VORP (p = 0.18) and −0.128 for Win Shares (p = 0.10).
 
 ## 6. HDBSCAN Outliers show no robust price difference
 
-- **Outliers (35 players):** VORP index 0.876 [0.642, 1.228], Win Shares index 0.752 [0.562, 0.954]. Result: no clear difference.
-- **Noise in both HDBSCAN runs (23 players):** VORP index 1.071 [0.722, 2.001], Win Shares index 0.905 [0.629, 1.211]. Result: no clear difference.
+- **Outliers (35 players):** VORP index 0.876 [0.646, 1.250], Win Shares index 0.752 [0.558, 0.958]. Result: no clear difference.
+- **Noise in both HDBSCAN runs (23 players):** VORP index 1.071 [0.721, 1.971], Win Shares index 0.905 [0.617, 1.214]. Result: no clear difference.
 
 ## 7. Unique players: 13, too few to index
 
@@ -90,12 +94,12 @@ Tiers for veteran non-max contracts:
 
 | Population | Tier | Players | VORP index | Win Shares index | Result |
 |---|---|---|---|---|---|
-| Main (166) | Low | 57 | 0.295 [0.229, 0.409] | 0.232 [0.196, 0.280] | underpaid |
-| Main (166) | Middle | 41 | 0.910 [0.696, 1.253] | 0.805 [0.671, 0.970] | no clear difference |
-| Main (166) | High | 68 | 1.344 [1.181, 1.577] | 1.617 [1.446, 1.858] | overpaid |
-| With 500-999-minute players (217) | Low | 86 | 0.361 [0.277, 0.515] | 0.269 [0.231, 0.319] | underpaid |
-| With 500-999-minute players (217) | Middle | 57 | 1.011 [0.773, 1.437] | 0.891 [0.753, 1.073] | no clear difference |
-| With 500-999-minute players (217) | High | 74 | 1.291 [1.115, 1.540] | 1.641 [1.463, 1.892] | overpaid |
+| Main (166) | Low | 57 | 0.295 [0.227, 0.405] | 0.232 [0.193, 0.278] | underpaid |
+| Main (166) | Middle | 41 | 0.910 [0.699, 1.257] | 0.805 [0.674, 0.970] | no clear difference |
+| Main (166) | High | 68 | 1.344 [1.179, 1.583] | 1.617 [1.441, 1.856] | overpaid |
+| With 500-999-minute players (217) | Low | 86 | 0.361 [0.278, 0.507] | 0.269 [0.229, 0.317] | underpaid |
+| With 500-999-minute players (217) | Middle | 57 | 1.011 [0.777, 1.416] | 0.891 [0.754, 1.068] | no clear difference |
+| With 500-999-minute players (217) | High | 74 | 1.291 [1.124, 1.528] | 1.641 [1.463, 1.883] | overpaid |
 
 Note: low-paid players only reach 1,000 minutes if they play well.
 

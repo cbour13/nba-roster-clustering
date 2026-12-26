@@ -615,3 +615,57 @@ Entry template:
 - **Why:** No further reason given.
 - **Alternatives considered:** None given.
 - **Supersedes:** None. Confirms the earlier entry.
+
+## 2026-12-11 — Python notebook for Google Colab: settings where Python has no exact match
+
+- **Decision:** Translate the analysis in `r/03_prepare_variables.R` to `r/09_visuals.R`, and the re-pricing at 2026-27 salaries from `r/10_offseason_2026.R`, into one Python notebook, `notebooks/nba_roster_clustering.ipynb`, for Google Colab. It starts from the cleaned 279-player table (`data/processed/players_2025_26.csv`). The R version stays as it is. Same settings as R wherever possible: k = 6, 100 random starts, seed 2026, minPts 5, 2,000 resamples. Where Python has no exact match, the user chose (all as recommended):
+  1. **Yeo-Johnson λ:** the same search as `bestNormalize` (maximum likelihood, λ between −5 and 5, Brent's method, tolerance 0.0001), with scipy's bounded search.
+  2. **PCA signs:** fixed by a rule that reproduces R's signs: Usage % loads positive on PC1, 3PA rate positive on PC2, Steal % negative on PC3.
+  3. **k-means:** scikit-learn `KMeans` (Lloyd's algorithm; R uses Hartigan-Wong), random players as starting centers as in R, 100 starts, seed 2026.
+  4. **Role names:** each Python cluster takes the name of the R role it shares the most players with (one-to-one, best match). This is the only R output the notebook reads (`data/processed/kmeans_k6_players.csv`). HDBSCAN groups are named by the existing size rule.
+  5. **HDBSCAN:** the `hdbscan` package with `min_cluster_size = 5` and `min_samples = 4`. That package counts core-distance neighbors without the point itself, so 4 there equals R's minPts = 5 (R: `kNNdist(x, k = minPts − 1)`). HDBSCAN stability scores are computed from the condensed tree, as in R.
+  6. **Decision tree:** scikit-learn with R's `rpart` settings (Gini, depth 3 and 4, at least 20 players to split, at least 7 per leaf), then `rpart`'s complexity pruning (cp = 0.01 of the root error) written out.
+  7. **Random resampling** (bootstrap Jaccard, price-index intervals, label stability, cross-validation folds): numpy's generator with seed 2026. Same methods and counts as R, different draws.
+  8. **Name matching for 2026-27 salaries:** `unidecode` in place of `stringi`'s transliteration.
+  9. **Charts:** matplotlib PNGs; the 2D cluster map (with the k-means / HDBSCAN toggle) and the 3D view as interactive plotly charts, in place of the GIFs.
+  - **Scope (the user's answers):** everything the R scripts do (k = 2–10 diagnostics, the full HDBSCAN grid, the 500–999-minute players, all value-audit extras), the same players as R for the re-pricing (moves of $4M or more and re-signings with a raise above 25%), and no tactical test. The comparison with R is a separate script; results go to a new folder, `output_python/`, which is kept in the repository. The local test environment `.venv/` is added to `.gitignore`.
+- **Phase / script:** After Phase 11. New: `notebooks/nba_roster_clustering.ipynb`, `notebooks/compare_python_r.py`, `output_python/`. Nothing in `r/`, `report/`, `output/` or `data/` changes.
+- **Why:** The professor requires the project as a Python notebook that runs on Google Colab. Settings are not changed to make Python match R; differences are reported.
+- **Alternatives considered:** scipy's default Yeo-Johnson fit, or R's λ values; numpy's own PCA signs; k-means++ starts or a hand-written Hartigan-Wong; naming the clusters from their profiles; scikit-learn's `HDBSCAN` (no outlier scores or condensed tree); no complexity pruning, or scikit-learn's own pruning; an R-compatible random number generator; `unicodedata` accent stripping; a rotating GIF for the 3D view.
+- **Supersedes:** None.
+
+## 2026-12-11 — The Python results are the official version; the page reads them
+
+- **Decision:** The Python notebook (`notebooks/nba_roster_clustering.ipynb`) is the graded version, so its results are the official ones. `report/roster_strategy.qmd` now reads its tables from `output_python/tables` and `output_python/processed` and shows the notebook's figures from `output_python/figures`. The R scripts and R outputs stay untouched as a record.
+  - Tables made before the analysis are still read from their original places: the cleaned player table (`data/processed/players_2025_26.csv`) and the Phase 3 tables `row_counts_phase3.csv`, `salary_crosscheck.csv` and `name_fixes_applied.csv` (`output/tables`).
+  - `04c_roles_3d_still.png` has no Python version, so the page still shows R's.
+  - Numbers typed into the page text and the notebook's copied text were updated to the Python results (numbers only). Sentences whose meaning changes with the Python results were left for the user to rewrite.
+  - **Details chosen by Claude Code, for the user to confirm:** "roughly 40 players above 0.9" became "roughly 45" (44 in Python, 41 in R); "A fifth of Rim bigs are hybrids" became "A quarter" (24% in Python, 21% in R); "about 0.72" is unchanged (the average hybrid ratio is 0.726 in both).
+- **Phase / script:** After Phase 11. `report/roster_strategy.qmd` and the notebook's text; no analysis setting changed.
+- **Why:** The professor grades the Python notebook.
+- **Alternatives considered:** None given.
+- **Supersedes:** None. The page's earlier source of numbers (the R outputs) is kept as a record.
+
+## 2026-12-26 — Correction: the R results are official; the Python notebook is a cross-check
+
+- **Decision:** The R results are the official version of this analysis. The Python notebook (`notebooks/nba_roster_clustering.ipynb`, run on Google Colab) is a cross-check.
+  - `docs/findings.md`, `README.md` and the report (`report/roster_strategy.qmd`, `report/roster_strategy.html`, `docs/index.html`) use the R results. The report reads `output/` and `data/processed/`, not `output_python/`.
+  - `notebooks/` and `output_python/` are kept locally and are not in the repository.
+  - The published Tableau dashboard was built from the Python results and stays as it is. It gives 6 of 279 players a different role than the report (Alperen Şengün, LaMelo Ball, Terance Mann, Gui Santos, Craig Porter Jr. and Dru Smith) and 5 of 166 a different pricing label. The README says so next to the link.
+  - **Why the two versions differ:** the clustering input is the same, but R's k-means (Hartigan-Wong) and scikit-learn's (Lloyd) settle on slightly different clusters. The total within-cluster sum of squares is 540.675 in R and 540.772 in Python (lower is better). The random draws behind the intervals also differ.
+- **Phase / script:** After Phase 11. No script or setting changes.
+- **Why:** The published report, findings and README already use the R results.
+- **Alternatives considered:** Keeping Python as the official version, which would mean rewriting the report, the findings and the README.
+- **Supersedes:** "2026-12-11 — The Python results are the official version; the page reads them", and the statement in "2026-12-11 — Python notebook for Google Colab: settings where Python has no exact match" that `output_python/` is kept in the repository.
+
+## 2026-12-26 — Price-index intervals: 200,000 resamples (precision fix, made after seeing results)
+
+- **Decision:** The bootstrap intervals of every price index use 200,000 resamples instead of 2,000. The player label stability stays at 2,000. The seed (2026), the clustering, the decision rule and every other setting are unchanged.
+  - **Made after seeing the results.** R and Python disagreed on Rim bigs with the same 26 players and the same index: with 2,000 resamples, the VORP interval ended at 1.003 in R and 0.990 in Python.
+  - **Verdicts that changed:** Rim bigs went from no clear difference to **underpaid**, in the main population (VORP interval 0.494 to 0.993) and with the steal % 1.0 role labels, which contain the same 26 Rim bigs. Low-usage wings with the steal % 1.0 role labels went from underpaid to no clear difference (VORP interval 0.420 to 1.009).
+  - **Unchanged:** every index, player label and residual. The other intervals moved slightly, with no change in verdict.
+  - **How to describe Rim bigs:** narrowly underpaid, and sensitive to which players are counted. Both R robustness checks give underpaid. In the Python cross-check's versions of the same two checks, one more or one fewer player counts as a Rim big, the VORP interval ends just above 1, and the result is no clear difference.
+- **Phase / script:** Phase 9, `r/08_value.R` (`n_boot_index`). Charts 06 and 07 were redrawn with the code in `r/09_visuals.R`, where the title of chart 06 changed. The findings, README and report were updated to match.
+- **Why:** 2,000 resamples are too few for a result this close to 1. The end of the interval moved by a few hundredths from one seed to the next, enough to flip the verdict.
+- **Alternatives considered:** Keeping 2,000 resamples and calling the result borderline.
+- **Supersedes:** The 2,000 resamples for the price-index intervals in "2026-11-29 — Value audit rules (set before any run)" and "2026-11-29 — Value audit: implementation details". The 2,000 resamples for player label stability still apply.
